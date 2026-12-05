@@ -148,7 +148,7 @@ export default function CasualPortal({ onPlay }: { onPlay?: (world: PlayId) => v
             <div className="casual-portal-reel-float">
               <button type="button" className="casual-portal-reel-body" ref={reel.world === "archive" ? slot : undefined} onClick={() => onPlay?.(reel.world)} aria-label={`Play ${reel.name}: ${reel.hook}`}>
                 {reel.world === "archive"
-                  ? <span className="casual-portal-fallback"><CasualPortalArt world="archive" /></span>
+                  ? <span className="casual-portal-fallback"><img src="/assets/realms/posters/archive-portrait.webp" alt="" width={540} height={960} loading="eager" decoding="async" draggable={false} className="casual-portal-art" aria-hidden="true" /></span>
                   : <CasualPortalArt world={reel.world} />}
                 <span className="casual-portal-reel-bars" style={{ "--fill": `${32 + index * 14}%` } as CSSProperties}><i /><i /><i /></span>
                 <span className="casual-portal-reel-genre">{reel.genre}</span>

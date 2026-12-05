@@ -1,4 +1,4 @@
-import { useEffect, useRef } from "react";
+import { useEffect, useRef, useState } from "react";
 import type { PlayId } from "./CasualReel";
 import type { MotionBeat, WorldController } from "./portal-art/threeWorlds";
 
@@ -7,9 +7,39 @@ import type { MotionBeat, WorldController } from "./portal-art/threeWorlds";
  * - Gravity Bakery (Zero-G sunlit pastel pastry sky-island)
  * - Folding City (Monument-Valley × Inception living origami island)
  * - Turbo Toybox (Hot-Wheels × Toy Story miniature stunt racetrack)
- * Dynamically imports Three.js on the client (SSR-safe & code-split),
- * pauses automatically off-screen, and cleanly disposes GPU memory on unmount.
+ * Renders a pixel-matched WebP first-frame poster immediately on SSR/first paint,
+ * preloads Three.js in parallel, and crossfades the live 60fps WebGL canvas seamlessly
+ * once frame 1 has rendered — zero blue/black flash on initial load.
  */
+
+export const PORTAL_POSTERS: Record<PlayId, { portrait: string; wide?: string }> = {
+  rooftop: { portrait: "/assets/realms/posters/rooftop-portrait.webp" },
+  archive: {
+    portrait: "/assets/realms/posters/archive-portrait.webp",
+    wide: "/assets/realms/posters/archive-wide.webp",
+  },
+  snowball: { portrait: "/assets/realms/posters/snowball-portrait.webp" },
+};
+
+// Warm up the async Three.js chunk and hero posters as soon as the client bundle evaluates.
+let threeWorldsPromise: Promise<typeof import("./portal-art/threeWorlds")> | null = null;
+function loadThreeWorlds() {
+  if (!threeWorldsPromise) {
+    threeWorldsPromise = import("./portal-art/threeWorlds");
+  }
+  return threeWorldsPromise;
+}
+if (typeof window !== "undefined") {
+  void loadThreeWorlds();
+  for (const url of [
+    PORTAL_POSTERS.rooftop.portrait,
+    PORTAL_POSTERS.archive.wide!,
+    PORTAL_POSTERS.snowball.portrait,
+  ]) {
+    const img = new Image();
+    img.src = url;
+  }
+}
 
 export default function CasualPortalArt({
   world,
@@ -27,6 +57,9 @@ export default function CasualPortalArt({
   const canvasRef = useRef<HTMLCanvasElement>(null);
   const stateRef = useRef({ beat, choice });
   stateRef.current = { beat, choice };
+  const [ready, setReady] = useState(false);
+
+  const poster = wide && PORTAL_POSTERS[world].wide ? PORTAL_POSTERS[world].wide! : PORTAL_POSTERS[world].portrait;
 
   useEffect(() => {
     const canvas = canvasRef.current;
@@ -38,6 +71,8 @@ export default function CasualPortalArt({
     let visible = true;
     let start = performance.now();
     const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
+
+    setReady(false);
 
     const tick = (now: number) => {
       raf = 0;
@@ -80,15 +115,16 @@ export default function CasualPortalArt({
     resizeObserver.observe(canvas);
     reducedMotion.addEventListener("change", sync);
 
-    import("./portal-art/threeWorlds")
+    loadThreeWorlds()
       .then(({ mountThreeWorld }) => {
         if (cancelled || !canvasRef.current) return;
         try {
           controller = mountThreeWorld(canvasRef.current, world, wide);
           controller.update(0.8, stateRef.current.beat, stateRef.current.choice);
+          setReady(true);
           sync();
         } catch {
-          // Graceful fallback if WebGL context is unavailable.
+          // Poster image stays cleanly visible if WebGL is unavailable.
         }
       })
       .catch(() => undefined);
@@ -105,11 +141,24 @@ export default function CasualPortalArt({
   }, [world, wide]);
 
   return (
-    <canvas
-      ref={canvasRef}
-      className={className ?? (wide ? "casual-portal-world-art" : "casual-portal-art")}
-      aria-hidden="true"
-    />
+    <span className={`casual-3d-wrap ${className ?? (wide ? "casual-portal-world-art" : "casual-portal-art")}`} aria-hidden="true">
+      <img
+        src={poster}
+        alt=""
+        width={wide ? 1440 : 540}
+        height={wide ? 900 : 960}
+        loading="eager"
+        decoding="async"
+        fetchPriority="high"
+        draggable={false}
+        className="casual-3d-poster"
+      />
+      <canvas
+        ref={canvasRef}
+        className="casual-3d-canvas"
+        data-ready={ready ? "true" : "false"}
+      />
+    </span>
   );
 }
 

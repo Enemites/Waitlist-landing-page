@@ -281,7 +281,7 @@ function buildGravityBakery(scene: THREE.Scene, camera: THREE.PerspectiveCamera)
   const sun = new THREE.DirectionalLight(0xfff1d6, 2.75);
   sun.position.set(7.5, 13, 8.5);
   sun.castShadow = true;
-  sun.shadow.mapSize.set(2048, 2048);
+  sun.shadow.mapSize.set(1024, 1024);
   sun.shadow.camera.near = 2;
   sun.shadow.camera.far = 30;
   sun.shadow.camera.left = -6;
@@ -658,7 +658,7 @@ function buildFoldingCity(scene: THREE.Scene, camera: THREE.PerspectiveCamera, w
   const sun = new THREE.DirectionalLight(0xfff0cc, 2.85);
   sun.position.set(9, 15, 9);
   sun.castShadow = true;
-  sun.shadow.mapSize.set(2048, 2048);
+  sun.shadow.mapSize.set(1024, 1024);
   sun.shadow.camera.near = 2;
   sun.shadow.camera.far = 36;
   sun.shadow.camera.left = -9;
@@ -1014,7 +1014,7 @@ function buildTurboToybox(scene: THREE.Scene, camera: THREE.PerspectiveCamera) {
   const sun = new THREE.DirectionalLight(0xfff5dc, 2.8);
   sun.position.set(6, 12, 7);
   sun.castShadow = true;
-  sun.shadow.mapSize.set(2048, 2048);
+  sun.shadow.mapSize.set(1024, 1024);
   sun.shadow.camera.near = 1;
   sun.shadow.camera.far = 28;
   sun.shadow.camera.left = -7;
@@ -1386,7 +1386,7 @@ export function mountThreeWorld(
     alpha: false,
     powerPreference: "high-performance",
   });
-  renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+  renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 1.5));
   renderer.toneMapping = THREE.ACESFilmicToneMapping;
   renderer.toneMappingExposure = 1.05;
   renderer.shadowMap.enabled = true;

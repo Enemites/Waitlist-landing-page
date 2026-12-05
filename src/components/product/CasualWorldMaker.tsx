@@ -61,8 +61,36 @@ const rarity = (pick: Pick) => {
 };
 const rarityName = ["", "Common", "Rare", "Legendary"];
 
+const MAKER_POSTERS: Partial<Record<PlaceId, string>> = {
+  bonsai: "/assets/realms/posters/maker-bonsai.webp",
+  reef: "/assets/realms/posters/maker-reef.webp",
+};
+
+const MAKER_BACKDROPS: Record<PlaceId, string> = {
+  bonsai: "linear-gradient(180deg, #0284c7 0%, #f472b6 36%, #fb923c 70%, #fef08a 100%)",
+  reef: "linear-gradient(180deg, #0284c7 0%, #0369a1 45%, #0e7490 80%, #082f49 100%)",
+  clockwork: "linear-gradient(180deg, #090d1f 0%, #1e1b4b 45%, #312e81 80%, #4338ca 100%)",
+  canyon: "linear-gradient(180deg, #0284c7 0%, #38bdf8 40%, #fdba74 75%, #fb923c 100%)",
+  pinball: "linear-gradient(180deg, #1e1b4b 0%, #4c1d95 45%, #be185d 82%, #f43f5e 100%)",
+  glacier: "linear-gradient(180deg, #0369a1 0%, #38bdf8 45%, #bae6fd 80%, #f0f9ff 100%)",
+  prism: "linear-gradient(180deg, #020617 0%, #1e1b4b 45%, #4c1d95 82%, #831843 100%)",
+};
+
+let makerWorldsPromise: Promise<typeof import("./portal-art/makerWorlds")> | null = null;
+function loadMakerWorlds() {
+  if (!makerWorldsPromise) {
+    makerWorldsPromise = import("./portal-art/makerWorlds");
+  }
+  return makerWorldsPromise;
+}
+if (typeof window !== "undefined") {
+  void loadMakerWorlds();
+}
+
 function WorldArt({ place, moment }: { place: PlaceId; moment: MakerMomentId }) {
   const canvasRef = useRef<HTMLCanvasElement>(null);
+  const [ready, setReady] = useState(false);
+  const poster = MAKER_POSTERS[place];
 
   useEffect(() => {
     const canvas = canvasRef.current;
@@ -73,6 +101,8 @@ function WorldArt({ place, moment }: { place: PlaceId; moment: MakerMomentId }) 
     let visible = true;
     let start = performance.now();
     const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
+
+    setReady(false);
 
     const tick = (now: number) => {
       raf = 0;
@@ -113,15 +143,16 @@ function WorldArt({ place, moment }: { place: PlaceId; moment: MakerMomentId }) 
     resizeObserver.observe(canvas);
     reducedMotion.addEventListener("change", sync);
 
-    import("./portal-art/makerWorlds")
+    loadMakerWorlds()
       .then(({ mountMakerWorld }) => {
         if (cancelled || !canvasRef.current) return;
         try {
           controller = mountMakerWorld(canvasRef.current, place, moment);
           controller.update(0.8);
+          setReady(true);
           sync();
         } catch {
-          // Graceful fallback if WebGL is unavailable.
+          // Poster / sky backdrop stays cleanly visible if WebGL is unavailable.
         }
       })
       .catch(() => undefined);
@@ -137,7 +168,23 @@ function WorldArt({ place, moment }: { place: PlaceId; moment: MakerMomentId }) 
     };
   }, [place, moment]);
 
-  return <canvas ref={canvasRef} className="casual-card-canvas" aria-hidden="true" />;
+  return (
+    <span className="casual-3d-wrap" style={{ background: MAKER_BACKDROPS[place] }} aria-hidden="true">
+      {poster && (
+        <img
+          src={poster}
+          alt=""
+          width={640}
+          height={480}
+          loading="eager"
+          decoding="async"
+          draggable={false}
+          className="casual-3d-poster"
+        />
+      )}
+      <canvas ref={canvasRef} className="casual-card-canvas casual-3d-canvas" data-ready={ready ? "true" : "false"} />
+    </span>
+  );
 }
 
 export default function CasualWorldMaker({ request }: { request?: { place: PlaceId; nonce: number } }) {
