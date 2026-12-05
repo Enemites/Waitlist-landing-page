@@ -1,135 +1,442 @@
 <!doctype html>
 <html lang="en">
-<head><meta charset="UTF-8"><title>Realms Casual: in-world screen</title>
+<head>
+<meta charset="UTF-8">
+<title>Realms Casual: Vespera — Masterpiece Concept Screen</title>
 <link rel="stylesheet" href="/design/screen-compositions/shared.css">
 <style>
-.screen-main{--ink:#eef0fb;--muted:#9aa3c2;--accent:#b9b3f5;--panel:#0c1124e6;--panel-line:#ffffff17;--shade:#070b18f0;--label-halo:#0b1022;background:#0b1022}
-.brand{display:flex;align-items:center;gap:16px}
-.brand strong{font-size:20px;letter-spacing:-.03em}
-.brand .mono{font-size:11px;color:var(--muted)}
-.brand i{width:1px;height:22px;background:#ffffff22}
-.tide{color:var(--ink)}
-.tide b{color:var(--accent);font-weight:600}
-.tide svg{width:16px;height:16px;fill:none;stroke:var(--accent);stroke-width:2}
-.reserve{display:flex;align-items:center;gap:12px;font-size:13px;color:var(--muted)}
-.cells{display:flex;gap:4px}
-.cells span{width:22px;height:10px;border-radius:3px;background:#ffffff1a}
-.cells span.on{background:var(--accent)}
-.reserve strong{color:var(--ink);font:600 13px/1 Mono,monospace}
+@font-face{font-family:SerifDisplay;src:url('/node_modules/@fontsource/instrument-serif/files/instrument-serif-latin-400-normal.woff2') format('woff2');font-weight:400;font-style:normal;font-display:block}
+@font-face{font-family:SerifDisplay;src:url('/node_modules/@fontsource/instrument-serif/files/instrument-serif-latin-400-italic.woff2') format('woff2');font-weight:400;font-style:italic;font-display:block}
 
-.story{left:28px;bottom:28px;width:430px;padding:24px 26px}
-.story .mono{font-size:11px;color:var(--accent)}
-.story p{margin-top:12px;font-size:17px;line-height:1.6;color:var(--ink)}
-.story .note{display:flex;align-items:center;gap:10px;margin-top:18px;padding-top:16px;border-top:1px solid #ffffff12;font-size:13px;color:var(--muted)}
-.story .note svg{width:16px;height:16px;fill:none;stroke:var(--muted);stroke-width:1.8}
+.screen-main{
+  --ink:#f9f4ea;
+  --muted:#c6bfb1;
+  --subtle:#98938a;
+  --gold:#f3c87d;
+  --gold-soft:#f3c87d44;
+  --panel:rgba(12, 16, 28, 0.74);
+  --panel-line:rgba(249, 236, 210, 0.18);
+  --shade:rgba(8, 12, 22, 0.78);
+  background:#0a0e1a;
+}
 
-.decide{right:28px;top:100px;width:390px;padding:24px}
-.decide h2{font-size:22px;letter-spacing:-.03em;font-weight:600}
-.decide .lead{margin-top:6px;font-size:13px;color:var(--muted)}
+/* Full-bleed painterly masterpiece world */
+.painting{
+  position:absolute;
+  inset:0;
+  width:100%;
+  height:100%;
+  object-fit:cover;
+  object-position:34% 50%;
+}
+
+/* Ultra-delicate cinematic grading scrims — preserve 100% of the luminous sky, sea, and traveler */
+.scrim-top{
+  position:absolute;
+  inset:0 0 auto;
+  height:150px;
+  background:linear-gradient(180deg, rgba(8, 12, 22, 0.72) 0%, rgba(8, 12, 22, 0.28) 52%, transparent 100%);
+  pointer-events:none;
+}
+.scrim-bottom{
+  position:absolute;
+  inset:auto 0 0;
+  height:230px;
+  background:linear-gradient(0deg, rgba(7, 10, 19, 0.84) 0%, rgba(7, 10, 19, 0.34) 55%, transparent 100%);
+  pointer-events:none;
+}
+.scrim-right{
+  position:absolute;
+  inset:0 0 0 auto;
+  width:520px;
+  background:linear-gradient(270deg, rgba(9, 13, 24, 0.56) 0%, rgba(9, 13, 24, 0.16) 62%, transparent 100%);
+  pointer-events:none;
+}
+
+/* Whisper-quiet museum-grade top bar */
+.topbar{
+  height:82px;
+  padding:0 34px;
+  background:none;
+}
+.brand{display:flex;align-items:center;gap:18px}
+.brand strong{
+  font:400 32px/1 SerifDisplay,Georgia,serif;
+  letter-spacing:.03em;
+  color:var(--ink);
+  text-shadow:0 2px 16px rgba(0,0,0,.45);
+}
+.brand i{width:1px;height:20px;background:rgba(249, 236, 210, 0.28)}
+.brand .mono{
+  font-size:10.5px;
+  letter-spacing:.14em;
+  color:rgba(249, 244, 234, 0.78);
+}
+
+.tide{
+  gap:10px;
+  height:36px;
+  padding:0 16px;
+  background:rgba(11, 15, 27, 0.64);
+  border:1px solid rgba(243, 200, 125, 0.26);
+  backdrop-filter:blur(14px);
+  color:var(--ink);
+  font-size:12.5px;
+}
+.tide svg{width:15px;height:15px;fill:none;stroke:var(--gold);stroke-width:1.7}
+.tide .sep{color:rgba(249,244,234,.56)}
+.tide b{color:var(--gold);font:600 12.5px/1 Mono,monospace;letter-spacing:.04em}
+
+.resonance{
+  display:flex;
+  align-items:center;
+  gap:14px;
+  padding:8px 16px;
+  border-radius:999px;
+  border:1px solid rgba(249, 236, 210, 0.16);
+  background:rgba(11, 15, 27, 0.58);
+  backdrop-filter:blur(14px);
+  font-size:12px;
+  color:var(--muted);
+}
+.gems{display:flex;align-items:center;gap:8px}
+.gems span{
+  width:9px;
+  height:9px;
+  transform:rotate(45deg);
+  border:1.2px solid rgba(249, 236, 210, 0.36);
+  background:transparent;
+}
+.gems span.on{
+  border-color:var(--gold);
+  background:var(--gold);
+  box-shadow:0 0 10px rgba(243, 200, 125, 0.68);
+}
+.resonance strong{color:var(--ink);font:600 12px/1 Mono,monospace}
+
+/* Diegetic in-world landmark callouts floating directly over the painting */
+.diegetic-layer{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.pin-title{
+  font:600 12px/1 Manrope,sans-serif;
+  letter-spacing:.06em;
+  text-transform:uppercase;
+  fill:#fbf4e6;
+  paint-order:stroke;
+  stroke:rgba(10, 14, 24, 0.72);
+  stroke-width:4px;
+  stroke-linejoin:round;
+}
+.pin-sub{
+  font:500 10px/1 Mono,monospace;
+  letter-spacing:.1em;
+  text-transform:uppercase;
+  fill:var(--gold);
+  paint-order:stroke;
+  stroke:rgba(10, 14, 24, 0.72);
+  stroke-width:4px;
+  stroke-linejoin:round;
+}
+
+/* Bottom-left poetic journal card — tucked cleanly below the horizon, leaving traveler & lantern unobstructed */
+.panel{
+  backdrop-filter:blur(18px);
+  border:1px solid var(--panel-line);
+  border-radius:14px;
+  background:var(--panel);
+  box-shadow:0 24px 60px rgba(4, 7, 15, 0.58), inset 0 1px 0 rgba(255, 244, 224, 0.12);
+}
+
+.story{
+  left:34px;
+  bottom:24px;
+  width:438px;
+  padding:16px 22px 15px;
+}
+.story .kicker{
+  display:flex;
+  align-items:center;
+  gap:9px;
+  font-size:10.5px;
+  letter-spacing:.14em;
+  color:var(--gold);
+}
+.story .kicker::before{
+  content:"";
+  width:6px;
+  height:6px;
+  transform:rotate(45deg);
+  background:var(--gold);
+}
+.story p{
+  margin-top:8px;
+  font:400 14.5px/1.55 Manrope,sans-serif;
+  color:var(--ink);
+}
+.story .note{
+  display:flex;
+  align-items:center;
+  gap:9px;
+  margin-top:12px;
+  padding-top:10px;
+  border-top:1px solid rgba(249, 236, 210, 0.12);
+  font:500 11.5px/1.35 Manrope,sans-serif;
+  color:var(--muted);
+}
+.story .note i{
+  color:var(--gold);
+  font-style:normal;
+  font-size:11px;
+}
+
+/* Right-side museum-grade Editorial Decision Folio */
+.decide{
+  right:34px;
+  top:116px;
+  width:396px;
+  padding:26px 24px 22px;
+}
+.decide .eyebrow{
+  font-size:10px;
+  letter-spacing:.16em;
+  color:var(--gold);
+}
+.decide h2{
+  margin-top:6px;
+  font:400 32px/1.08 SerifDisplay,Georgia,serif;
+  letter-spacing:.01em;
+  color:var(--ink);
+}
+.decide .lead{
+  margin-top:8px;
+  font-size:13px;
+  line-height:1.5;
+  color:var(--muted);
+}
 .options{display:grid;gap:10px;margin-top:20px}
-.option{display:grid;grid-template-columns:24px 1fr;gap:14px;align-items:start;padding:14px 16px;border:1px solid #ffffff14;border-radius:10px;background:#ffffff05}
-.option h3{font-size:15px;font-weight:600}
-.option p{margin-top:3px;font-size:12.5px;color:var(--muted)}
-.option .cost{display:inline-flex;gap:6px;align-items:center;margin-top:9px;font:500 10.5px/1 Mono,monospace;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
-.option .cost i{display:inline-block;width:8px;height:8px;border-radius:2px;background:var(--accent)}
-.option .cost i.off{background:#ffffff26}
-.option.hover{border-color:#b9b3f580;background:#b9b3f514}
-.option.hover .key{border-color:var(--accent);color:var(--accent)}
-.decide .foot{margin-top:16px;font-size:12px;color:var(--muted)}
+.option{
+  display:grid;
+  grid-template-columns:28px 1fr;
+  gap:14px;
+  align-items:start;
+  padding:15px 16px;
+  border:1px solid rgba(249, 236, 210, 0.14);
+  border-radius:11px;
+  background:rgba(255, 248, 235, 0.035);
+}
+.option .numeral{
+  display:inline-grid;
+  place-items:center;
+  width:28px;
+  height:28px;
+  border-radius:7px;
+  border:1px solid rgba(249, 236, 210, 0.22);
+  font:400 16px/1 SerifDisplay,Georgia,serif;
+  color:var(--muted);
+}
+.option h3{
+  font:600 15px/1.25 Manrope,sans-serif;
+  color:var(--ink);
+}
+.option p{
+  margin-top:3px;
+  font-size:12.5px;
+  line-height:1.45;
+  color:var(--muted);
+}
+.option .cost{
+  display:inline-flex;
+  gap:7px;
+  align-items:center;
+  margin-top:10px;
+  font:500 10px/1 Mono,monospace;
+  letter-spacing:.1em;
+  text-transform:uppercase;
+  color:var(--muted);
+}
+.option .cost i{
+  display:inline-block;
+  width:6px;
+  height:6px;
+  transform:rotate(45deg);
+  background:var(--gold);
+}
+.option .cost i.off{
+  background:transparent;
+  border:1px solid rgba(249, 236, 210, 0.3);
+}
 
-.timeline{left:50%;bottom:28px;transform:translateX(-30%);display:flex;align-items:center;gap:0;padding:12px 20px}
-.step{display:flex;align-items:center;gap:8px;font-size:12px;color:var(--muted)}
-.step i{width:9px;height:9px;border-radius:50%;border:1.5px solid var(--muted)}
-.step.done i{background:var(--muted)}
-.step.now{color:var(--ink)}
-.step.now i{border-color:var(--accent);background:var(--accent);box-shadow:0 0 0 4px #b9b3f533}
-.timeline .rule{width:34px;height:1px;margin:0 12px;background:#ffffff26}
-.scale{position:absolute;right:28px;bottom:34px;display:flex;align-items:center;gap:10px;font:500 11px/1 Mono,monospace;color:var(--muted)}
-.scale span{display:block;width:90px;height:6px;border:1.5px solid var(--muted);border-top:0}
-</style></head>
+/* Primary hovered/focused choice — warm antique gold luminosity */
+.option.active{
+  border-color:rgba(243, 200, 125, 0.62);
+  background:linear-gradient(135deg, rgba(243, 200, 125, 0.16), rgba(243, 200, 125, 0.05));
+  box-shadow:0 8px 24px rgba(0, 0, 0, 0.28);
+}
+.option.active .numeral{
+  border-color:var(--gold);
+  background:rgba(243, 200, 125, 0.16);
+  color:var(--gold);
+}
+.option.active .cost{color:var(--gold)}
+
+.decide .foot{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  margin-top:18px;
+  padding-top:14px;
+  border-top:1px solid rgba(249, 236, 210, 0.12);
+  font-size:11.5px;
+  color:var(--subtle);
+}
+.decide .foot span{font:500 10px/1 Mono,monospace;letter-spacing:.1em;text-transform:uppercase;color:var(--gold)}
+
+/* Quiet chapter rhythm bar at bottom-right/center */
+.timeline{
+  right:34px;
+  bottom:24px;
+  display:flex;
+  align-items:center;
+  padding:11px 20px;
+  border-radius:999px;
+}
+.step{display:flex;align-items:center;gap:8px;font-size:11.5px;color:var(--muted)}
+.step i{
+  width:7px;
+  height:7px;
+  transform:rotate(45deg);
+  border:1.2px solid rgba(249, 236, 210, 0.45);
+}
+.step.done i{background:rgba(249, 236, 210, 0.72);border-color:rgba(249, 236, 210, 0.72)}
+.step.now{color:var(--ink);font-weight:600}
+.step.now i{
+  border-color:var(--gold);
+  background:var(--gold);
+  box-shadow:0 0 10px rgba(243, 200, 125, 0.85);
+}
+.timeline .rule{width:24px;height:1px;margin:0 10px;background:rgba(249, 236, 210, 0.22)}
+</style>
+</head>
 <body>
-<script>
-window.WORLD = {
-  seed: 31,
-  sea: 0.28,
-  step: 0.055,
-  palette: { deep: '#060a17', shallow: '#0f1730', low: '#1f2749', high: '#3d4777', coast: '#c9c4fbcc', seaLine: '#5a62a12e', line: '#b9b3f52e', indexLine: '#b9b3f552' },
-  height(x, y, fbm) {
-    const n = fbm(x / 240, y / 240);
-    const shore = Math.max(0, Math.min(1, (470 - x + n * 260) / 190)) * 0.72;
-    return -0.06 + 0.14 * n + shore
-      + gauss(x, y, 930, 500, 150, 0.7) + gauss(x, y, 1010, 430, 80, 0.22)
-      + gauss(x, y, 1120, 230, 48, 0.42) + gauss(x, y, 640, 820, 60, 0.3);
-  },
-};
-</script>
-<script src="/design/screen-compositions/world.js"></script>
 <div class="screen-main">
-  <canvas class="world"></canvas>
-  <svg class="map-layer" viewBox="0 0 1600 1000">
-    <!-- Your trail from the shore station to the crossing -->
-    <path d="M330 566C380 580 420 600 470 600" fill="none" stroke="#eef0fb" stroke-opacity=".55" stroke-width="2" stroke-dasharray="2 7" stroke-linecap="round"/>
-    <!-- Crossing -->
-    <g stroke="#cfd3ea" stroke-linecap="round">
-      <path d="M470 592 800 552M472 608 802 568" stroke-width="2" fill="none"/>
-      <path d="M500 590v14M540 585v14M580 580v14M620 575v14M660 570v14M700 565v14M740 560v14M780 555v14" stroke-width="1.2" stroke-opacity=".6"/>
+  <img class="painting" src="/design/source-assets/realms/screens/vespera-painting.jpg" alt="" />
+  <div class="scrim-top"></div>
+  <div class="scrim-bottom"></div>
+  <div class="scrim-right"></div>
+
+  <!-- Minimal diegetic world callouts pinned cleanly to the painted architecture -->
+  <svg class="diegetic-layer" viewBox="0 0 1600 1000">
+    <!-- Leaning Belfry Lantern Pin -->
+    <g>
+      <circle cx="888" cy="166" r="24" fill="none" stroke="#f3c87d" stroke-opacity=".35" stroke-width="1"/>
+      <rect x="883" y="161" width="10" height="10" transform="rotate(45 888 166)" fill="#f3c87d" stroke="#0b0f1b" stroke-width="1.6"/>
+      <path d="M904 166h40" stroke="#f3c87d" stroke-opacity=".72" stroke-width="1.2"/>
+      <text class="pin-title" x="954" y="164">The Great Belfry</text>
+      <text class="pin-sub" x="954" y="182">Lantern lit · 40 yrs silent</text>
     </g>
-    <!-- Lower channel -->
-    <path d="M1000 610C1040 680 1080 720 1170 790" fill="none" stroke="#b9b3f5" stroke-width="2" stroke-dasharray="6 8" stroke-opacity=".7"/>
-    <!-- Archive -->
-    <g transform="rotate(-8 910 470)">
-      <rect x="840" y="420" width="150" height="96" rx="4" fill="#262d52" stroke="#c9c4fb" stroke-opacity=".7" stroke-width="1.5"/>
-      <rect x="872" y="446" width="58" height="44" rx="2" fill="#1a2040" stroke="#c9c4fb" stroke-opacity=".35"/>
-      <path d="M840 468h150" stroke="#c9c4fb" stroke-opacity=".25"/>
+
+    <!-- Submerged Lower Arch Pin -->
+    <g>
+      <circle cx="678" cy="496" r="14" fill="none" stroke="#f9f4ea" stroke-opacity=".38" stroke-width="1"/>
+      <circle cx="678" cy="496" r="4.5" fill="#f9f4ea" stroke="#0b0f1b" stroke-width="1.4"/>
+      <path d="M692 496h34" stroke="#f9f4ea" stroke-opacity=".55" stroke-width="1"/>
+      <text class="pin-title" x="734" y="494">Lower Arch</text>
+      <text class="pin-sub" x="734" y="511">Wet footprints inside</text>
     </g>
-    <!-- Relay with its last pulse -->
-    <circle cx="968" cy="436" r="34" fill="none" stroke="#b9b3f5" stroke-opacity=".25"/>
-    <circle cx="968" cy="436" r="18" fill="none" stroke="#b9b3f5" stroke-opacity=".5"/>
-    <circle cx="968" cy="436" r="6" fill="#b9b3f5"/>
-    <!-- Shore station -->
-    <rect x="312" y="548" width="36" height="36" rx="4" fill="#262d52" stroke="#c9c4fb" stroke-opacity=".6" stroke-width="1.5"/>
-    <!-- You -->
-    <circle cx="772" cy="560" r="16" fill="#eef0fb" fill-opacity=".14"/>
-    <circle cx="772" cy="560" r="7" fill="#eef0fb" stroke="#0b1022" stroke-width="2"/>
-    <!-- Labels -->
-    <text class="label" x="852" y="400">Archive</text>
-    <text class="label" x="1012" y="432">Relay</text><text class="sublabel" x="1012" y="450">SIGNAL LOST</text>
-    <text class="label" x="580" y="545">Crossing</text><text class="sublabel" x="580" y="628">FLOODS AT HIGH TIDE</text>
-    <text class="label" x="1100" y="822">Lower channel</text>
-    <text class="label" x="280" y="612">Shore station</text>
-    <text class="label" x="760" y="530">You</text>
   </svg>
 
+  <!-- Museum-grade Top Bar -->
   <div class="topbar">
-    <div class="brand"><strong>The Tidal Archive</strong><i></i><span class="mono">Chapter 1 · The signal</span></div>
-    <div class="chip tide"><svg viewBox="0 0 24 24"><path d="M2 15c3 0 3-2 6-2s3 2 6 2 3-2 6-2M2 20c3 0 3-2 6-2s3 2 6 2 3-2 6-2M12 3v7m-3-3 3 3 3-3"/></svg>Tide rising<span style="color:var(--muted)">Crossing floods in</span><b>02:10</b></div>
-    <div class="reserve">Power reserve<div class="cells"><span class="on"></span><span class="on"></span><span class="on"></span><span></span><span></span></div><strong>3/5</strong></div>
-  </div>
-
-  <div class="panel story">
-    <span class="mono">06:40 · On the crossing</span>
-    <p>The relay on the archive roof blinks once, then goes dark. Somewhere inside, a radio is still trying to reach the shore.</p>
-    <div class="note"><svg viewBox="0 0 24 24"><path d="M5 3h14v18H5ZM9 8h6M9 12h6M9 16h4"/></svg>Field note added: the relay runs on the archive's reserve.</div>
-  </div>
-
-  <div class="panel decide">
-    <h2>What do you do first?</h2>
-    <p class="lead">The tide will not wait for all three.</p>
-    <div class="options">
-      <div class="option hover"><span class="key">1</span><div><h3>Wake the relay</h3><p>Answer the signal before it fades.</p><span class="cost"><i></i><i></i><i class="off"></i>Uses 2 reserve</span></div></div>
-      <div class="option"><span class="key">2</span><div><h3>Raise the crossing</h3><p>Keep the way back to shore open.</p><span class="cost"><i></i><i class="off"></i><i class="off"></i>Uses 1 reserve</span></div></div>
-      <div class="option"><span class="key">3</span><div><h3>Follow the lower channel</h3><p>Footprints lead under the archive.</p><span class="cost"><i class="off"></i><i class="off"></i><i class="off"></i>No reserve</span></div></div>
+    <div class="brand">
+      <strong>Vespera</strong>
+      <i></i>
+      <span class="mono">Sunken Causeway · Low Tide</span>
     </div>
-    <p class="foot">Your choice stays on the map.</p>
+
+    <div class="chip tide">
+      <svg viewBox="0 0 24 24"><path d="M2 15c3 0 3-2 6-2s3 2 6 2 3-2 6-2M2 20c3 0 3-2 6-2s3 2 6 2 3-2 6-2M12 4a4 4 0 0 0 0 8"/></svg>
+      <span>Tide returning</span>
+      <span class="sep">Causeway submerges in</span>
+      <b>04:12</b>
+    </div>
+
+    <div class="resonance">
+      <span>Resonance</span>
+      <div class="gems">
+        <span class="on"></span>
+        <span class="on"></span>
+        <span class="on"></span>
+        <span></span>
+        <span></span>
+      </div>
+      <strong>3/5</strong>
+    </div>
   </div>
 
-  <div class="panel timeline">
-    <div class="step done"><i></i>Arrived</div><span class="rule"></span>
-    <div class="step done"><i></i>Signal heard</div><span class="rule"></span>
-    <div class="step now"><i></i>First move</div><span class="rule"></span>
-    <div class="step"><i></i>High tide</div>
+  <!-- Bottom-left Poetic Story Journal -->
+  <div class="panel story">
+    <span class="mono kicker">Dusk · On the causeway</span>
+    <p>The bronze bell kept silence since the sea took the lower town. Tonight, a single lantern answers from inside the leaning belfry.</p>
+    <div class="note">
+      <i>✦</i>
+      <span>Journal updated — Someone crossed this stone before you.</span>
+    </div>
   </div>
-  <div class="scale"><span></span>200 m</div>
+
+  <!-- Right-side Editorial Decision Folio -->
+  <div class="panel decide">
+    <span class="mono eyebrow">At the threshold</span>
+    <h2>What calls you first?</h2>
+    <p class="lead">The tide will close the stone causeway before all three.</p>
+    <div class="options">
+      <div class="option active">
+        <span class="numeral">I</span>
+        <div>
+          <h3>Ring the harbor bell</h3>
+          <p>Answer the lantern before the sea wind dies.</p>
+          <span class="cost"><i></i><i></i><i class="off"></i>Uses 2 resonance</span>
+        </div>
+      </div>
+      <div class="option">
+        <span class="numeral">II</span>
+        <div>
+          <h3>Hold the tidal sluice</h3>
+          <p>Keep the stone causeway above the rising sea.</p>
+          <span class="cost"><i></i><i class="off"></i><i class="off"></i>Uses 1 resonance</span>
+        </div>
+      </div>
+      <div class="option">
+        <span class="numeral">III</span>
+        <div>
+          <h3>Enter the lower arch</h3>
+          <p>Follow wet footprints beneath the sanctuary steps.</p>
+          <span class="cost"><i class="off"></i><i class="off"></i><i class="off"></i>No resonance</span>
+        </div>
+      </div>
+    </div>
+    <div class="foot">
+      Every choice reshapes the shoreline.
+      <span>Living world</span>
+    </div>
+  </div>
+
+  <!-- Quiet Chapter Rhythm -->
+  <div class="panel timeline">
+    <div class="step done"><i></i>Arrival</div>
+    <span class="rule"></span>
+    <div class="step done"><i></i>The Lantern</div>
+    <span class="rule"></span>
+    <div class="step now"><i></i>First Move</div>
+    <span class="rule"></span>
+    <div class="step"><i></i>High Tide</div>
+  </div>
 </div>
+<script>
+window.addEventListener('load', () => {
+  const img = document.querySelector('.painting');
+  const ready = () => { document.body.dataset.ready = 'true'; };
+  if (img && !img.complete) img.addEventListener('load', ready, { once: true });
+  else ready();
+});
+</script>
 </body>
 </html>

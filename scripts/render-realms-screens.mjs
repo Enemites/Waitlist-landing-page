@@ -10,21 +10,34 @@ const sourceDir = path.join(root, 'design/source-assets/realms/screens');
 const webDir = path.join(root, 'public/assets/realms/screens');
 await Promise.all([mkdir(sourceDir, { recursive: true }), mkdir(webDir, { recursive: true })]);
 
-// Only source artboards and their local fonts are served to the screenshot renderer.
+// Only source artboards, local artwork, and local fonts are served to the screenshot renderer.
 const server = createServer(async (request, response) => {
   const pathname = decodeURIComponent(new URL(request.url, 'http://localhost').pathname);
   const allowed = /^\/design\/screen-compositions\/(casual\.html|competitive\.html|shared\.css|world\.js)$/.test(pathname)
-    || /^\/node_modules\/@fontsource-variable\/(manrope|jetbrains-mono)\/files\/[\w-]+\.woff2$/.test(pathname);
+    || /^\/design\/source-assets\/realms\/screens\/[\w-]+\.(jpg|jpeg|png|webp)$/.test(pathname)
+    || /^\/node_modules\/@fontsource-variable\/(manrope|jetbrains-mono)\/files\/[\w-]+\.woff2$/.test(pathname)
+    || /^\/node_modules\/@fontsource\/instrument-serif\/files\/[\w-]+\.woff2$/.test(pathname);
   if (!allowed) { response.writeHead(404).end(); return; }
   try {
     const data = await readFile(path.join(root, pathname));
-    const type = { '.html': 'text/html; charset=utf-8', '.css': 'text/css', '.js': 'text/javascript' }[path.extname(pathname)] ?? 'font/woff2';
+    const type = {
+      '.html': 'text/html; charset=utf-8',
+      '.css': 'text/css',
+      '.js': 'text/javascript',
+      '.jpg': 'image/jpeg',
+      '.jpeg': 'image/jpeg',
+      '.png': 'image/png',
+      '.webp': 'image/webp',
+    }[path.extname(pathname)] ?? 'font/woff2';
     response.writeHead(200, { 'Content-Type': type });
     response.end(data);
   } catch { response.writeHead(404).end(); }
 });
 await new Promise(resolve => server.listen(0, '127.0.0.1', resolve));
-const browser = await chromium.launch({ headless: true });
+import { existsSync } from 'node:fs';
+const executablePath = process.env.PLAYWRIGHT_CHROMIUM_EXECUTABLE_PATH
+  || (existsSync('/usr/bin/google-chrome') ? '/usr/bin/google-chrome' : undefined);
+const browser = await chromium.launch({ headless: true, executablePath });
 try {
   const page = await browser.newPage({ viewport: { width: 1700, height: 1100 }, deviceScaleFactor: 1.25 });
   for (const entry of ['casual', 'competitive']) {

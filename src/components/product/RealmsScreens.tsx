@@ -4,7 +4,7 @@ const screenCopy = {
   casual: {
     heading: <>Another world.<br /><span>Another first move.</span></>,
     copy: 'Find an unfamiliar place. Read the situation. Decide what happens next.',
-    alt: 'Concept screenshot of a Casual world in play: a topographic map of the Tidal Archive, a story note, and three first moves with their cost to the power reserve.',
+    alt: 'Concept screenshot of Vespera, a painted twilight sanctuary world in Realms: a cloaked traveler holding a lantern on a wet stone causeway facing a half-submerged bell tower, paired with a story journal and three editorial choices.',
   },
   competitive: {
     heading: <>From the lobby.<br /><span>Into the match.</span></>,
