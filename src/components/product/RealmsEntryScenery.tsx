@@ -1,12 +1,12 @@
 import type { CSSProperties } from "react";
 
 /**
- * Scenery around the entry map: each mode gets its own surroundings, not just a recolored map.
- * Casual is a pale day moon over soft grey ridges, Focused is a quiet lens drawn on one summit,
- * Competitive is an arena with banners for both sides. All decorative.
+ * Full-bleed atmospheric scenery around the interactive Realms field selector:
+ * - Competitive: glowing gold & crimson arena tiers, waving dual team banners, rising hot embers.
+ * - Focused: luminous emerald vertical light shaft, calibrated compass lens rings with degree ticks.
+ * - Casual: playful pastel twilight aurora, crescent moon, drifting soft clouds, and misty horizon ridges.
  */
 
-// Deterministic ridgeline so the prerendered page and the client agree.
 function ridge(seed: number, base: number, amp: number, width = 1440, height = 240) {
   const points: string[] = [];
   for (let x = -60; x <= width + 60; x += 24) {
@@ -28,19 +28,21 @@ function CasualScenery() {
       <span className="scn-moon" />
       <span className="scn-cloud scn-cloud--a" />
       <span className="scn-cloud scn-cloud--b" />
+      <span className="scn-casual-orb scn-casual-orb--1" />
+      <span className="scn-casual-orb scn-casual-orb--2" />
       <svg className="scn-ridges" viewBox="0 0 1440 240" preserveAspectRatio="none">
         <defs>
           <linearGradient id="scn-ridge-front" x1="0" y1="0" x2="0" y2="1">
-            <stop offset="0" stopColor="#fafafb" />
+            <stop offset="0" stopColor="#fafaff" />
             <stop offset="1" stopColor="#ffffff" />
           </linearGradient>
         </defs>
         <g className="scn-ridge scn-ridge--far">
-          <path d={ridge(1.2, 150, 120)} fill="#ededf1" />
+          <path d={ridge(1.2, 150, 120)} fill="#e6effc" />
           <path d={ridge(1.2, 150, 120).replace(/Z$/, "")} className="scn-ridge-rim" />
         </g>
         <g className="scn-ridge scn-ridge--mid">
-          <path d={ridge(3.4, 190, 90)} fill="#f5f5f7" />
+          <path d={ridge(3.4, 190, 90)} fill="#f3f5fc" />
         </g>
         <path d={ridge(5.9, 226, 48)} fill="url(#scn-ridge-front)" />
       </svg>
@@ -51,20 +53,34 @@ function CasualScenery() {
 function FocusedScenery() {
   return (
     <svg className="scn-lens" viewBox="-400 -400 800 800">
-      <circle r="120" className="scn-lens-ring" />
-      <circle r="210" className="scn-lens-ring scn-lens-ring--faint" />
+      <circle r="135" className="scn-lens-ring" />
+      <circle r="225" className="scn-lens-ring scn-lens-ring--dashed" />
+      <circle r="315" className="scn-lens-ring scn-lens-ring--faint" />
+      <line x1="-350" y1="0" x2="-240" y2="0" className="scn-lens-axis" />
+      <line x1="240" y1="0" x2="350" y2="0" className="scn-lens-axis" />
+      <line x1="0" y1="-350" x2="0" y2="-240" className="scn-lens-axis" />
+      <line x1="0" y1="240" x2="0" y2="350" className="scn-lens-axis" />
     </svg>
   );
 }
 
 const banner = (style: CSSProperties) => style;
+const embers = [
+  { left: "14%", delay: "-0.4s", dur: "3.2s" },
+  { left: "22%", delay: "-1.6s", dur: "2.8s" },
+  { left: "29%", delay: "-0.9s", dur: "3.6s" },
+  { left: "36%", delay: "-2.2s", dur: "3.1s" },
+  { left: "44%", delay: "-1.1s", dur: "2.9s" },
+  { left: "62%", delay: "-1.9s", dur: "3.5s" },
+  { left: "74%", delay: "-0.6s", dur: "3.0s" },
+];
 
 function CompetitiveScenery() {
   return (
     <>
       <svg className="scn-arena" viewBox="0 0 1440 260" preserveAspectRatio="none">
         {[0, 1, 2, 3].map((i) => (
-          <ellipse key={i} cx="790" cy={300} rx={720 - i * 130} ry={190 - i * 34} className={`scn-tier scn-tier--${i}`} />
+          <ellipse key={i} cx="720" cy={300} rx={720 - i * 130} ry={190 - i * 34} className={`scn-tier scn-tier--${i}`} />
         ))}
       </svg>
       <div className="scn-banners">
@@ -76,6 +92,11 @@ function CompetitiveScenery() {
           <path d="M0 0h60v150l-30-22-30 22Z" />
           <circle cx="30" cy="64" r="10" className="scn-banner-mark scn-banner-mark--ring" />
         </svg>
+      </div>
+      <div className="scn-embers">
+        {embers.map((e, i) => (
+          <i key={i} style={{ left: e.left, animationDelay: e.delay, animationDuration: e.dur } as CSSProperties} />
+        ))}
       </div>
       <span className="scn-haze" />
     </>

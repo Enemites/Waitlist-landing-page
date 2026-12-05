@@ -162,7 +162,7 @@
   object-fit: cover;
   object-position: center center;
 }
-.casual-portal-fallback > :is(svg, canvas, img), .casual-portal-camera > :is(svg, canvas, img, span) {
+.casual-portal-fallback > :is(svg, canvas, img), .casual-portal-camera > :is(svg, canvas, img, .casual-3d-wrap) {
   display: block;
   width: 100%;
   height: 100%;
@@ -445,7 +445,7 @@
 }
 .casual-card-inner { position: relative; }
 .casual-card-art { position: relative; aspect-ratio: 4 / 3; overflow: hidden; border-radius: 18px; background: #0f172a; }
-.casual-card-art > :is(svg, canvas, span, .casual-card-upside) { position: absolute; inset: 0; display: block; width: 100%; height: 100%; transition: filter 600ms ease; }
+.casual-card-art > :is(svg, canvas, .casual-3d-wrap, .casual-card-upside) { position: absolute; inset: 0; display: block; width: 100%; height: 100%; transition: filter 600ms ease; }
 .casual-card-canvas { object-fit: cover; pointer-events: none; user-select: none; }
 .casual-card-upside { transform: scaleY(-1); filter: hue-rotate(110deg) saturate(1.5); }
 .casual-card-upside > svg { position: absolute; inset: 0; width: 100%; height: 100%; }
