@@ -1,18 +1,16 @@
 import { useEffect, useRef, useState, type ReactNode } from "react";
 import { ArrowDown, ArrowRight, ArrowUp, Check, Footprints, MoonStar, Pause, Play, RadioTower, Send, Split, Waves } from "lucide-react";
-import TidalArchiveScene, { type ArchiveBeat, type ArchiveChoice } from "./TidalArchiveScene";
-import { PlayableScene } from "./CasualWorldScenes";
+import { type ArchiveBeat } from "./TidalArchiveScene";
+import { PORTAL_ART } from "./CasualPortalScenes";
 import { CasualBurst, CasualSecret, useCasualGame } from "./CasualGame";
 
 /*
- * A feed of playable openings, each built to a content contract in docs/CASUAL-PRODUCT-EXAMPLES.md:
- * a quiet mystery where the place already knows you, a rooftop chase that turns out to be a drone
- * returning your label, and a snowball war where one kid on the other team is building your team a
- * snowman. Every opening runs like a story (segments, tap left or right, pause) and is worth watching
- * without a single tap. At the decision the world keeps moving: the default move's ring fills, and
- * how long it waits is part of the world (the rooftop barely waits). A move lands with what it
- * changed, and the moves you made yourself join your trail. Interface stays white on dark; colour
- * belongs to the worlds.
+ * A feed of playable openings: Signal Zero (orbital blackout), Midnight Vault (laser heist),
+ * and Crownfall (shattered sky-citadel arena). Every opening runs like a story (segments,
+ * tap left or right, pause) and is worth watching without a single tap. At the decision the
+ * world keeps moving: the default move's ring fills, and how long it waits is part of the
+ * world. A move lands with what it changed, and the moves you made yourself join your trail.
+ * Interface stays white on dark; colour belongs to the worlds.
  */
 
 type Beat = ArchiveBeat;
@@ -33,51 +31,51 @@ type Playable = {
   choices: Choice[];
 };
 
-// One line of situation per beat. The scenes carry the people, the odd detail and its resolution.
+// One line of situation per beat. The scenes carry the atmosphere, the tension and its resolution.
 const playables: Playable[] = [
   {
     id: "archive", name: "Signal Zero", genre: "Sci-Fi",
     story: {
-      arrive: { kicker: "Ep. 01", title: "The space station went dark.", body: "One airlock is opening from the outside." },
-      signal: { kicker: "Override", title: "A beacon pings your suit ID.", body: "No crew manifest matches the visitor." },
-      choose: { kicker: "Your move", title: "Pressure seals are failing.", body: "The inner blast door lifts." },
+      arrive: { kicker: "Blackout", title: "The outer airlock just opened.", body: "Someone stands in the cryo-fog—wearing your callsign." },
+      signal: { kicker: "Incoming", title: "Your radio cracks with your own voice.", body: "\"Don't touch the blast door. Let me in first.\"" },
+      choose: { kicker: "3 seconds", title: "The inner seal starts to hiss.", body: "They raise a plasma cutter toward the lock." },
     },
     decideMs: 9000,
     fallback: "wave", fallbackKicker: "You held position",
     choices: [
-      { key: "wave", move: "Flash your visor light", title: "They recognize your callsign.", body: "The EVA figure lowers their cutter and hands over a black-box drive from your own ship.", trail: "You answered the outside signal.", stats: [{ label: "Drive recovered", good: true }, { label: "Ally aboard", good: true }, { label: "Hull pressure low", good: false }], x: 522, y: 466, side: "right" },
-      { key: "read", move: "Trace the station relay", title: "The distress call was yours.", body: "Timestamped 48 hours from now. Someone sent the orbital warning back through the relay.", trail: "You traced the future ping.", stats: [{ label: "Timeline clue", good: true }, { label: "Power rerouted", good: true }, { label: "Airlock breached", good: false }], x: 660, y: 284, side: "left" },
-      { key: "descend", move: "Drop to the service deck", title: "The escape pod is already armed.", body: "Warm thrusters, coordinates pre-locked to the planet's dark side. Someone planned your exit.", trail: "You found the hidden pod.", stats: [{ label: "Escape route", good: true }, { label: "Stealth advantage", good: true }, { label: "Left the visitor", good: false }], x: 800, y: 616, side: "left" },
+      { key: "wave", move: "Cut the cabin gravity", title: "You flip the fight upside down.", body: "Zero-G launches their cutter into the ceiling. In the spin, their visor cracks—it really is you.", trail: "You killed the cabin gravity.", stats: [{ label: "Gravity killed", good: true }, { label: "Visor cracked", good: true }, { label: "Oxygen dropping", good: false }], x: 590, y: 495, side: "right" },
+      { key: "read", move: "Vent the airlock", title: "They don't even flinch.", body: "The blast throws them into orbit—and your suit logs a memory timestamped 48 hours from now.", trail: "You vented the double.", stats: [{ label: "Threat ejected", good: true }, { label: "Future log synced", good: true }, { label: "Hull seal damaged", good: false }], x: 755, y: 340, side: "left" },
+      { key: "descend", move: "Open the blast door", title: "They hand you a burning drive.", body: "\"No time. We aren't orbiting Earth anymore.\" Behind them, the planet's continents are all wrong.", trail: "You let yourself aboard.", stats: [{ label: "Black-box secured", good: true }, { label: "Secret unlocked", good: true }, { label: "Airlock unsealed", good: false }], x: 465, y: 660, side: "right" },
     ],
   },
   {
     id: "rooftop", name: "Midnight Vault", genre: "Heist",
     story: {
-      arrive: { kicker: "90s left", title: "The laser grid resets in 12 seconds.", body: "Your crew just locked you inside." },
-      signal: { kicker: "Scan", title: "The vault door is cracked open.", body: "Gold light spills across the marble floor." },
-      choose: { kicker: "Now", title: "Red beams sweep toward your plinth.", body: "No time to hesitate." },
+      arrive: { kicker: "00:12 left", title: "Your crew just sealed the vault.", body: "Red lasers sweep the marble floor. You're still inside." },
+      signal: { kicker: "Live feed", title: "The getaway van is pulling away.", body: "Through the cracked gold door, the real target is still glowing." },
+      choose: { kicker: "Move now", title: "Two beams cross your path.", body: "Lockdown shutters drop in three seconds." },
     },
     decideMs: 3800,
     fallback: "hide", fallbackKicker: "Grid locked",
     choices: [
-      { key: "jump", move: "Vault the laser sweep", title: "Clean clearance by inches.", body: "You snag the ledger from the vault pedestal and cut the backup relay before lockdown.", trail: "You cleared the midnight grid.", stats: [{ label: "Vault breached", good: true }, { label: "Zero alarms", good: true }, { label: "Crew betrayed you", good: false }], x: 605, y: 700, side: "right" },
-      { key: "zip", move: "Spoof the holo-plinth", title: "You hijacked their exit.", body: "The grid locks your double-crossing crew in the lobby while the skylight hatch opens for you.", trail: "You turned the grid on your crew.", stats: [{ label: "Skylight open", good: true }, { label: "Full payout", good: true }, { label: "High heat", good: false }], x: 601, y: 561, side: "right" },
-      { key: "hide", move: "Slip inside the vault", title: "The vault isn't empty.", body: "Another operative is already inside—and offers a 50/50 split if you crack the skylight together.", trail: "You found a rival inside.", stats: [{ label: "Safe from beams", good: true }, { label: "New partner", good: true }, { label: "Split cut", good: false }], x: 366, y: 500, side: "right" },
+      { key: "jump", move: "Slide under the sweep", title: "Clean through by a hair.", body: "You snatch the bearer ledger off the plinth and kill the lobby power before the shutters drop.", trail: "You cleared the midnight grid.", stats: [{ label: "Target secured", good: true }, { label: "Ghost bonus", good: true }, { label: "Crew burned", good: false }], x: 532, y: 630, side: "right" },
+      { key: "zip", move: "Invert the laser grid", title: "You trapped your own crew.", body: "The override locks their escape elevator in the lobby while the rooftop skylight pops open for you.", trail: "You turned the grid on your crew.", stats: [{ label: "Skylight open", good: true }, { label: "Full payout", good: true }, { label: "Police inbound", good: false }], x: 600, y: 470, side: "left" },
+      { key: "hide", move: "Slip into the open vault", title: "Someone beat you here.", body: "A rival thief is already packing the vault—and tosses you a grapple line for a 50/50 split.", trail: "You teamed up with a rival.", stats: [{ label: "Rival allied", good: true }, { label: "Escape gear", good: true }, { label: "Split payout", good: false }], x: 610, y: 280, side: "right" },
     ],
   },
   {
     id: "snowball", name: "Crownfall", genre: "Arena",
     story: {
-      arrive: { kicker: "Final 4", title: "The bridge collapses behind you.", body: "Only one seat left on the drop-ship." },
-      signal: { kicker: "Storm", title: "Two rivals are closing fast.", body: "The VTOL ramp lowers through the rain." },
-      choose: { kicker: "Your call", title: "The final span snaps.", body: "Thrusters flare ten meters ahead." },
+      arrive: { kicker: "Final 4", title: "The sky-citadel is breaking apart.", body: "One emerald bridge left to the extraction spire." },
+      signal: { kicker: "Ambush", title: "Two rivals lock onto your flank.", body: "The bridge pylons crack under their footsteps." },
+      choose: { kicker: "Final move", title: "The span snaps behind you.", body: "Ten meters of open sky to the crown." },
     },
     decideMs: 8000,
     fallback: "build", fallbackKicker: "Span gave way",
     choices: [
-      { key: "charge", move: "Leap for the ramp", title: "Fingertips on hot steel.", body: "You pull yourself aboard as the last pylon drops into the cloud abyss below.", trail: "You claimed the final seat.", stats: [{ label: "Extracted first", good: true }, { label: "Crown secured", good: true }, { label: "Rivals dropped", good: false }], x: 600, y: 712, side: "right" },
-      { key: "build", move: "Sever the winch cable", title: "You swung under the hull.", body: "The snapped cable launches you onto the upper wing as lightning splits the storm behind you.", trail: "You rode the storm cable.", stats: [{ label: "Style clutch", good: true }, { label: "Still alive", good: true }, { label: "No cover", good: false }], x: 396, y: 568, side: "right" },
-      { key: "truce", move: "Pull your rival up", title: "You both make the jump.", body: "The pilot overrides the seat cap—now you enter Round 2 with a loyal duo against the whole lobby.", trail: "You forged a storm alliance.", stats: [{ label: "Duo unlocked", good: true }, { label: "Both survived", good: true }, { label: "Shared bounty", good: false }], x: 735, y: 500, side: "left" },
+      { key: "charge", move: "Overcharge & leap", title: "Boots hit obsidian steel.", body: "You clear the rift as the bridge collapses behind you, sending both pursuers into the cloud sea.", trail: "You claimed the crown spire.", stats: [{ label: "Crown claimed", good: true }, { label: "2 rivals out", good: true }, { label: "Thrusters burnt", good: false }], x: 600, y: 360, side: "right" },
+      { key: "build", move: "Cut the energy tether", title: "You slingshot above the spire.", body: "The snapped emerald conduit whips you onto the highest tower—full view of the final circle.", trail: "You rode the rift conduit.", stats: [{ label: "High ground", good: true }, { label: "Style clutch", good: true }, { label: "Zero cover", good: false }], x: 746, y: 460, side: "left" },
+      { key: "truce", move: "Catch your rival's hand", title: "A sudden 2v2 twist.", body: "You haul them up onto the ledge. Now you hunt the remaining squad together for the crown.", trail: "You forged a rift alliance.", stats: [{ label: "Duo forged", good: true }, { label: "Both alive", good: true }, { label: "Trust fragile", good: false }], x: 498, y: 600, side: "right" },
     ],
   },
 ];
@@ -103,8 +101,31 @@ const mechanics = [
 const spot = (c: Choice) => ({ x: `${((c.x - 318.75) / 562.5) * 100}%`, y: `${(c.y / 1000) * 100}%` });
 
 function Scene({ world, beat, choice, label }: { world: PlayId; beat: Beat; choice: string | null; label: string }): ReactNode {
-  if (world === "archive") return <TidalArchiveScene beat={beat} choice={choice as ArchiveChoice | null} label={label} />;
-  return <PlayableScene world={world} beat={beat} choice={choice} label={label} />;
+  const art = PORTAL_ART[world];
+  return (
+    <div
+      className="casual-reel-stage"
+      data-world={world}
+      data-beat={beat}
+      data-choice={choice ?? "none"}
+      role="img"
+      aria-label={label}
+    >
+      <img
+        src={art.portrait}
+        alt=""
+        width={900}
+        height={1600}
+        loading="eager"
+        decoding="async"
+        draggable={false}
+        className="casual-reel-artwork"
+        aria-hidden="true"
+      />
+      <span className="casual-reel-atmosphere" aria-hidden="true" />
+      <span className="casual-reel-vignette" aria-hidden="true" />
+    </div>
+  );
 }
 
 export default function CasualReel({ request }: { request?: { world: PlayId; nonce: number } }) {
@@ -207,7 +228,7 @@ export default function CasualReel({ request }: { request?: { world: PlayId; non
       <div className="casual-reel-intro">
         <p className="casual-eyebrow">Play an opening</p>
         <h2 id="casual-reel-heading">Feels like a reel. <span>Plays like a game.</span></h2>
-        <p>A lamp swinging over the sea. A drone that won't let go. A snowman in the wrong colours.</p>
+        <p>An airlock opening in the dark. A laser grid closing in. A citadel bridge about to snap.</p>
       </div>
 
       <div className="casual-reel-column">
@@ -232,8 +253,8 @@ export default function CasualReel({ request }: { request?: { world: PlayId; non
             {index < 2 && <>
               <button type="button" className="casual-reel-tap casual-reel-tap-back" onClick={back} aria-label="Previous scene" />
               <button type="button" className="casual-reel-tap casual-reel-tap-next" onClick={forward} aria-label="Next scene" />
-              {world.id === "archive" && <CasualSecret id="bottle" className="casual-bottle" label="A bottle floating in the sea">
-                <svg viewBox="0 0 40 40" aria-hidden="true"><g transform="rotate(-28 20 20)"><rect x="13" y="12" width="14" height="22" rx="6" fill="#bfeee0" opacity=".9" /><rect x="17" y="5" width="6" height="9" rx="2" fill="#bfeee0" /><rect x="16.5" y="3" width="7" height="4" rx="1.5" fill="#c79a4a" /><rect x="16" y="17" width="8" height="11" rx="1.5" fill="#fff6dc" /></g></svg>
+              {world.id === "archive" && <CasualSecret id="bottle" className="casual-bottle" label="A drifting black-box beacon">
+                <svg viewBox="0 0 40 40" aria-hidden="true"><g transform="rotate(-18 20 20)"><rect x="11" y="10" width="18" height="20" rx="4" fill="#0d1726" stroke="#7dd3fc" strokeWidth="1.6" /><rect x="15" y="15" width="10" height="4" rx="1" fill="#38bdf8" opacity=".9" /><circle cx="20" cy="24" r="2.2" fill="#f87171" /><path d="M20 5v5" stroke="#7dd3fc" strokeWidth="1.6" strokeLinecap="round" /></g></svg>
               </CasualSecret>}
             </>}
 

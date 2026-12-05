@@ -26,23 +26,23 @@ const reels: PortalReel[] = [
     size: "m",
     name: "Midnight Vault",
     genre: "Heist · 90s",
-    hook: "The laser grid resets in 12 seconds. Your crew just locked you inside.",
+    hook: "Betrayed mid-heist. 12s to escape.",
     shift: -28,
   },
   {
     world: "archive",
     size: "l",
     name: "Signal Zero",
-    genre: "Sci-Fi · Ep. 01",
-    hook: "The space station went dark. One airlock is opening from the outside.",
+    genre: "Sci-Fi",
+    hook: "Airlock's open. They're wearing your suit.",
     shift: 0,
   },
   {
     world: "snowball",
     size: "m",
     name: "Crownfall",
-    genre: "Arena · 4 Players",
-    hook: "The bridge collapses behind you. Only one seat left on the drop-ship.",
+    genre: "Arena · 4P",
+    hook: "Last bridge standing. Four players left.",
     shift: 32,
   },
 ];
@@ -176,7 +176,7 @@ export default function CasualPortal({ onPlay }: { onPlay?: (world: PlayId) => v
       </div>
 
       <div className="casual-portal-arrival">
-        <p className="casual-portal-arrival-kicker"><span>Episode 01</span><em>Sci-Fi</em></p>
+        <p className="casual-portal-arrival-kicker"><span>Instant Play</span><em>Sci-Fi</em></p>
         <p className="casual-portal-arrival-name">{FEATURED_REEL.name}</p>
         <p className="casual-portal-arrival-line">{FEATURED_REEL.hook}</p>
         <a className="casual-btn casual-portal-start" href="#casual-signal">Press start <Play size={16} fill="currentColor" aria-hidden="true" /></a>

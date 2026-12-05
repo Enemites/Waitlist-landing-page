@@ -1,19 +1,25 @@
-import { useEffect, useRef } from "react";
 import type { PlayId } from "./CasualReel";
-import { renderMidnightVault } from "./portal-art/midnightVaultArt";
-import { renderSignalZero } from "./portal-art/signalZeroArt";
-import { renderCrownfall } from "./portal-art/crownfallArt";
 
 /*
- * High-craft procedural HTML5 Canvas 2D renderer for the Casual Realms worlds.
- * Each world is painted once onto a retina-resolution canvas on mount, then composited
- * as a static GPU texture so scrolling & hover remain locked at 60fps with zero per-frame cost.
+ * High-craft game key art for the Casual Realms worlds.
+ * Each world loads a crisp, optimized WebP artwork composited directly on the GPU
+ * so scrolling, clipping, and hover stay locked at 60fps.
  */
 
-const renderers: Record<PlayId, (ctx: CanvasRenderingContext2D, w: number, h: number) => void> = {
-  rooftop: renderMidnightVault,
-  archive: renderSignalZero,
-  snowball: renderCrownfall,
+export const PORTAL_ART: Record<PlayId, { portrait: string; wide?: string; alt: string }> = {
+  rooftop: {
+    portrait: "/assets/realms/casual-midnight-vault.webp",
+    alt: "Midnight Vault heist chamber with crimson laser grid and golden vault door",
+  },
+  archive: {
+    portrait: "/assets/realms/casual-signal-zero-reel.webp",
+    wide: "/assets/realms/casual-signal-zero-wide.webp",
+    alt: "Signal Zero dark orbital station airlock opening into space",
+  },
+  snowball: {
+    portrait: "/assets/realms/casual-crownfall.webp",
+    alt: "Crownfall shattered floating sky-citadel with glowing emerald bridges",
+  },
 };
 
 export default function CasualPortalArt({
@@ -23,28 +29,21 @@ export default function CasualPortalArt({
   world: PlayId;
   wide?: boolean;
 }) {
-  const canvasRef = useRef<HTMLCanvasElement>(null);
-  const w = wide ? 1440 : 720;
-  const h = wide ? 900 : 1280;
-
-  useEffect(() => {
-    const canvas = canvasRef.current;
-    if (!canvas) return;
-    const ctx = canvas.getContext("2d");
-    if (!ctx) return;
-    ctx.save();
-    ctx.clearRect(0, 0, w, h);
-    renderers[world](ctx, w, h);
-    ctx.restore();
-  }, [world, w, h]);
+  const art = PORTAL_ART[world];
+  const src = wide && art.wide ? art.wide : art.portrait;
 
   return (
-    <canvas
-      ref={canvasRef}
-      width={w}
-      height={h}
+    <img
+      src={src}
+      alt=""
+      width={wide ? 1600 : 900}
+      height={wide ? 900 : 1600}
+      loading="eager"
+      decoding="async"
+      draggable={false}
       className={wide ? "casual-portal-world-art" : "casual-portal-art"}
       aria-hidden="true"
     />
   );
 }
+

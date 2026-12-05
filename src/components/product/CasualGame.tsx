@@ -13,7 +13,7 @@ export type SecretId = "falling-star" | "bottle" | "odd-bulb";
 
 export const secretNames: Record<SecretId, { name: string; hint: string }> = {
   "falling-star": { name: "A falling star", hint: "Look up when you arrive somewhere." },
-  bottle: { name: "A message in a bottle", hint: "Something floats in the opening, before the choice." },
+  bottle: { name: "A drifting black-box", hint: "Something drifts in zero-G before the choice." },
   "odd-bulb": { name: "The odd bulb", hint: "One light on the machine isn't like the others." },
 };
 
