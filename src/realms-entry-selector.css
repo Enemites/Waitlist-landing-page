@@ -1,9 +1,8 @@
 /* Open borderless Realms Field Mode Selector on a pure white canvas:
-   No enclosing card — the topographic field floats seamlessly on white with
-   tactile clickable destination switches and GPU-smooth signature mode vibes:
-   - Competitive: Championship Swords Clash + Arena Embers & Brackets
-   - Focused: High-Tech Blueprint Grid, Circuit Traces, Gyroscopic HUD & Laser Scan
-   - Casual: Mysterious, Creative, Curiosity-Driven Astrolabe Rift, Prisms & Wisps */
+   - Clean tactile mode buttons (name + short description only)
+   - Competitive: Championship Swords Clash + Arena Spotlight, Banners & Brackets (no rising bubbles)
+   - Focused: High-Tech Blueprint Grid, Circuit Traces & Gyroscopic HUD (no downward scanline)
+   - Casual: Focused east spotlight + large Mysterious/Creative Astrolabe, Archway Portal & Prisms */
 
 .realms-entry {
   --mode-bg: #ffffff;
@@ -51,7 +50,7 @@
   margin: clamp(20px, 2.8vw, 34px) auto 0;
 }
 
-/* Open borderless stage — sits directly on the pure white canvas with NO card container */
+/* Open borderless stage — sits directly on pure white with NO card container */
 .route-map-stage {
   position: relative;
   padding: 0;
@@ -71,7 +70,7 @@
   74% { transform: translate3d(-2px, 1px, 0); }
 }
 
-/* Smooth GPU-composited radial atmosphere pulse rippling across the open white field on switch */
+/* Smooth GPU-composited radial atmosphere pulse focused on each destination */
 .route-stage-wash {
   position: absolute;
   inset: -60px -120px;
@@ -89,7 +88,7 @@
   background: radial-gradient(circle 420px at 50% 36%, rgba(16, 185, 129, .24), rgba(63, 122, 12, .08) 50%, transparent 74%);
 }
 .route-stage-wash--casual {
-  background: radial-gradient(circle 460px at 74% 48%, rgba(99, 102, 241, .26), rgba(6, 182, 212, .14) 48%, transparent 74%);
+  background: radial-gradient(circle 460px at 78% 48%, rgba(99, 102, 241, .32), rgba(6, 182, 212, .16) 46%, transparent 74%);
 }
 @keyframes stage-wash-burst {
   0% { transform: scale(.55); opacity: 0; }
@@ -222,7 +221,7 @@
 .route-start-ring { fill: none; stroke: #0b0b0f; stroke-opacity: .35; stroke-width: 1.4; }
 
 /* ============================================================================
- * UNMISTAKABLY CLICKABLE ON-FIELD MODE SWITCHER NODES
+ * CLEAN TACTILE ON-FIELD MODE BUTTONS (NAME + SHORT DESCRIPTION ONLY)
  * ============================================================================ */
 .route-nodes {
   position: absolute;
@@ -238,12 +237,13 @@
   top: var(--ny);
   transform: translate3d(-50%, -50%, 0);
   display: inline-flex;
-  align-items: center;
-  gap: 12px;
-  min-width: 198px;
-  padding: 11px 14px 11px 11px;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 3px;
+  min-width: 158px;
+  padding: 12px 18px;
   border-radius: 16px;
-  border: 1.5px solid color-mix(in srgb, var(--accent) 26%, rgba(11, 11, 15, .14));
+  border: 1.5px solid color-mix(in srgb, var(--accent) 28%, rgba(11, 11, 15, .14));
   background-color: #ffffff;
   color: #0b0b0f;
   text-align: left;
@@ -251,10 +251,9 @@
   pointer-events: auto;
   will-change: transform;
   box-shadow:
-    0 3px 0 color-mix(in srgb, var(--accent) 22%, rgba(11, 11, 15, .1)),
-    0 12px 28px -12px rgba(11, 11, 15, .2),
+    0 3px 0 color-mix(in srgb, var(--accent) 24%, rgba(11, 11, 15, .1)),
+    0 12px 26px -12px rgba(11, 11, 15, .18),
     0 0 0 1px rgba(255, 255, 255, .9) inset;
-  /* Crisp instant color/bg flip avoids muddy grey-on-grey frames; spring transform/shadow feels silky */
   transition:
     transform 240ms var(--spring),
     border-color 180ms ease,
@@ -262,81 +261,43 @@
 }
 .realms-entry .route-node--competitive { --accent: #b45309; --accent-glow: rgba(217, 119, 6, .38); }
 .realms-entry .route-node--focused { --accent: #3f7a0c; --accent-glow: rgba(16, 185, 129, .34); }
-.realms-entry .route-node--casual { --accent: #6366f1; --accent-glow: rgba(99, 102, 241, .38); }
+.realms-entry .route-node--casual { --accent: #6366f1; --accent-glow: rgba(99, 102, 241, .4); }
 
 .realms-entry .route-node:hover {
-  transform: translate3d(-50%, calc(-50% - 5px), 0) scale(1.03);
+  transform: translate3d(-50%, calc(-50% - 5px), 0) scale(1.035);
   border-color: var(--accent);
   box-shadow:
-    0 5px 0 color-mix(in srgb, var(--accent) 30%, rgba(11, 11, 15, .1)),
+    0 5px 0 color-mix(in srgb, var(--accent) 32%, rgba(11, 11, 15, .1)),
     0 18px 34px -12px var(--accent-glow),
     0 0 0 3px color-mix(in srgb, var(--accent) 16%, transparent);
 }
 .realms-entry .route-node:active { transform: translate3d(-50%, calc(-50% - 1px), 0) scale(.98); }
 .realms-entry .route-node:focus-visible { outline: 2.5px solid var(--accent); outline-offset: 4px; }
 
-.realms-entry .route-node-icon {
-  display: grid;
-  place-items: center;
-  flex: none;
-  width: 38px;
-  height: 38px;
-  border-radius: 11px;
-  color: var(--accent);
-  background-color: color-mix(in srgb, var(--accent) 13%, #ffffff);
-  transition: transform 220ms var(--spring);
-}
-.realms-entry .route-node:hover .route-node-icon { transform: scale(1.08) rotate(-4deg); }
-
-.route-node-copy { display: flex; flex-direction: column; gap: 2px; min-width: 0; flex: 1; }
-.route-node-top { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
 .route-node-name {
-  font: 700 15.5px/1.15 "Bricolage Grotesque Variable", "Manrope Variable", sans-serif;
+  font: 700 16px/1.15 "Bricolage Grotesque Variable", "Manrope Variable", sans-serif;
   letter-spacing: -.02em;
   color: inherit;
 }
 .route-node-reason {
-  font: 500 11px/1.3 "JetBrains Mono Variable", monospace;
+  font: 500 11.5px/1.3 "JetBrains Mono Variable", monospace;
   color: #6b6b75;
   white-space: nowrap;
 }
-.realms-entry .route-node-state {
-  display: grid;
-  place-items: center;
-  width: 22px;
-  height: 22px;
-  border-radius: 999px;
-  background-color: color-mix(in srgb, var(--accent) 12%, rgba(11, 11, 15, .05));
-  color: var(--accent);
-  transition: transform 200ms var(--spring);
-}
-.realms-entry .route-node:hover .route-node-state {
-  background-color: var(--accent);
-  color: #ffffff;
-  transform: translate(1px, -1px);
-}
 
-/* Active Selected Mode Card */
+/* Active Selected Mode Button */
 .realms-entry .route-node.is-selected {
   border-color: var(--accent);
   background-color: #0b0b0f;
   color: #ffffff;
   box-shadow:
     0 20px 42px -12px var(--accent-glow),
-    0 0 0 4px color-mix(in srgb, var(--accent) 24%, transparent);
-  transform: translate3d(-50%, calc(-50% - 4px), 0) scale(1.04);
-}
-.realms-entry .route-node.is-selected .route-node-icon {
-  background-color: var(--accent);
-  color: #ffffff;
+    0 0 0 4px color-mix(in srgb, var(--accent) 26%, transparent);
+  transform: translate3d(-50%, calc(-50% - 4px), 0) scale(1.045);
 }
 .realms-entry .route-node.is-selected .route-node-reason { color: rgba(255, 255, 255, .74); }
-.realms-entry .route-node.is-selected .route-node-state {
-  background-color: var(--accent);
-  color: #ffffff;
-}
 
-/* Hovering an inactive node gently illuminates its terrain hill */
+/* Hovering an inactive button gently illuminates its terrain hill */
 .route-selector:has(.route-node--casual:not(.is-selected):hover) .route-map-terrain--casual,
 .route-selector:has(.route-node--focused:not(.is-selected):hover) .route-map-terrain--focused,
 .route-selector:has(.route-node--competitive:not(.is-selected):hover) .route-map-terrain--competitive {
@@ -446,7 +407,7 @@
   100% { transform: translate(var(--dx), var(--dy)) scale(.1); opacity: 0; }
 }
 
-/* 2. FOCUSED (High-Tech): Gyroscopic HUD + Hex Core + Clamping Brackets + Outward Circuits */
+/* 2. FOCUSED (High-Tech): Gyroscopic HUD + Hex Core + Clamping Brackets + Outward Circuits (no downward scan) */
 .vibe-reticle-dial {
   transform-box: fill-box;
   transform-origin: center;
@@ -477,17 +438,6 @@
   0% { transform: scale(1.75); opacity: 0; }
   65% { transform: scale(.92); opacity: 1; }
   100% { transform: scale(1); opacity: 1; }
-}
-.vibe-focus-beam {
-  opacity: 0;
-  transform-box: fill-box;
-  transform-origin: top center;
-  animation: focus-beam-scan 780ms cubic-bezier(.22, 1, .36, 1) both;
-}
-@keyframes focus-beam-scan {
-  0% { transform: scaleY(0); opacity: 0; }
-  35% { transform: scaleY(1); opacity: .7; }
-  100% { transform: scaleY(1); opacity: .28; }
 }
 .vibe-focus-hbar {
   opacity: 0;
@@ -537,7 +487,7 @@
   100% { transform: scale(2.8); opacity: 0; }
 }
 
-/* 3. CASUAL (Mysterious · Creative · Curious): Astrolabe Portal + Kaleidoscope + Prisms + '?' Glyphs */
+/* 3. CASUAL (Mysterious · Creative · Curious): Large Portal Gate + Astrolabe Kaleidoscope + Prisms + '?' Glyphs */
 .vibe-casual-arc {
   stroke-dasharray: .35 1.2;
   stroke-dashoffset: .38;
@@ -560,6 +510,15 @@
   transform-origin: center;
   animation: portal-bloom 680ms cubic-bezier(.22, 1.25, .36, 1) 80ms both, spin-ccw 18s linear 760ms infinite;
 }
+.vibe-casual-gate {
+  transform-box: fill-box;
+  transform-origin: center bottom;
+  animation: gate-rise 620ms cubic-bezier(.34, 1.5, .64, 1) 60ms both;
+}
+@keyframes gate-rise {
+  0% { transform: translateY(16px) scale(.55); opacity: 0; }
+  100% { transform: translateY(0) scale(1); opacity: 1; }
+}
 @keyframes portal-bloom {
   from { transform: scale(.25) rotate(-45deg); opacity: 0; }
   to { transform: scale(1) rotate(0deg); opacity: 1; }
@@ -581,20 +540,20 @@
   100% { transform: scale(1) rotate(0deg); opacity: 1; }
 }
 @keyframes casual-star-float {
-  0% { transform: translateY(0) scale(.9) rotate(-6deg); opacity: .75; }
-  100% { transform: translateY(-6px) scale(1.1) rotate(10deg); opacity: 1; }
+  0% { transform: translateY(0) scale(.9) rotate(-6deg); opacity: .78; }
+  100% { transform: translateY(-7px) scale(1.12) rotate(10deg); opacity: 1; }
 }
 .vibe-casual-q {
-  font: 700 18px/1 "Bricolage Grotesque Variable", "Instrument Serif", Georgia, serif;
+  font: 700 22px/1 "Bricolage Grotesque Variable", "Instrument Serif", Georgia, serif;
   fill: #6366f1;
-  fill-opacity: .75;
+  fill-opacity: .82;
   transform-box: fill-box;
   transform-origin: center;
   animation:
     casual-star-pop 620ms cubic-bezier(.34, 1.65, .64, 1) both,
     casual-star-float 3.8s ease-in-out 660ms infinite alternate;
 }
-.vibe-casual-q--alt { font-size: 15px; fill: #06b6d4; }
+.vibe-casual-q--alt { font-size: 18px; fill: #06b6d4; }
 
 /* ============================================================================
  * FULL-BLEED OPEN-WHITE ATMOSPHERE & SCENERY PER MODE (GPU-SMOOTH CROSSFADE)
@@ -611,12 +570,11 @@
 .realms-entry[data-entry="focused"] .realms-atmos-layer--focused,
 .realms-entry[data-entry="competitive"] .realms-atmos-layer--competitive { opacity: 1; }
 
-/* Subtle open-white atmospheric washes */
+/* Mode-focused spotlights — each mode illuminates its own zone cleanly */
 .realms-atmos-layer--casual {
   background:
-    radial-gradient(ellipse 40% 52% at 80% 24%, rgba(99, 102, 241, .13), transparent 72%),
-    radial-gradient(ellipse 36% 48% at 16% 32%, rgba(6, 182, 212, .11), transparent 72%),
-    radial-gradient(ellipse 28% 36% at 52% 84%, rgba(245, 158, 11, .08), transparent 72%);
+    radial-gradient(ellipse 38% 58% at 78% 48%, rgba(99, 102, 241, .2), rgba(6, 182, 212, .08) 48%, transparent 74%),
+    radial-gradient(ellipse 30% 42% at 88% 82%, rgba(245, 158, 11, .11), transparent 72%);
 }
 .realms-atmos-layer--focused {
   background:
@@ -626,7 +584,7 @@
 .realms-atmos-layer--competitive {
   background:
     radial-gradient(ellipse 38% 52% at 24% 40%, rgba(245, 158, 11, .19), transparent 70%),
-    radial-gradient(ellipse 52% 42% at 52% 96%, rgba(220, 38, 38, .12), transparent 72%);
+    radial-gradient(ellipse 52% 42% at 32% 96%, rgba(220, 38, 38, .12), transparent 72%);
 }
 
 .realms-atmos-layer > * { position: absolute; pointer-events: none; }
@@ -634,11 +592,20 @@
 .realms-entry:not([data-entry="focused"]) .realms-atmos-layer--focused *,
 .realms-entry:not([data-entry="competitive"]) .realms-atmos-layer--competitive * { animation-play-state: paused; }
 
-/* --- CASUAL: Mysterious · Creative · Curiosity Scenery --- */
+/* --- CASUAL: Focused East Spotlight + Large Mysterious · Creative · Curiosity Assets --- */
+.scn-casual-spotlight {
+  top: -8%;
+  right: 4%;
+  width: 44%;
+  height: 98%;
+  background: linear-gradient(212deg, rgba(99, 102, 241, .18) 0%, rgba(6, 182, 212, .1) 46%, transparent 76%);
+  clip-path: polygon(58% 0%, 84% 0%, 100% 100%, 12% 100%);
+}
+
 .scn-astrolabe {
-  top: 10%;
-  left: clamp(12px, 3vw, 56px);
-  width: clamp(150px, 16vw, 230px);
+  top: 7%;
+  left: clamp(6px, 2.2vw, 44px);
+  width: clamp(200px, 22vw, 310px);
   height: auto;
   opacity: .92;
 }
@@ -646,49 +613,36 @@
 .scn-astro-inner { transform-origin: 0 0; animation: spin-ccw 26s linear infinite; }
 
 .scn-constellation {
-  top: 8%;
-  right: clamp(12px, 3vw, 54px);
-  width: clamp(170px, 19vw, 270px);
+  top: 4%;
+  right: clamp(4px, 1.8vw, 36px);
+  width: clamp(230px, 26vw, 370px);
   height: auto;
 }
-.scn-creative-ribbon {
-  stroke-dasharray: 520;
-  stroke-dashoffset: 0;
-  animation: ribbon-breathe 8s ease-in-out infinite alternate;
-}
-@keyframes ribbon-breathe { from { opacity: .65; } to { opacity: 1; } }
+.scn-creative-ribbon { animation: ribbon-breathe 7s ease-in-out infinite alternate; }
+@keyframes ribbon-breathe { from { opacity: .72; } to { opacity: 1; } }
+.scn-arch-portal { animation: arch-float 6s ease-in-out infinite alternate; }
+@keyframes arch-float { from { transform: translate(268px, 174px); } to { transform: translate(268px, 162px); } }
 .scn-const-node { animation: node-twinkle 3.4s ease-in-out infinite alternate; }
-@keyframes node-twinkle { from { opacity: .45; } to { opacity: 1; } }
-.scn-prism { animation: prism-bob 5.2s ease-in-out infinite alternate; }
-@keyframes prism-bob { from { transform: translate(248px, 152px) rotate(-6deg); } to { transform: translate(248px, 140px) rotate(8deg); } }
+@keyframes node-twinkle { from { opacity: .5; } to { opacity: 1; } }
+.scn-prism { transform-box: fill-box; transform-origin: center; animation: prism-bob 5.2s ease-in-out infinite alternate; }
+.scn-prism--alt { animation-delay: -2.2s; animation-duration: 4.6s; }
+@keyframes prism-bob { from { transform: translateY(0) rotate(-5deg); } to { transform: translateY(-12px) rotate(7deg); } }
 .scn-curiosity-glyph {
-  font: 700 24px/1 "Bricolage Grotesque Variable", Georgia, serif;
-  fill-opacity: .34;
+  font: 700 32px/1 "Bricolage Grotesque Variable", Georgia, serif;
+  fill-opacity: .42;
   animation: glyph-drift 4.6s ease-in-out infinite alternate;
 }
-.scn-curiosity-glyph--sm { font-size: 18px; fill-opacity: .42; animation-delay: -1.8s; }
-@keyframes glyph-drift { from { transform: translateY(0); } to { transform: translateY(-9px); } }
-
-.scn-wisps { inset: 0; overflow: hidden; }
-.scn-wisps > i {
-  position: absolute;
-  border-radius: 50%;
-  opacity: .55;
-  animation: wisp-float 5.4s ease-in-out infinite alternate;
-}
-@keyframes wisp-float {
-  0% { transform: translate3d(0, 0, 0) scale(.85); opacity: .28; }
-  50% { opacity: .75; }
-  100% { transform: translate3d(12px, -28px, 0) scale(1.25); opacity: .35; }
-}
+.scn-curiosity-glyph--sm { font-size: 24px; fill-opacity: .5; animation-delay: -1.8s; }
+.scn-curiosity-glyph--md { font-size: 26px; fill-opacity: .44; animation-delay: -2.9s; }
+@keyframes glyph-drift { from { transform: translateY(0); } to { transform: translateY(-10px); } }
 
 .scn-ridges { left: 0; bottom: 0; width: 100%; height: clamp(80px, 20%, 155px); }
 .scn-ridge--far { animation: ridge-drift 26s ease-in-out infinite alternate; }
 .scn-ridge--mid { animation: ridge-drift 19s ease-in-out infinite alternate-reverse; }
 @keyframes ridge-drift { from { transform: translateX(-18px); } to { transform: translateX(18px); } }
-.scn-ridge-rim { fill: none; stroke: #6366f1; stroke-opacity: .2; stroke-width: 1.2; vector-effect: non-scaling-stroke; }
+.scn-ridge-rim { fill: none; stroke: #6366f1; stroke-opacity: .22; stroke-width: 1.2; vector-effect: non-scaling-stroke; }
 
-/* --- FOCUSED: High-Tech Blueprint · Circuits · Telemetry HUD Scenery --- */
+/* --- FOCUSED: High-Tech Blueprint · Circuits · Telemetry HUD Scenery (no downward scanline) --- */
 .scn-tech-grid {
   inset: 0;
   background-image:
@@ -697,20 +651,6 @@
   background-size: 44px 44px;
   -webkit-mask-image: radial-gradient(ellipse 68% 66% at 50% 48%, #000 28%, transparent 86%);
   mask-image: radial-gradient(ellipse 68% 66% at 50% 48%, #000 28%, transparent 86%);
-}
-.scn-scanline {
-  left: 0;
-  right: 0;
-  top: 0;
-  height: 2px;
-  background: linear-gradient(90deg, transparent 12%, rgba(16, 185, 129, .45) 50%, transparent 88%);
-  animation: tech-scan-sweep 5.6s cubic-bezier(.4, 0, .2, 1) infinite;
-}
-@keyframes tech-scan-sweep {
-  0% { transform: translateY(80px); opacity: 0; }
-  15% { opacity: .85; }
-  85% { opacity: .5; }
-  100% { transform: translateY(580px); opacity: 0; }
 }
 
 .scn-circuits {
@@ -787,7 +727,7 @@
 .scn-lens-bracket { fill: none; stroke: #10b981; stroke-opacity: .34; stroke-width: 1.6; vector-effect: non-scaling-stroke; }
 .scn-lens-axis { stroke: #3f7a0c; stroke-opacity: .18; stroke-width: 1; vector-effect: non-scaling-stroke; }
 
-/* --- COMPETITIVE: Arena · Banners · Tournament Bracket · Forge Embers Scenery --- */
+/* --- COMPETITIVE: Arena · Banners · Tournament Bracket (no small rising dots/bubbles) --- */
 .scn-spotlight {
   top: -10%;
   left: 8%;
@@ -817,38 +757,20 @@
   width: clamp(130px, 15vw, 210px);
   height: auto;
 }
-.scn-embers { inset: 0; overflow: hidden; }
-.scn-embers > i {
-  position: absolute;
-  bottom: -10px;
-  width: 5px;
-  height: 5px;
-  border-radius: 50%;
-  background: #f59e0b;
-  animation: ember-rise 3.1s ease-in infinite;
-}
-.scn-embers > i:nth-child(even) { background: #ef4444; width: 4px; height: 4px; }
-@keyframes ember-rise {
-  0% { transform: translate3d(0, 0, 0) scale(1); opacity: 0; }
-  15% { opacity: .88; }
-  80% { opacity: .6; }
-  100% { transform: translate3d(24px, -380px, 0) scale(.2); opacity: 0; }
-}
-.scn-haze { left: 0; right: 0; bottom: 0; height: 42%; background: radial-gradient(ellipse 52% 72% at 30% 100%, rgba(239, 68, 68, .15), transparent 72%); animation: heat-pulse 2.8s ease-in-out infinite; }
+.scn-haze { left: 0; right: 0; bottom: 0; height: 42%; background: radial-gradient(ellipse 52% 72% at 28% 100%, rgba(239, 68, 68, .15), transparent 72%); animation: heat-pulse 2.8s ease-in-out infinite; }
 @keyframes heat-pulse { 0%, 100% { opacity: .55; } 50% { opacity: 1; } }
 
 /* ============================================================================
- * RESPONSIVE (Tablet & Mobile: Dock the 3 clickable mode cards cleanly under map)
+ * RESPONSIVE (Tablet & Mobile: Dock the 3 clean clickable buttons under map)
  * ============================================================================ */
 @media (max-width: 1024px) {
-  .scn-hud-tag, .scn-bracket, .scn-astrolabe, .scn-constellation { opacity: .55; }
+  .scn-hud-tag, .scn-bracket, .scn-astrolabe, .scn-constellation { opacity: .6; }
 }
 
 @media (max-width: 900px) {
-  .realms-entry .route-node { min-width: 168px; padding: 9px 11px 9px 9px; gap: 9px; }
-  .realms-entry .route-node-icon { width: 32px; height: 32px; border-radius: 9px; }
-  .route-node-name { font-size: 14px; }
-  .route-node-reason { font-size: 10px; }
+  .realms-entry .route-node { min-width: 138px; padding: 10px 14px; }
+  .route-node-name { font-size: 14.5px; }
+  .route-node-reason { font-size: 10.5px; }
 }
 
 @media (max-width: 720px) {
@@ -868,24 +790,12 @@
     transform: none !important;
     min-width: 0;
     width: 100%;
-    flex-direction: column;
-    align-items: flex-start;
-    padding: 10px 9px;
-    gap: 8px;
+    padding: 11px 10px;
+    gap: 3px;
     border-radius: 14px;
   }
-  .realms-entry .route-node-icon { width: 30px; height: 30px; border-radius: 8px; }
-  .route-node-copy { width: 100%; }
-  .route-node-top { width: 100%; }
-  .route-node-name { font-size: 12.5px; }
-  .route-node-reason { font-size: 9.5px; white-space: normal; line-height: 1.3; }
-  .realms-entry .route-node-state {
-    position: absolute;
-    top: 9px;
-    right: 9px;
-    width: 19px;
-    height: 19px;
-  }
+  .route-node-name { font-size: 13px; }
+  .route-node-reason { font-size: 10px; white-space: normal; line-height: 1.3; }
   .route-map-hint { margin-top: 12px; font-size: 10.5px; text-align: center; }
   .scn-banners, .scn-hud-tag, .scn-circuits, .scn-bracket, .scn-astrolabe, .scn-constellation { display: none; }
 }

@@ -1,5 +1,5 @@
 import { useRef, type CSSProperties, type KeyboardEvent } from "react";
-import { ArrowUpRight, Check, Cpu, MousePointerClick, Sparkles, Swords } from "lucide-react";
+import { MousePointerClick } from "lucide-react";
 
 import { useReducedMotion } from "@/hooks/useReducedMotion";
 
@@ -12,11 +12,11 @@ type EntrySelectorProps = {
 
 /**
  * Three routes across one open topographic realm, listed west to east.
- * No enclosing card frame — the field sits directly on the open white section canvas,
- * with tactile clickable destination nodes and dramatic signature vibe FX per mode:
+ * Clean clickable mode buttons (title + short description only, no clutter icons/indicators)
+ * paired with bold signature on-field vibe FX:
  * - Competitive: flying championship swords clash with slash trails, shield crest & sparks.
- * - Focused: high-tech gyroscopic HUD, hex core, clamping brackets & outward circuit traces.
- * - Casual: mysterious creative portal rift, astrolabe rings, keyhole spark, prisms & curiosity wisps.
+ * - Focused: high-tech gyroscopic HUD, hex core, clamping brackets & outward circuit traces (no downward scan).
+ * - Casual: large mysterious creative portal archway, rotating astrolabe kaleidoscope, floating prisms & '?' sparks.
  */
 const entries = [
   {
@@ -58,12 +58,6 @@ const TRAVEL: Record<EntryId, { seconds: number; ease: string }> = {
   focused: { seconds: 3.4, ease: "linear" },
   competitive: { seconds: 2.0, ease: "cubic-bezier(.3, 0, .2, 1)" },
 };
-
-function ModeIcon({ id }: { id: EntryId }) {
-  if (id === "competitive") return <Swords size={18} strokeWidth={2.2} aria-hidden="true" />;
-  if (id === "focused") return <Cpu size={18} strokeWidth={2.2} aria-hidden="true" />;
-  return <Sparkles size={18} strokeWidth={2.2} aria-hidden="true" />;
-}
 
 function Marker({ id, x, y, selected }: { id: EntryId; x: number; y: number; selected: boolean }) {
   return (
@@ -116,24 +110,17 @@ function ModeVibeBurst({ mode }: { mode: EntryId }) {
           </linearGradient>
         </defs>
 
-        {/* Curved kinetic sword-slash speed arcs */}
         <path className="vibe-slash vibe-slash--left" d={`M${cx - 96} ${cy - 44} Q ${cx - 48} ${cy - 86} ${cx + 22} ${cy - 18}`} pathLength={1} />
         <path className="vibe-slash vibe-slash--right" d={`M${cx + 96} ${cy - 44} Q ${cx + 48} ${cy - 86} ${cx - 22} ${cy - 18}`} pathLength={1} />
 
-        {/* Subtle championship shield emblem blooming behind the crossed blades */}
         <g transform={`translate(${cx} ${cy + 4})`}>
-          <path
-            className="vibe-shield"
-            d="M0 -30 L24 -20 V4 C24 22 12 34 0 40 C-12 34 -24 22 -24 4 V-20 Z"
-          />
+          <path className="vibe-shield" d="M0 -30 L24 -20 V4 C24 22 12 34 0 40 C-12 34 -24 22 -24 4 V-20 Z" />
         </g>
 
-        {/* Triple impact shockwaves */}
         <circle className="vibe-shockwave" cx={cx} cy={cy} r="15" />
         <circle className="vibe-shockwave vibe-shockwave--2" cx={cx} cy={cy} r="15" />
         <circle className="vibe-shockwave vibe-shockwave--3" cx={cx} cy={cy} r="15" />
 
-        {/* Left Champion Gold Sword */}
         <g transform={`translate(${cx} ${cy})`}>
           <g className="vibe-sword vibe-sword--left">
             <g transform="rotate(-44)">
@@ -146,7 +133,6 @@ function ModeVibeBurst({ mode }: { mode: EntryId }) {
           </g>
         </g>
 
-        {/* Right Rival Crimson Sword */}
         <g transform={`translate(${cx} ${cy})`}>
           <g className="vibe-sword vibe-sword--right">
             <g transform="rotate(44)">
@@ -159,13 +145,11 @@ function ModeVibeBurst({ mode }: { mode: EntryId }) {
           </g>
         </g>
 
-        {/* Blinding clash starburst */}
         <path
           className="vibe-clash-flash"
           d={`M${cx} ${cy - 28} L${cx + 6} ${cy - 6} L${cx + 28} ${cy} L${cx + 6} ${cy + 6} L${cx} ${cy + 28} L${cx - 6} ${cy + 6} L${cx - 28} ${cy} L${cx - 6} ${cy - 6} Z`}
         />
 
-        {/* 12 flying metallic clash sparks */}
         {sparks.map((sp, i) => (
           <line
             key={i}
@@ -182,26 +166,20 @@ function ModeVibeBurst({ mode }: { mode: EntryId }) {
   }
 
   if (mode === "focused") {
-    // High-Tech Precision HUD: hexagonal neural core, dual counter-rotating telemetry rings, clamping brackets & outward circuit branches
+    // High-Tech Precision HUD: hexagonal neural core, dual counter-rotating telemetry rings, clamping brackets & outward circuit branches (no downward scan)
     const cx = 480;
     const cy = 165;
     return (
       <g key="vibe-focused" className="vibe-fx vibe-fx--focused" aria-hidden="true">
         <defs>
-          <linearGradient id="focus-laser-v" x1="0" y1="0" x2="0" y2="1">
-            <stop offset="0%" stopColor="#10b981" stopOpacity="0" />
-            <stop offset="45%" stopColor="#4f7a0c" stopOpacity=".55" />
-            <stop offset="100%" stopColor="#10b981" stopOpacity="0" />
-          </linearGradient>
           <linearGradient id="focus-laser-h" x1="0" y1="0" x2="1" y2="0">
             <stop offset="0%" stopColor="#0d9488" stopOpacity="0" />
-            <stop offset="50%" stopColor="#10b981" stopOpacity=".6" />
+            <stop offset="50%" stopColor="#10b981" stopOpacity=".55" />
             <stop offset="100%" stopColor="#0d9488" stopOpacity="0" />
           </linearGradient>
         </defs>
 
-        {/* Dual-axis optical calibration laser beams */}
-        <rect className="vibe-focus-beam" x={cx - 1.5} y={14} width="3" height="295" rx="1.5" fill="url(#focus-laser-v)" />
+        {/* Horizontal precision axis calibration */}
         <rect className="vibe-focus-hbar" x={cx - 125} y={cy - 1.2} width="250" height="2.4" rx="1.2" fill="url(#focus-laser-h)" />
 
         {/* 4 Outward-drawing precision circuit branches from summit */}
@@ -220,7 +198,6 @@ function ModeVibeBurst({ mode }: { mode: EntryId }) {
         </g>
 
         <g transform={`translate(${cx} ${cy})`}>
-          {/* Outer segmented telemetry HUD ring (clockwise) */}
           <g className="vibe-reticle-dial">
             <circle r="72" fill="none" stroke="#0d9488" strokeWidth="1.3" strokeDasharray="18 12 4 12" opacity=".6" />
             <circle r="56" fill="none" stroke="#4f7a0c" strokeWidth="1.5" strokeDasharray="3 7" opacity=".75" />
@@ -229,13 +206,11 @@ function ModeVibeBurst({ mode }: { mode: EntryId }) {
             ))}
           </g>
 
-          {/* Inner counter-rotating hexagonal tech core */}
           <g className="vibe-hex-core">
             <polygon points="0,-36 31,-18 31,18 0,36 -31,18 -31,-18" fill="#10b981" fillOpacity=".07" stroke="#10b981" strokeWidth="1.6" />
             <circle r="24" fill="none" stroke="#4f7a0c" strokeWidth="1.2" strokeDasharray="10 6" opacity=".7" />
           </g>
 
-          {/* 4 Clamping corner lock-on brackets */}
           <g className="vibe-brackets">
             <path d="M-50 -28 V-50 H-28" fill="none" stroke="#3f6212" strokeWidth="2.6" strokeLinecap="round" />
             <path d="M28 -50 H50 V-28" fill="none" stroke="#3f6212" strokeWidth="2.6" strokeLinecap="round" />
@@ -243,22 +218,21 @@ function ModeVibeBurst({ mode }: { mode: EntryId }) {
             <path d="M-28 50 H-50 V28" fill="none" stroke="#3f6212" strokeWidth="2.6" strokeLinecap="round" />
           </g>
 
-          {/* Expanding telemetry radar pulse */}
           <circle className="vibe-focus-pulse" r="20" fill="none" stroke="#10b981" strokeWidth="2" />
         </g>
       </g>
     );
   }
 
-  // Casual: Mysterious · Creative · Curiosity-Driven — enigmatic astrolabe rift, creative brushstroke ribbon, floating prisms, keyhole spark & '?' glyphs
+  // Casual: Mysterious · Creative · Curiosity-Driven — bold floating archway rift, large astrolabe kaleidoscope, sculpted floating prisms & '?' sparks
   const cx = 754;
-  const cy = 224;
+  const cy = 204;
   const curiosities = [
-    { x: cx - 64, y: cy - 52, s: 1.15, c: "#6366f1", d: "0.06s", kind: "star" },
-    { x: cx + 56, y: cy - 64, s: 1.0, c: "#06b6d4", d: "0.14s", kind: "prism" },
-    { x: cx + 76, y: cy - 8, s: 0.9, c: "#f59e0b", d: "0.2s", kind: "star" },
-    { x: cx - 76, y: cy - 6, s: 0.9, c: "#8b5cf6", d: "0.18s", kind: "prism" },
-    { x: cx + 8, y: cy - 82, s: 1.25, c: "#f59e0b", d: "0.04s", kind: "star" },
+    { x: cx - 78, y: cy - 62, s: 1.35, c: "#6366f1", d: "0.06s", kind: "star" },
+    { x: cx + 74, y: cy - 72, s: 1.3, c: "#06b6d4", d: "0.14s", kind: "prism" },
+    { x: cx + 92, y: cy - 6, s: 1.15, c: "#f59e0b", d: "0.2s", kind: "star" },
+    { x: cx - 90, y: cy - 4, s: 1.2, c: "#8b5cf6", d: "0.18s", kind: "prism" },
+    { x: cx + 8, y: cy - 98, s: 1.45, c: "#f59e0b", d: "0.04s", kind: "star" },
   ] as const;
 
   return (
@@ -266,54 +240,64 @@ function ModeVibeBurst({ mode }: { mode: EntryId }) {
       <defs>
         <linearGradient id="casual-arc-grad" x1="0" y1="0" x2="1" y2="0">
           <stop offset="0%" stopColor="#6366f1" stopOpacity="0" />
-          <stop offset="35%" stopColor="#8b5cf6" />
-          <stop offset="70%" stopColor="#06b6d4" />
+          <stop offset="32%" stopColor="#8b5cf6" />
+          <stop offset="68%" stopColor="#06b6d4" />
           <stop offset="100%" stopColor="#f59e0b" />
+        </linearGradient>
+        <linearGradient id="casual-gate-fill" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0%" stopColor="#e0e7ff" stopOpacity=".92" />
+          <stop offset="55%" stopColor="#cffafe" stopOpacity=".72" />
+          <stop offset="100%" stopColor="#fef3c7" stopOpacity=".85" />
         </linearGradient>
       </defs>
 
-      {/* Sweeping iridescent creative brushstroke ribbon */}
+      {/* Bold sweeping iridescent creative brushstroke ribbon */}
       <path
         className="vibe-casual-arc"
-        d="M560 128 C 636 68, 718 118, 864 176"
+        d="M540 120 C 628 52, 718 112, 882 174"
         fill="none"
         stroke="url(#casual-arc-grad)"
-        strokeWidth="3.2"
+        strokeWidth="4"
         strokeLinecap="round"
         pathLength={1}
       />
 
-      {/* Mysterious counter-rotating dimensional portal & creative kaleidoscope */}
+      {/* Large counter-rotating mystical astrolabe + glowing doorway rift right over the east peak */}
       <g transform={`translate(${cx} ${cy})`}>
         <g className="vibe-portal-outer">
-          <circle r="54" fill="none" stroke="#6366f1" strokeWidth="1.4" strokeDasharray="3 8" opacity=".7" />
-          <circle r="40" fill="none" stroke="#06b6d4" strokeWidth="1.4" strokeDasharray="12 6" opacity=".75" />
-          {/* Tiny orbiting crescent */}
-          <path d="M51 -6 A6 6 0 1 0 57 4 A4.6 4.6 0 1 1 51 -6 Z" fill="#f59e0b" />
+          <circle r="70" fill="none" stroke="#6366f1" strokeWidth="1.6" strokeDasharray="4 9" opacity=".75" />
+          <circle r="54" fill="none" stroke="#06b6d4" strokeWidth="1.6" strokeDasharray="14 7" opacity=".8" />
+          {/* Orbiting golden crescent */}
+          <path d="M64 -8 A8 8 0 1 0 72 5 A6 6 0 1 1 64 -8 Z" fill="#f59e0b" />
         </g>
         <g className="vibe-portal-inner">
-          <polygon points="0,-32 32,0 0,32 -32,0" fill="#6366f1" fillOpacity=".07" stroke="#8b5cf6" strokeWidth="1.4" />
-          <polygon points="0,-24 24,0 0,24 -24,0" fill="none" stroke="#f59e0b" strokeWidth="1.1" transform="rotate(45)" opacity=".75" />
+          <polygon points="0,-46 46,0 0,46 -46,0" fill="#6366f1" fillOpacity=".08" stroke="#8b5cf6" strokeWidth="1.6" />
+          <polygon points="0,-34 34,0 0,34 -34,0" fill="none" stroke="#f59e0b" strokeWidth="1.3" transform="rotate(45)" opacity=".8" />
         </g>
-        {/* Glowing mysterious pulse ring */}
-        <circle className="vibe-portal-pulse" r="18" fill="none" stroke="#6366f1" strokeWidth="2" />
+        {/* Sculpted glowing mysterious archway + keyhole floating above east landmark */}
+        <g className="vibe-casual-gate">
+          <path d="M-24 22 V-10 A24 24 0 0 1 24 -10 V22 Z" fill="url(#casual-gate-fill)" stroke="#4f46e5" strokeWidth="1.8" />
+          <circle cx="0" cy="-6" r="5.5" fill="#4f46e5" fillOpacity=".85" />
+          <path d="M-2.6 -2 L-4.5 11 H4.5 L2.6 -2 Z" fill="#4f46e5" fillOpacity=".85" />
+        </g>
+        <circle className="vibe-portal-pulse" r="24" fill="none" stroke="#6366f1" strokeWidth="2.2" />
       </g>
 
-      {/* Floating curiosity '?' glyph sparks emerging from the rift */}
-      <text x={cx - 48} y={cy - 70} className="vibe-casual-q" style={{ animationDelay: "0.14s" } as CSSProperties}>?</text>
-      <text x={cx + 68} y={cy - 44} className="vibe-casual-q vibe-casual-q--alt" style={{ animationDelay: "0.24s" } as CSSProperties}>?</text>
+      {/* Bold floating curiosity '?' glyph sparks emerging from the rift */}
+      <text x={cx - 60} y={cy - 86} className="vibe-casual-q" style={{ animationDelay: "0.14s" } as CSSProperties}>?</text>
+      <text x={cx + 84} y={cy - 50} className="vibe-casual-q vibe-casual-q--alt" style={{ animationDelay: "0.24s" } as CSSProperties}>?</text>
 
-      {/* Popping origami prisms & constellation wonder stars */}
+      {/* Large popping origami prisms & constellation wonder stars */}
       {curiosities.map((st, i) => (
         <g key={i} transform={`translate(${st.x} ${st.y})`}>
           {st.kind === "prism" ? (
             <g className="vibe-casual-star" style={{ animationDelay: st.d } as CSSProperties}>
               <polygon
-                points="0,-10 8,0 0,10 -8,0"
+                points="0,-13 10,0 0,13 -10,0"
                 fill={st.c}
-                fillOpacity=".22"
+                fillOpacity=".26"
                 stroke={st.c}
-                strokeWidth="1.6"
+                strokeWidth="1.8"
                 transform={`scale(${st.s})`}
               />
             </g>
@@ -421,7 +405,7 @@ export default function RealmsEntrySelector({ value, onChange }: EntrySelectorPr
             </svg>
           </div>
 
-          {/* Unmistakably clickable interactive mode switcher nodes positioned directly on the open field */}
+          {/* Clean, sleek clickable mode buttons — only mode name & short description */}
           <div className="route-nodes" role="tablist" aria-label="Choose a Realms mode">
             {entries.map((entry) => {
               const selected = value === entry.id;
@@ -442,18 +426,8 @@ export default function RealmsEntrySelector({ value, onChange }: EntrySelectorPr
                   onClick={(event) => onChange(entry.id, event.detail === 0 ? "keyboard" : "pointer")}
                   onKeyDown={(event) => handleKeyDown(event, entry.id)}
                 >
-                  <span className="route-node-icon">
-                    <ModeIcon id={entry.id} />
-                  </span>
-                  <span className="route-node-copy">
-                    <span className="route-node-top">
-                      <strong className="route-node-name">{entry.label}</strong>
-                      <span className="route-node-state" aria-hidden="true">
-                        {selected ? <Check size={12} strokeWidth={3} /> : <ArrowUpRight size={13} strokeWidth={2.4} />}
-                      </span>
-                    </span>
-                    <span className="route-node-reason">{entry.reason}</span>
-                  </span>
+                  <strong className="route-node-name">{entry.label}</strong>
+                  <span className="route-node-reason">{entry.reason}</span>
                 </button>
               );
             })}

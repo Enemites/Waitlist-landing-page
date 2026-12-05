@@ -2,12 +2,13 @@ import type { CSSProperties } from "react";
 
 /**
  * Full-bleed atmospheric scenery floating directly on the open white Realms field section:
- * - Casual: mysterious, creative, curiosity-driven — rotating celestial astrolabe & keyhole portal,
- *   constellation threads, floating origami prisms, curiosity glyphs, iridescent wisps, misty ridges.
- * - Focused: high-tech precision engineering — architectural blueprint dot grid, animated 45° PCB
- *   circuit traces with traveling data pulses, gyroscopic HUD rings, laser scanline, micro-telemetry tags.
- * - Competitive: high-stakes competitions — waving dual team banners, tournament bracket crest,
- *   arena spotlight, colosseum tiers, and rising golden/crimson forge embers.
+ * - Casual: mysterious, creative, curiosity-driven — focused diagonal mystical spotlight onto the
+ *   east Casual zone, large sculpted keyhole-archway & creative ribbon + origami prisms on the right,
+ *   large celestial astrolabe & floating geometric curiosities framing the canvas, misty indigo ridges.
+ * - Focused: high-tech precision engineering — architectural blueprint grid, animated 45° PCB
+ *   circuit traces with traveling data pulses, gyroscopic HUD rings, micro-telemetry tags (no downward scan).
+ * - Competitive: high-stakes competitions — diagonal arena spotlight onto the west peak, waving dual
+ *   team banners, tournament bracket crest, and colosseum tiers (no small rising dots/bubbles).
  */
 
 function ridge(seed: number, base: number, amp: number, width = 1440, height = 220) {
@@ -25,121 +26,185 @@ function ridge(seed: number, base: number, amp: number, width = 1440, height = 2
   return `M-60 ${height}L${points.join("L")}L${width + 60} ${height}Z`;
 }
 
-const wisps = [
-  { left: "10%", top: "68%", color: "#6366f1", delay: "-0.3s", dur: "5.2s", size: 6 },
-  { left: "17%", top: "48%", color: "#06b6d4", delay: "-2.1s", dur: "6.0s", size: 5 },
-  { left: "26%", top: "74%", color: "#f59e0b", delay: "-1.1s", dur: "4.8s", size: 5 },
-  { left: "38%", top: "24%", color: "#8b5cf6", delay: "-3.2s", dur: "5.6s", size: 4 },
-  { left: "64%", top: "22%", color: "#06b6d4", delay: "-1.7s", dur: "5.4s", size: 5 },
-  { left: "78%", top: "62%", color: "#6366f1", delay: "-0.8s", dur: "4.9s", size: 6 },
-  { left: "86%", top: "38%", color: "#f59e0b", delay: "-2.6s", dur: "5.8s", size: 5 },
-  { left: "92%", top: "68%", color: "#a855f7", delay: "-1.4s", dur: "6.2s", size: 4 },
-];
-
 function CasualScenery() {
   return (
     <>
-      {/* Left: Mysterious rotating celestial astrolabe + enigmatic keyhole of the unknown */}
-      <svg className="scn-astrolabe" viewBox="-160 -160 320 320">
+      {/* Focused diagonal mystical spotlight aimed squarely at the east Casual zone */}
+      <span className="scn-casual-spotlight" />
+
+      {/* Large Left Asset: Sculpted Celestial Astrolabe, Crescent & Enigmatic Keyhole Medallion */}
+      <svg className="scn-astrolabe" viewBox="-190 -190 380 380">
         <defs>
           <linearGradient id="scn-astro-grad" x1="0" y1="0" x2="1" y2="1">
-            <stop offset="0%" stopColor="#6366f1" stopOpacity=".5" />
-            <stop offset="55%" stopColor="#06b6d4" stopOpacity=".35" />
-            <stop offset="100%" stopColor="#f59e0b" stopOpacity=".45" />
+            <stop offset="0%" stopColor="#6366f1" stopOpacity=".65" />
+            <stop offset="52%" stopColor="#06b6d4" stopOpacity=".5" />
+            <stop offset="100%" stopColor="#f59e0b" stopOpacity=".6" />
           </linearGradient>
+          <radialGradient id="scn-astro-core" cx="50%" cy="50%" r="50%">
+            <stop offset="0%" stopColor="#6366f1" stopOpacity=".16" />
+            <stop offset="100%" stopColor="#6366f1" stopOpacity="0" />
+          </radialGradient>
         </defs>
+        <circle r="150" fill="url(#scn-astro-core)" />
         <g className="scn-astro-outer">
-          <circle r="126" fill="none" stroke="url(#scn-astro-grad)" strokeWidth="1.2" strokeDasharray="3 9" />
-          <circle r="102" fill="none" stroke="#6366f1" strokeOpacity=".2" strokeWidth="1" />
-          {[0, 45, 90, 135, 180, 225, 270, 315].map((deg) => (
-            <line key={deg} x1="0" y1="-132" x2="0" y2="-118" stroke="#6366f1" strokeOpacity=".32" strokeWidth="1.4" transform={`rotate(${deg})`} />
+          <circle r="158" fill="none" stroke="url(#scn-astro-grad)" strokeWidth="1.8" strokeDasharray="5 10" />
+          <circle r="130" fill="none" stroke="#6366f1" strokeOpacity=".28" strokeWidth="1.4" />
+          <circle r="102" fill="none" stroke="#06b6d4" strokeOpacity=".25" strokeWidth="1.1" strokeDasharray="16 10" />
+          {[0, 30, 60, 90, 120, 150, 180, 210, 240, 270, 300, 330].map((deg) => (
+            <line
+              key={deg}
+              x1="0"
+              y1="-166"
+              x2="0"
+              y2={deg % 90 === 0 ? "-144" : "-152"}
+              stroke="#6366f1"
+              strokeOpacity={deg % 90 === 0 ? ".55" : ".32"}
+              strokeWidth={deg % 90 === 0 ? "2" : "1.2"}
+              transform={`rotate(${deg})`}
+            />
           ))}
-          {/* Orbiting crescent */}
-          <path d="M98 -8 A10 10 0 1 0 108 6 A7.5 7.5 0 1 1 98 -8 Z" fill="#f59e0b" fillOpacity=".7" />
+          {/* Orbiting golden crescent moon */}
+          <path d="M124 -12 A15 15 0 1 0 140 8 A11.5 11.5 0 1 1 124 -12 Z" fill="#f59e0b" fillOpacity=".88" />
+          {/* Orbiting cyan prism diamond */}
+          <polygon points="-130,-10 -121,0 -130,10 -139,0" fill="#06b6d4" fillOpacity=".75" />
         </g>
         <g className="scn-astro-inner">
-          <polygon points="0,-68 68,0 0,68 -68,0" fill="none" stroke="#8b5cf6" strokeOpacity=".26" strokeWidth="1.2" />
-          <circle r="48" fill="none" stroke="#06b6d4" strokeOpacity=".24" strokeWidth="1" strokeDasharray="6 6" />
+          <polygon points="0,-82 82,0 0,82 -82,0" fill="#6366f1" fillOpacity=".05" stroke="#8b5cf6" strokeOpacity=".42" strokeWidth="1.6" />
+          <polygon points="0,-62 62,0 0,62 -62,0" fill="none" stroke="#f59e0b" strokeOpacity=".45" strokeWidth="1.2" transform="rotate(45)" />
         </g>
-        {/* Enigmatic keyhole silhouette */}
-        <circle cx="0" cy="-7" r="9" fill="#6366f1" fillOpacity=".18" stroke="#6366f1" strokeOpacity=".5" strokeWidth="1.4" />
-        <path d="M-4 0 L-7 19 H7 L4 0 Z" fill="#6366f1" fillOpacity=".18" stroke="#6366f1" strokeOpacity=".5" strokeWidth="1.4" strokeLinejoin="round" />
+        {/* Prominent enigmatic keyhole emblem */}
+        <circle cx="0" cy="-12" r="14" fill="#eef2ff" stroke="#6366f1" strokeOpacity=".75" strokeWidth="2" />
+        <path d="M-6 -1 L-11 30 H11 L6 -1 Z" fill="#eef2ff" stroke="#6366f1" strokeOpacity=".75" strokeWidth="2" strokeLinejoin="round" />
       </svg>
 
-      {/* Right: Creative constellation map + floating origami prisms + curiosity glyphs */}
-      <svg className="scn-constellation" viewBox="0 0 340 320">
+      {/* Large Right Asset: Mysterious Floating Archway Portal, Creative Ribbon, Large Origami Prisms & Curiosity Constellation */}
+      <svg className="scn-constellation" viewBox="0 0 420 420">
         <defs>
           <linearGradient id="scn-ribbon-grad" x1="0" y1="0" x2="1" y2="1">
-            <stop offset="0%" stopColor="#6366f1" stopOpacity=".08" />
-            <stop offset="50%" stopColor="#06b6d4" stopOpacity=".45" />
-            <stop offset="100%" stopColor="#f59e0b" stopOpacity=".12" />
+            <stop offset="0%" stopColor="#6366f1" stopOpacity=".18" />
+            <stop offset="45%" stopColor="#8b5cf6" stopOpacity=".65" />
+            <stop offset="78%" stopColor="#06b6d4" stopOpacity=".62" />
+            <stop offset="100%" stopColor="#f59e0b" stopOpacity=".45" />
+          </linearGradient>
+          <linearGradient id="scn-door-glow" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stopColor="#e0e7ff" stopOpacity=".9" />
+            <stop offset="55%" stopColor="#cffafe" stopOpacity=".65" />
+            <stop offset="100%" stopColor="#fef3c7" stopOpacity=".8" />
+          </linearGradient>
+          <linearGradient id="scn-prism-face-a" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0%" stopColor="#818cf8" stopOpacity=".35" />
+            <stop offset="100%" stopColor="#6366f1" stopOpacity=".12" />
+          </linearGradient>
+          <linearGradient id="scn-prism-face-b" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0%" stopColor="#22d3ee" stopOpacity=".38" />
+            <stop offset="100%" stopColor="#06b6d4" stopOpacity=".1" />
           </linearGradient>
         </defs>
-        {/* Creative brushstroke swirl */}
+
+        {/* Sweeping creative iridescent brushstroke ribbon */}
         <path
           className="scn-creative-ribbon"
-          d="M28 240 C 78 160, 128 220, 184 134 C 228 66, 282 110, 322 44"
+          d="M24 316 C 88 214, 152 276, 224 166 C 276 86, 344 134, 404 48"
           fill="none"
           stroke="url(#scn-ribbon-grad)"
-          strokeWidth="2.5"
+          strokeWidth="4.5"
           strokeLinecap="round"
         />
-        {/* Mysterious dotted constellation threads */}
         <path
-          d="M74 78 L152 54 L236 108 L294 74 M152 54 L178 148 L266 196"
+          d="M46 336 C 118 242, 176 290, 248 184 C 296 112, 356 148, 408 78"
           fill="none"
           stroke="#6366f1"
           strokeOpacity=".22"
-          strokeWidth="1.2"
-          strokeDasharray="3 5"
+          strokeWidth="1.6"
+          strokeDasharray="6 8"
+          strokeLinecap="round"
+        />
+
+        {/* Large Mysterious Floating Portal Archway */}
+        <g className="scn-arch-portal" transform="translate(268 170)">
+          {/* Outer mystic aura frame */}
+          <path
+            d="M-54 88 V-18 A54 54 0 0 1 54 -18 V88 Z"
+            fill="none"
+            stroke="#6366f1"
+            strokeOpacity=".28"
+            strokeWidth="1.6"
+            strokeDasharray="5 7"
+          />
+          {/* Sculpted glowing portal doorway */}
+          <path
+            d="M-40 76 V-14 A40 40 0 0 1 40 -14 V76 Z"
+            fill="url(#scn-door-glow)"
+            stroke="#6366f1"
+            strokeOpacity=".62"
+            strokeWidth="2"
+          />
+          {/* Inner stepped curiosity threshold */}
+          <path
+            d="M-24 76 V-8 A24 24 0 0 1 24 -8 V76"
+            fill="none"
+            stroke="#06b6d4"
+            strokeOpacity=".55"
+            strokeWidth="1.4"
+          />
+          {/* Floating golden spark / key inside doorway */}
+          <path
+            d="M0 -18 L5 -5 L18 0 L5 5 L0 18 L-5 5 L-18 0 L-5 -5 Z"
+            fill="#f59e0b"
+            fillOpacity=".88"
+          />
+          {/* Floating threshold steps */}
+          <line x1="-50" y1="84" x2="50" y2="84" stroke="#6366f1" strokeOpacity=".45" strokeWidth="2" strokeLinecap="round" />
+          <line x1="-34" y1="93" x2="34" y2="93" stroke="#8b5cf6" strokeOpacity=".3" strokeWidth="1.6" strokeLinecap="round" />
+        </g>
+
+        {/* Large Faceted Floating Origami Crystal Prism */}
+        <g className="scn-prism">
+          <polygon points="116,96 150,136 116,176 82,136" fill="url(#scn-prism-face-a)" stroke="#6366f1" strokeOpacity=".6" strokeWidth="1.8" />
+          <polygon points="116,96 150,136 116,176" fill="url(#scn-prism-face-b)" />
+          <line x1="116" y1="96" x2="116" y2="176" stroke="#6366f1" strokeOpacity=".55" strokeWidth="1.3" />
+          <line x1="82" y1="136" x2="150" y2="136" stroke="#06b6d4" strokeOpacity=".45" strokeWidth="1.1" />
+        </g>
+
+        {/* Secondary Floating Creative Polyhedron */}
+        <g className="scn-prism scn-prism--alt">
+          <polygon points="354,282 378,308 354,334 330,308" fill="#fef3c7" fillOpacity=".75" stroke="#f59e0b" strokeOpacity=".75" strokeWidth="1.8" />
+          <line x1="354" y1="282" x2="354" y2="334" stroke="#f59e0b" strokeOpacity=".55" strokeWidth="1.2" />
+        </g>
+
+        {/* Mysterious Constellation Graph */}
+        <path
+          d="M52 72 L138 48 L216 94 M138 48 L116 136 L196 220"
+          fill="none"
+          stroke="#6366f1"
+          strokeOpacity=".28"
+          strokeWidth="1.4"
+          strokeDasharray="4 6"
         />
         {[
-          { x: 74, y: 78, c: "#6366f1", r: 4 },
-          { x: 152, y: 54, c: "#06b6d4", r: 5 },
-          { x: 236, y: 108, c: "#f59e0b", r: 4.5 },
-          { x: 294, y: 74, c: "#8b5cf6", r: 3.5 },
-          { x: 178, y: 148, c: "#6366f1", r: 4 },
-          { x: 266, y: 196, c: "#06b6d4", r: 4.5 },
+          { x: 52, y: 72, c: "#6366f1", r: 5 },
+          { x: 138, y: 48, c: "#06b6d4", r: 6 },
+          { x: 216, y: 94, c: "#f59e0b", r: 5 },
+          { x: 196, y: 220, c: "#8b5cf6", r: 5 },
         ].map((n, i) => (
           <g key={i} className="scn-const-node" style={{ animationDelay: `${i * -0.6}s` }}>
-            <circle cx={n.x} cy={n.y} r={n.r * 2.2} fill={n.c} fillOpacity=".14" />
-            <circle cx={n.x} cy={n.y} r={n.r} fill={n.c} fillOpacity=".75" />
+            <circle cx={n.x} cy={n.y} r={n.r * 2.2} fill={n.c} fillOpacity=".16" />
+            <circle cx={n.x} cy={n.y} r={n.r} fill={n.c} fillOpacity=".82" />
           </g>
         ))}
-        {/* Floating origami prism */}
-        <g className="scn-prism" transform="translate(248 152)">
-          <polygon points="0,-16 14,0 0,16 -14,0" fill="#6366f1" fillOpacity=".1" stroke="#6366f1" strokeOpacity=".45" strokeWidth="1.3" />
-          <line x1="0" y1="-16" x2="0" y2="16" stroke="#06b6d4" strokeOpacity=".45" strokeWidth="1" />
-        </g>
-        {/* Subtle curiosity question-mark glyphs */}
-        <text x="112" y="128" className="scn-curiosity-glyph" fill="#6366f1">?</text>
-        <text x="278" y="138" className="scn-curiosity-glyph scn-curiosity-glyph--sm" fill="#f59e0b">?</text>
-      </svg>
 
-      {/* Floating mysterious glowing wisps */}
-      <div className="scn-wisps">
-        {wisps.map((w, i) => (
-          <i
-            key={i}
-            style={{
-              left: w.left,
-              top: w.top,
-              width: `${w.size}px`,
-              height: `${w.size}px`,
-              background: w.color,
-              animationDelay: w.delay,
-              animationDuration: w.dur,
-            } as CSSProperties}
-          />
-        ))}
-      </div>
+        {/* Expressive Curiosity Question-Mark Glyphs */}
+        <text x="166" y="128" className="scn-curiosity-glyph" fill="#6366f1">?</text>
+        <text x="352" y="142" className="scn-curiosity-glyph scn-curiosity-glyph--sm" fill="#f59e0b">?</text>
+        <text x="150" y="294" className="scn-curiosity-glyph scn-curiosity-glyph--md" fill="#06b6d4">?</text>
+      </svg>
 
       {/* Misty twilight indigo horizon ridges */}
       <svg className="scn-ridges" viewBox="0 0 1440 220" preserveAspectRatio="none">
         <defs>
           <linearGradient id="scn-ridge-front" x1="0" y1="0" x2="0" y2="1">
-            <stop offset="0" stopColor="#faf9ff" />
-            <stop offset="1" stopColor="#ffffff" />
+            <stop offset="0%" stopColor="#faf9ff" />
+            <stop offset="100%" stopColor="#ffffff" />
           </linearGradient>
         </defs>
         <g className="scn-ridge scn-ridge--far">
@@ -158,10 +223,8 @@ function CasualScenery() {
 function FocusedScenery() {
   return (
     <>
-      {/* Architectural tech blueprint coordinate matrix */}
+      {/* Architectural tech blueprint coordinate matrix (no downward scan animation) */}
       <div className="scn-tech-grid" />
-      {/* Sweeping horizontal laser telemetry scanline */}
-      <div className="scn-scanline" />
 
       {/* Left & Right 45° PCB / Circuit trace pathways with traveling data pulses */}
       <svg className="scn-circuits scn-circuits--left" viewBox="0 0 280 540" preserveAspectRatio="xMinYMid meet">
@@ -218,24 +281,11 @@ function FocusedScenery() {
 }
 
 const banner = (style: CSSProperties) => style;
-const embers = [
-  { left: "10%", delay: "-0.4s", dur: "3.1s" },
-  { left: "16%", delay: "-1.6s", dur: "2.7s" },
-  { left: "23%", delay: "-0.9s", dur: "3.4s" },
-  { left: "29%", delay: "-2.2s", dur: "2.9s" },
-  { left: "35%", delay: "-1.1s", dur: "2.8s" },
-  { left: "43%", delay: "-2.5s", dur: "3.3s" },
-  { left: "54%", delay: "-0.7s", dur: "3.0s" },
-  { left: "63%", delay: "-1.9s", dur: "3.5s" },
-  { left: "72%", delay: "-0.5s", dur: "2.9s" },
-  { left: "81%", delay: "-1.4s", dur: "3.2s" },
-  { left: "89%", delay: "-2.1s", dur: "2.8s" },
-];
 
 function CompetitiveScenery() {
   return (
     <>
-      {/* Diagonal championship spotlight toward the contested peak */}
+      {/* Diagonal championship spotlight toward the contested west peak */}
       <span className="scn-spotlight" />
 
       {/* Colosseum stadium tiers at bottom */}
@@ -276,12 +326,6 @@ function CompetitiveScenery() {
         <circle cx="210" cy="206" r="3.5" fill="#dc2626" fillOpacity=".55" />
       </svg>
 
-      {/* Rising hot forge embers */}
-      <div className="scn-embers">
-        {embers.map((e, i) => (
-          <i key={i} style={{ left: e.left, animationDelay: e.delay, animationDuration: e.dur } as CSSProperties} />
-        ))}
-      </div>
       <span className="scn-haze" />
     </>
   );
