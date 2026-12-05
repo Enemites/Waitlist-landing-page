@@ -1,7 +1,7 @@
 import { Link, useLocation, useNavigate } from "react-router-dom";
 import { Button } from "@/components/ui/button";
 import ResponsiveHeader, { novaGlobalNavItems } from "@/components/ResponsiveHeader";
-import { useEffect, useRef, useState } from "react";
+import { startTransition, useEffect, useRef, useState } from "react";
 import ScrollExpandMedia from "@/components/ui/scroll-expansion-hero";
 import { motion } from "motion/react";
 import { useReducedMotion } from "@/hooks/useReducedMotion";
@@ -150,6 +150,7 @@ const IntroductionPage = () => {
   const navigate = useNavigate();
   // The initial render matches the prerendered page, including on shared entry URLs.
   const [entry, setEntry] = useState<EntryPath>("focused");
+  const [panelEntry, setPanelEntry] = useState<EntryPath>("focused");
   const selectedEntry = useRef<EntryPath>("focused");
   const [animateMode, setAnimateMode] = useState(false);
   const entryQuery = new URLSearchParams(location.search).get("entry");
@@ -157,9 +158,12 @@ const IntroductionPage = () => {
   useEffect(() => {
     selectedEntry.current = requestedEntry;
     setEntry(requestedEntry);
+    startTransition(() => {
+      setPanelEntry(requestedEntry);
+    });
   }, [requestedEntry]);
   useEffect(() => {
-    if (entry !== requestedEntry || !location.hash) return;
+    if (panelEntry !== requestedEntry || !location.hash) return;
     let target: string;
     try { target = decodeURIComponent(location.hash.slice(1)); }
     catch { return; }
@@ -168,15 +172,20 @@ const IntroductionPage = () => {
     } else {
       document.getElementById(target)?.scrollIntoView({ behavior: reduce ? "instant" : "smooth", block: "start" });
     }
-  }, [entry, requestedEntry, location.hash, reduce]);
+  }, [panelEntry, requestedEntry, location.hash, reduce]);
   const chooseEntry = (next: EntryPath, source: "pointer" | "keyboard" = "pointer") => {
     if (next === selectedEntry.current) return;
     selectedEntry.current = next;
     setAnimateMode(source === "pointer" && !reduce && !window.matchMedia("(prefers-reduced-motion: reduce)").matches);
+    // Update the field selector & vibe animations synchronously for instant feedback,
+    // and defer mounting the heavy below-the-fold panel + URL sync so animations stay 60fps.
     setEntry(next);
-    const query = new URLSearchParams(location.search);
-    query.set("entry", next);
-    navigate({ search: `?${query.toString()}`, hash: "" }, { preventScrollReset: true });
+    startTransition(() => {
+      setPanelEntry(next);
+      const query = new URLSearchParams(location.search);
+      query.set("entry", next);
+      navigate({ search: `?${query.toString()}`, hash: "" }, { preventScrollReset: true });
+    });
   };
   const registration = registrationCopy[entry];
   const videoDemoRef = useRef<HTMLDivElement>(null);
@@ -243,12 +252,12 @@ const IntroductionPage = () => {
             id={`path-${path.id}`}
             role="tabpanel"
             aria-labelledby={`entry-${path.id}`}
-            hidden={entry !== path.id}
+            hidden={panelEntry !== path.id}
             tabIndex={0}
             className="realms-entry-panel"
             data-entry={path.id}
           >
-            {entry === path.id && <div className="realms-mode-content" data-mode={path.id} data-animate={animateMode}>
+            {panelEntry === path.id && <div className="realms-mode-content" data-mode={path.id} data-animate={animateMode}>
             {path.id === "casual" ? <CasualPath><RealmsScreens entry="casual" /></CasualPath> : path.id === "competitive" ? <CompetitivePath><RealmsScreens entry="competitive" /></CompetitivePath> : <>
         <section className="focused-entry-intro">
           <div className="product-container">

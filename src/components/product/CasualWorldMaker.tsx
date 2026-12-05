@@ -97,8 +97,9 @@ function WorldArt({ place, moment }: { place: PlaceId; moment: MakerMomentId }) 
     if (!canvas) return;
     let cancelled = false;
     let controller: MakerWorldController | null = null;
+    let mounting = false;
     let raf = 0;
-    let visible = true;
+    let visible = false;
     let start = performance.now();
     const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
 
@@ -123,12 +124,31 @@ function WorldArt({ place, moment }: { place: PlaceId; moment: MakerMomentId }) 
       }
     };
 
+    const ensureMounted = () => {
+      if (mounting || controller || cancelled) return;
+      mounting = true;
+      loadMakerWorlds()
+        .then(({ mountMakerWorld }) => {
+          if (cancelled || !canvasRef.current) return;
+          try {
+            controller = mountMakerWorld(canvasRef.current, place, moment);
+            controller.update(0.8);
+            setReady(true);
+            sync();
+          } catch {
+            // Poster / sky backdrop stays cleanly visible if WebGL is unavailable.
+          }
+        })
+        .catch(() => undefined);
+    };
+
     const observer = new IntersectionObserver(
       ([entry]) => {
         visible = entry.isIntersecting;
+        if (visible) ensureMounted();
         sync();
       },
-      { threshold: 0.02 }
+      { rootMargin: "320px 0px", threshold: 0.01 }
     );
     observer.observe(canvas);
 
@@ -142,20 +162,6 @@ function WorldArt({ place, moment }: { place: PlaceId; moment: MakerMomentId }) 
     });
     resizeObserver.observe(canvas);
     reducedMotion.addEventListener("change", sync);
-
-    loadMakerWorlds()
-      .then(({ mountMakerWorld }) => {
-        if (cancelled || !canvasRef.current) return;
-        try {
-          controller = mountMakerWorld(canvasRef.current, place, moment);
-          controller.update(0.8);
-          setReady(true);
-          sync();
-        } catch {
-          // Poster / sky backdrop stays cleanly visible if WebGL is unavailable.
-        }
-      })
-      .catch(() => undefined);
 
     return () => {
       cancelled = true;

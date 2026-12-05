@@ -67,8 +67,9 @@ export default function CasualPortalArt({
 
     let cancelled = false;
     let controller: WorldController | null = null;
+    let mounting = false;
     let raf = 0;
-    let visible = true;
+    let visible = false;
     let start = performance.now();
     const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
 
@@ -93,12 +94,31 @@ export default function CasualPortalArt({
       }
     };
 
+    const ensureMounted = () => {
+      if (mounting || controller || cancelled) return;
+      mounting = true;
+      loadThreeWorlds()
+        .then(({ mountThreeWorld }) => {
+          if (cancelled || !canvasRef.current) return;
+          try {
+            controller = mountThreeWorld(canvasRef.current, world, wide);
+            controller.update(0.8, stateRef.current.beat, stateRef.current.choice);
+            setReady(true);
+            sync();
+          } catch {
+            // Poster image stays cleanly visible if WebGL is unavailable.
+          }
+        })
+        .catch(() => undefined);
+    };
+
     const observer = new IntersectionObserver(
       ([entry]) => {
         visible = entry.isIntersecting;
+        if (visible) ensureMounted();
         sync();
       },
-      { threshold: 0.02 }
+      { rootMargin: "320px 0px", threshold: 0.01 }
     );
     observer.observe(canvas);
 
@@ -114,20 +134,6 @@ export default function CasualPortalArt({
     });
     resizeObserver.observe(canvas);
     reducedMotion.addEventListener("change", sync);
-
-    loadThreeWorlds()
-      .then(({ mountThreeWorld }) => {
-        if (cancelled || !canvasRef.current) return;
-        try {
-          controller = mountThreeWorld(canvasRef.current, world, wide);
-          controller.update(0.8, stateRef.current.beat, stateRef.current.choice);
-          setReady(true);
-          sync();
-        } catch {
-          // Poster image stays cleanly visible if WebGL is unavailable.
-        }
-      })
-      .catch(() => undefined);
 
     return () => {
       cancelled = true;
