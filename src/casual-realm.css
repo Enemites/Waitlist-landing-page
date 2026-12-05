@@ -257,24 +257,24 @@
   transition: opacity 700ms ease;
 }
 .casual-reel-stage[data-world="archive"] .casual-reel-atmosphere {
-  background: radial-gradient(circle at 50% 48%, rgba(125, 211, 252, .34), transparent 54%), radial-gradient(circle at 12% 35%, rgba(239, 68, 68, .28), transparent 34%);
+  background: radial-gradient(circle at 50% 52%, rgba(255, 190, 92, .26), transparent 54%), radial-gradient(circle at 50% 18%, rgba(148, 179, 255, .18), transparent 44%);
   animation: casual-atmo-pulse 4.6s ease-in-out infinite alternate;
 }
 .casual-reel-stage[data-world="rooftop"] .casual-reel-atmosphere {
-  background: radial-gradient(circle at 50% 28%, rgba(251, 191, 36, .34), transparent 48%), linear-gradient(125deg, transparent 36%, rgba(244, 63, 94, .24) 50%, transparent 64%);
-  animation: casual-atmo-pulse 3.4s ease-in-out infinite alternate;
+  background: radial-gradient(circle at 56% 32%, rgba(255, 232, 168, .3), transparent 52%), linear-gradient(145deg, rgba(255, 140, 97, .16), transparent 60%);
+  animation: casual-atmo-pulse 4s ease-in-out infinite alternate;
 }
 .casual-reel-stage[data-world="snowball"] .casual-reel-atmosphere {
-  background: radial-gradient(circle at 58% 45%, rgba(74, 222, 128, .28), transparent 52%), radial-gradient(circle at 30% 22%, rgba(163, 230, 53, .16), transparent 40%);
-  animation: casual-atmo-pulse 4.2s ease-in-out infinite alternate;
+  background: radial-gradient(circle at 50% 50%, rgba(255, 146, 43, .28), transparent 52%), radial-gradient(circle at 80% 28%, rgba(244, 63, 94, .18), transparent 36%);
+  animation: casual-atmo-pulse 3.2s ease-in-out infinite alternate;
 }
 .casual-reel-vignette {
   position: absolute;
   inset: 0;
   pointer-events: none;
-  background: radial-gradient(circle at 50% 44%, transparent 42%, rgba(4, 6, 12, .56) 100%);
+  background: radial-gradient(circle at 50% 44%, transparent 46%, rgba(4, 6, 12, .48) 100%);
 }
-.casual-reel-scrim { position: absolute; inset: 0; pointer-events: none; background: linear-gradient(180deg, #000000a6 0, transparent 24%, transparent 52%, #000000f0 100%); }
+.casual-reel-scrim { position: absolute; inset: 0; pointer-events: none; background: linear-gradient(180deg, #00000099 0, transparent 22%, transparent 55%, #000000eb 100%); }
 .casual-reel-top { position: absolute; z-index: 4; top: 0; left: 0; right: 0; padding: 14px 14px 0; }
 .casual-reel-segments { display: flex; gap: 4px; }
 .casual-reel-segments > span { flex: 1; height: 3px; overflow: hidden; border-radius: 3px; background: #ffffff40; }
@@ -284,9 +284,9 @@
 .casual-reel[data-beat="choose"] .casual-reel-segments [data-state="active"] i:not([style]) { width: 100%; animation: casual-wait 700ms ease-in-out infinite alternate; }
 .casual-reel[data-beat="outcome"] .casual-reel-segments [data-state="active"] i { width: 100%; animation: none; }
 .casual-reel-meta { display: flex; align-items: center; gap: 10px; margin-top: 12px; }
-.casual-reel-avatar { width: 32px; height: 32px; border-radius: 50%; box-shadow: 0 0 0 2px #000, 0 0 0 3.5px #fff; background: radial-gradient(circle at 38% 34%, #e0f2fe, #38bdf8 55%, #0c4a6e); }
-.casual-reel-avatar[data-world="rooftop"] { background: radial-gradient(circle at 38% 34%, #fef3c7, #f59e0b 48%, #991b1b); }
-.casual-reel-avatar[data-world="snowball"] { background: radial-gradient(circle at 38% 34%, #dcfce7, #4ade80 50%, #14532d); }
+.casual-reel-avatar { width: 32px; height: 32px; border-radius: 50%; box-shadow: 0 0 0 2px #000, 0 0 0 3.5px #fff; background: radial-gradient(circle at 38% 34%, #fef08a, #f59e0b 48%, #1e293b); }
+.casual-reel-avatar[data-world="rooftop"] { background: radial-gradient(circle at 38% 34%, #fff7ed, #fb923c 52%, #9a3412); }
+.casual-reel-avatar[data-world="snowball"] { background: radial-gradient(circle at 38% 34%, #fef9c3, #f97316 48%, #115e59); }
 .casual-reel-meta > p { display: flex; flex-direction: column; min-width: 0; margin-right: auto; line-height: 1.3; }
 .realms-entry-panel[data-entry="casual"] .casual-path .casual-reel-meta strong { color: #fff; font: 700 14px/1.2 var(--display); }
 .realms-entry-panel[data-entry="casual"] .casual-path .casual-reel-meta span { color: #ffffffb3; font-size: 11px; }

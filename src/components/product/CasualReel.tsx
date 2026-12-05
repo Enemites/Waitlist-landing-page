@@ -1,16 +1,14 @@
 import { useEffect, useRef, useState, type ReactNode } from "react";
 import { ArrowDown, ArrowRight, ArrowUp, Check, Footprints, MoonStar, Pause, Play, RadioTower, Send, Split, Waves } from "lucide-react";
 import { type ArchiveBeat } from "./TidalArchiveScene";
-import { PORTAL_ART } from "./CasualPortalScenes";
+import CasualPortalArt from "./CasualPortalScenes";
 import { CasualBurst, CasualSecret, useCasualGame } from "./CasualGame";
 
 /*
- * A feed of playable openings: Signal Zero (orbital blackout), Midnight Vault (laser heist),
- * and Crownfall (shattered sky-citadel arena). Every opening runs like a story (segments,
- * tap left or right, pause) and is worth watching without a single tap. At the decision the
- * world keeps moving: the default move's ring fills, and how long it waits is part of the
- * world. A move lands with what it changed, and the moves you made yourself join your trail.
- * Interface stays white on dark; colour belongs to the worlds.
+ * A feed of playable openings across three contrasting genres and moods:
+ * Last Train 00:04 (rainy midnight mystery), Paper Drift (golden-hour coastal arcade),
+ * and Kitchen Chaos (pop-art party meltdown). Every opening runs like a live motion-graphics
+ * story reel and reacts immediately to the player's move.
  */
 
 type Beat = ArchiveBeat;
@@ -31,51 +29,51 @@ type Playable = {
   choices: Choice[];
 };
 
-// One line of situation per beat. The scenes carry the atmosphere, the tension and its resolution.
+// One line of situation per beat. Each world has its own tone, pace, and twist.
 const playables: Playable[] = [
   {
-    id: "archive", name: "Signal Zero", genre: "Sci-Fi",
+    id: "archive", name: "Last Train 00:04", genre: "Mystery",
     story: {
-      arrive: { kicker: "Blackout", title: "The outer airlock just opened.", body: "Someone stands in the cryo-fog—wearing your callsign." },
-      signal: { kicker: "Incoming", title: "Your radio cracks with your own voice.", body: "\"Don't touch the blast door. Let me in first.\"" },
-      choose: { kicker: "3 seconds", title: "The inner seal starts to hiss.", body: "They raise a plasma cutter toward the lock." },
+      arrive: { kicker: "00:04 AM", title: "The train stopped at a blank station.", body: "No name on the tiles. Just rain and warm sodium light." },
+      signal: { kicker: "Announcement", title: "The PA calls out your name.", body: "A yellow umbrella waits in the open doorway." },
+      choose: { kicker: "Doors closing", title: "The chime rings twice.", body: "Red door-lights start to blink." },
     },
     decideMs: 9000,
-    fallback: "wave", fallbackKicker: "You held position",
+    fallback: "wave", fallbackKicker: "Chime faded",
     choices: [
-      { key: "wave", move: "Cut the cabin gravity", title: "You flip the fight upside down.", body: "Zero-G launches their cutter into the ceiling. In the spin, their visor cracks—it really is you.", trail: "You killed the cabin gravity.", stats: [{ label: "Gravity killed", good: true }, { label: "Visor cracked", good: true }, { label: "Oxygen dropping", good: false }], x: 590, y: 495, side: "right" },
-      { key: "read", move: "Vent the airlock", title: "They don't even flinch.", body: "The blast throws them into orbit—and your suit logs a memory timestamped 48 hours from now.", trail: "You vented the double.", stats: [{ label: "Threat ejected", good: true }, { label: "Future log synced", good: true }, { label: "Hull seal damaged", good: false }], x: 755, y: 340, side: "left" },
-      { key: "descend", move: "Open the blast door", title: "They hand you a burning drive.", body: "\"No time. We aren't orbiting Earth anymore.\" Behind them, the planet's continents are all wrong.", trail: "You let yourself aboard.", stats: [{ label: "Black-box secured", good: true }, { label: "Secret unlocked", good: true }, { label: "Airlock unsealed", good: false }], x: 465, y: 660, side: "right" },
+      { key: "wave", move: "Step onto the platform", title: "The train vanishes in mist.", body: "Under the yellow umbrella sits a ticket dated ten years ago—stamped with the exact minute you left home.", trail: "You stepped off at 00:04.", stats: [{ label: "Lost ticket found", good: true }, { label: "Memory unlocked", good: true }, { label: "Last train gone", good: false }], x: 590, y: 515, side: "right" },
+      { key: "read", move: "Pull the emergency brake", title: "Every station light flares white.", body: "The blank tiles reveal a hidden metro map of stops that only appear between midnight and 00:05.", trail: "You revealed the hidden line.", stats: [{ label: "Secret map", good: true }, { label: "Time paused", good: true }, { label: "Alarm triggered", good: false }], x: 640, y: 265, side: "left" },
+      { key: "descend", move: "Stay in the warm carriage", title: "The doors hiss shut behind you.", body: "As the train accelerates into the tunnel, the person with the yellow umbrella is now sitting across from you.", trail: "You stayed aboard past 00:04.", stats: [{ label: "New passenger", good: true }, { label: "Next mystery", good: true }, { label: "No way back", good: false }], x: 470, y: 650, side: "right" },
     ],
   },
   {
-    id: "rooftop", name: "Midnight Vault", genre: "Heist",
+    id: "rooftop", name: "Paper Drift", genre: "Arcade",
     story: {
-      arrive: { kicker: "00:12 left", title: "Your crew just sealed the vault.", body: "Red lasers sweep the marble floor. You're still inside." },
-      signal: { kicker: "Live feed", title: "The getaway van is pulling away.", body: "Through the cracked gold door, the real target is still glowing." },
-      choose: { kicker: "Move now", title: "Two beams cross your path.", body: "Lockdown shutters drop in three seconds." },
+      arrive: { kicker: "Golden hour", title: "Your paper plane caught a gale.", body: "It's carrying a secret note across the whole town." },
+      signal: { kicker: "Crosswind", title: "A seagull just locked onto it.", body: "The bakery chimney blasts a warm updraft below." },
+      choose: { kicker: "Catch it", title: "One gust left before the harbor.", body: "Steer the glide before it hits the sea." },
     },
-    decideMs: 3800,
-    fallback: "hide", fallbackKicker: "Grid locked",
+    decideMs: 4800,
+    fallback: "jump", fallbackKicker: "Gust carried it",
     choices: [
-      { key: "jump", move: "Slide under the sweep", title: "Clean through by a hair.", body: "You snatch the bearer ledger off the plinth and kill the lobby power before the shutters drop.", trail: "You cleared the midnight grid.", stats: [{ label: "Target secured", good: true }, { label: "Ghost bonus", good: true }, { label: "Crew burned", good: false }], x: 532, y: 630, side: "right" },
-      { key: "zip", move: "Invert the laser grid", title: "You trapped your own crew.", body: "The override locks their escape elevator in the lobby while the rooftop skylight pops open for you.", trail: "You turned the grid on your crew.", stats: [{ label: "Skylight open", good: true }, { label: "Full payout", good: true }, { label: "Police inbound", good: false }], x: 600, y: 470, side: "left" },
-      { key: "hide", move: "Slip into the open vault", title: "Someone beat you here.", body: "A rival thief is already packing the vault—and tosses you a grapple line for a 50/50 split.", trail: "You teamed up with a rival.", stats: [{ label: "Rival allied", good: true }, { label: "Escape gear", good: true }, { label: "Split payout", good: false }], x: 610, y: 280, side: "right" },
+      { key: "jump", move: "Ride the bakery updraft", title: "Sky-high loop over Main Street.", body: "Warm cinnamon air rockets your plane above the roofs—and drops it straight onto their balcony.", trail: "You rode the cinnamon updraft.", stats: [{ label: "Note delivered", good: true }, { label: "Perfect landing", good: true }, { label: "Smells like toast", good: false }], x: 465, y: 550, side: "right" },
+      { key: "zip", move: "Thread the clocktower bell", title: "A chime shakes the whole square.", body: "The brass echo scares off the gull and spirals your note onto a dry lily pad in the courtyard.", trail: "You rang the harbor bell.", stats: [{ label: "Gull outsmarted", good: true }, { label: "Style bonus", good: true }, { label: "Whole town looked", good: false }], x: 750, y: 525, side: "left" },
+      { key: "hide", move: "Race the gull to the pier", title: "You beat it by a wingtip.", body: "The gull drops a shiny brass key in trade as you snag the letter right off the harbor railing.", trail: "You outflew the harbor gull.", stats: [{ label: "Note saved", good: true }, { label: "Mystery key", good: true }, { label: "Soaked shoes", good: false }], x: 730, y: 310, side: "left" },
     ],
   },
   {
-    id: "snowball", name: "Crownfall", genre: "Arena",
+    id: "snowball", name: "Kitchen Chaos", genre: "Party",
     story: {
-      arrive: { kicker: "Final 4", title: "The sky-citadel is breaking apart.", body: "One emerald bridge left to the extraction spire." },
-      signal: { kicker: "Ambush", title: "Two rivals lock onto your flank.", body: "The bridge pylons crack under their footsteps." },
-      choose: { kicker: "Final move", title: "The span snaps behind you.", body: "Ten meters of open sky to the crown." },
+      arrive: { kicker: "Dinner rush", title: "The VIP critic just sat down.", body: "And your signature soup just caught fire." },
+      signal: { kicker: "00:15 left", title: "The waiter's hand is on the door.", body: "Three teammates are yelling three different recipes." },
+      choose: { kicker: "Plate it", title: "Flames kiss the range hood.", body: "One move to save the Michelin star." },
     },
-    decideMs: 8000,
-    fallback: "build", fallbackKicker: "Span gave way",
+    decideMs: 6500,
+    fallback: "charge", fallbackKicker: "Timer buzzed",
     choices: [
-      { key: "charge", move: "Overcharge & leap", title: "Boots hit obsidian steel.", body: "You clear the rift as the bridge collapses behind you, sending both pursuers into the cloud sea.", trail: "You claimed the crown spire.", stats: [{ label: "Crown claimed", good: true }, { label: "2 rivals out", good: true }, { label: "Thrusters burnt", good: false }], x: 600, y: 360, side: "right" },
-      { key: "build", move: "Cut the energy tether", title: "You slingshot above the spire.", body: "The snapped emerald conduit whips you onto the highest tower—full view of the final circle.", trail: "You rode the rift conduit.", stats: [{ label: "High ground", good: true }, { label: "Style clutch", good: true }, { label: "Zero cover", good: false }], x: 746, y: 460, side: "left" },
-      { key: "truce", move: "Catch your rival's hand", title: "A sudden 2v2 twist.", body: "You haul them up onto the ledge. Now you hunt the remaining squad together for the crown.", trail: "You forged a rift alliance.", stats: [{ label: "Duo forged", good: true }, { label: "Both alive", good: true }, { label: "Trust fragile", good: false }], x: 498, y: 600, side: "right" },
+      { key: "charge", move: "Call it a tableside flambé", title: "The whole dining room gasps.", body: "You march the blazing copper pot straight to Table 4. The critic takes one bite and gives a standing ovation.", trail: "You turned a fire into flambé.", stats: [{ label: "5-star review", good: true }, { label: "Viral moment", good: true }, { label: "Singed eyebrows", good: false }], x: 590, y: 470, side: "right" },
+      { key: "build", move: "Douse it with espresso", title: "Accidentally invented a masterpiece.", body: "The smoky coffee glaze caramelizes the broth—three food bloggers immediately ask for the recipe.", trail: "You invented espresso bisque.", stats: [{ label: "New signature dish", good: true }, { label: "Fire out", good: true }, { label: "Barista furious", good: false }], x: 755, y: 325, side: "left" },
+      { key: "truce", move: "Serve the dishwasher's ramen", title: "Best bowl the critic ever had.", body: "The dishwasher gets promoted to head chef on the spot, and your crew survives the night with 5 stars.", trail: "You served the secret ramen.", stats: [{ label: "Kitchen saved", good: true }, { label: "New head chef", good: true }, { label: "Ego bruised", good: false }], x: 480, y: 625, side: "right" },
     ],
   },
 ];
@@ -84,7 +82,7 @@ const playables: Playable[] = [
 export const openings = Object.fromEntries(playables.map(p => [p.id, p.story.arrive.title])) as Record<PlayId, string>;
 
 /** Trail entries are versioned with the story, so a returning visitor never sees a line they didn't live. */
-const trailId = (world: PlayId, key: string) => `${world}:${key}:2`;
+const trailId = (world: PlayId, key: string) => `${world}:${key}:3`;
 
 const beats: Beat[] = ["arrive", "signal", "choose", "outcome"];
 // Story beats run on their own. The decision waits as long as its world does (Playable.decideMs).
@@ -101,7 +99,6 @@ const mechanics = [
 const spot = (c: Choice) => ({ x: `${((c.x - 318.75) / 562.5) * 100}%`, y: `${(c.y / 1000) * 100}%` });
 
 function Scene({ world, beat, choice, label }: { world: PlayId; beat: Beat; choice: string | null; label: string }): ReactNode {
-  const art = PORTAL_ART[world];
   return (
     <div
       className="casual-reel-stage"
@@ -111,17 +108,7 @@ function Scene({ world, beat, choice, label }: { world: PlayId; beat: Beat; choi
       role="img"
       aria-label={label}
     >
-      <img
-        src={art.portrait}
-        alt=""
-        width={900}
-        height={1600}
-        loading="eager"
-        decoding="async"
-        draggable={false}
-        className="casual-reel-artwork"
-        aria-hidden="true"
-      />
+      <CasualPortalArt world={world} beat={beat} choice={choice} className="casual-reel-artwork" />
       <span className="casual-reel-atmosphere" aria-hidden="true" />
       <span className="casual-reel-vignette" aria-hidden="true" />
     </div>
@@ -228,7 +215,7 @@ export default function CasualReel({ request }: { request?: { world: PlayId; non
       <div className="casual-reel-intro">
         <p className="casual-eyebrow">Play an opening</p>
         <h2 id="casual-reel-heading">Feels like a reel. <span>Plays like a game.</span></h2>
-        <p>An airlock opening in the dark. A laser grid closing in. A citadel bridge about to snap.</p>
+        <p>A phantom train at 00:04. A runaway paper plane. A VIP soup catching fire.</p>
       </div>
 
       <div className="casual-reel-column">
@@ -253,8 +240,8 @@ export default function CasualReel({ request }: { request?: { world: PlayId; non
             {index < 2 && <>
               <button type="button" className="casual-reel-tap casual-reel-tap-back" onClick={back} aria-label="Previous scene" />
               <button type="button" className="casual-reel-tap casual-reel-tap-next" onClick={forward} aria-label="Next scene" />
-              {world.id === "archive" && <CasualSecret id="bottle" className="casual-bottle" label="A drifting black-box beacon">
-                <svg viewBox="0 0 40 40" aria-hidden="true"><g transform="rotate(-18 20 20)"><rect x="11" y="10" width="18" height="20" rx="4" fill="#0d1726" stroke="#7dd3fc" strokeWidth="1.6" /><rect x="15" y="15" width="10" height="4" rx="1" fill="#38bdf8" opacity=".9" /><circle cx="20" cy="24" r="2.2" fill="#f87171" /><path d="M20 5v5" stroke="#7dd3fc" strokeWidth="1.6" strokeLinecap="round" /></g></svg>
+              {world.id === "archive" && <CasualSecret id="bottle" className="casual-bottle" label="A stamped metro ticket on the platform">
+                <svg viewBox="0 0 40 40" aria-hidden="true"><g transform="rotate(-14 20 20)"><rect x="7" y="12" width="26" height="16" rx="3" fill="#fef08a" stroke="#f59e0b" strokeWidth="1.5" /><path d="M15 12v16" stroke="#b45309" strokeWidth="1.2" strokeDasharray="2 2" /><rect x="18" y="16" width="11" height="3" rx="1" fill="#1e293b" opacity=".8" /><rect x="18" y="21" width="7" height="2.5" rx="1" fill="#f43f5e" /></g></svg>
               </CasualSecret>}
             </>}
 
