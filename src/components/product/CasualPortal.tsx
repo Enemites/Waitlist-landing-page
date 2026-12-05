@@ -24,25 +24,25 @@ const reels: PortalReel[] = [
   {
     world: "rooftop",
     size: "m",
-    name: "Paper Drift",
-    genre: "Arcade · 60s",
-    hook: "Folded a secret note. Wind stole it.",
+    name: "Gravity Bakery",
+    genre: "Cozy · 60s",
+    hook: "Zero-G hit. Catch the soufflé.",
     shift: -28,
   },
   {
     world: "archive",
     size: "l",
-    name: "Last Train 00:04",
-    genre: "Mystery",
-    hook: "Past the last stop. Doors open.",
+    name: "Folding City",
+    genre: "Puzzle",
+    hook: "Streets fold 90°. Reach the light.",
     shift: 0,
   },
   {
     world: "snowball",
     size: "m",
-    name: "Kitchen Chaos",
-    genre: "Party · 4P",
-    hook: "Critic's at table 4. Soup's on fire.",
+    name: "Turbo Toybox",
+    genre: "Racing · 4P",
+    hook: "Loop the desk. Dodge the cat.",
     shift: 32,
   },
 ];
@@ -176,12 +176,12 @@ export default function CasualPortal({ onPlay }: { onPlay?: (world: PlayId) => v
       </div>
 
       <div className="casual-portal-arrival">
-        <p className="casual-portal-arrival-kicker"><span>Instant Play</span><em>Mystery</em></p>
+        <p className="casual-portal-arrival-kicker"><span>Instant Play</span><em>Puzzle</em></p>
         <p className="casual-portal-arrival-name">{FEATURED_REEL.name}</p>
         <p className="casual-portal-arrival-line">{FEATURED_REEL.hook}</p>
         <a className="casual-btn casual-portal-start" href="#casual-signal">Press start <Play size={16} fill="currentColor" aria-hidden="true" /></a>
       </div>
-      <CasualSecret id="falling-star" className="casual-falling-star" label="A falling star over Last Train 00:04"><i /></CasualSecret>
+      <CasualSecret id="falling-star" className="casual-falling-star" label="A falling star over Folding City"><i /></CasualSecret>
       <div className="casual-portal-progress" aria-hidden="true"><i /></div>
     </div>
   </section>;

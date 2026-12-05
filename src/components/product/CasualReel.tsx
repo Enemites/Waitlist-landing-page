@@ -5,10 +5,10 @@ import CasualPortalArt from "./CasualPortalScenes";
 import { CasualBurst, CasualSecret, useCasualGame } from "./CasualGame";
 
 /*
- * A feed of playable openings across three contrasting genres and moods:
- * Last Train 00:04 (rainy midnight mystery), Paper Drift (golden-hour coastal arcade),
- * and Kitchen Chaos (pop-art party meltdown). Every opening runs like a live motion-graphics
- * story reel and reacts immediately to the player's move.
+ * A feed of playable 3D openings across three distinct, non-generic worlds:
+ * Folding City (Monument-Valley × Inception origami puzzle), Gravity Bakery
+ * (zero-G sunlit pastel kitchen chaos), and Turbo Toybox (miniature tabletop
+ * stunt racing). Every opening runs live in Three.js and reacts to your move.
  */
 
 type Beat = ArchiveBeat;
@@ -29,51 +29,51 @@ type Playable = {
   choices: Choice[];
 };
 
-// One line of situation per beat. Each world has its own tone, pace, and twist.
+// One line of situation per beat. Each world has its own tone, physics, and twist.
 const playables: Playable[] = [
   {
-    id: "archive", name: "Last Train 00:04", genre: "Mystery",
+    id: "archive", name: "Folding City", genre: "Puzzle",
     story: {
-      arrive: { kicker: "00:04 AM", title: "The train stopped at a blank station.", body: "No name on the tiles. Just rain and warm sodium light." },
-      signal: { kicker: "Announcement", title: "The PA calls out your name.", body: "A yellow umbrella waits in the open doorway." },
-      choose: { kicker: "Doors closing", title: "The chime rings twice.", body: "Red door-lights start to blink." },
+      arrive: { kicker: "Horizon 90°", title: "The street ahead just folded upright.", body: "Houses, trees, and lampposts now hang straight into the sky." },
+      signal: { kicker: "Beacon", title: "The red lighthouse sweeps the clouds.", body: "A miniature tram rings twice across the lower viaduct." },
+      choose: { kicker: "Shift it", title: "The plaza hinge begins to turn.", body: "Pick your route before the staircase locks vertical." },
     },
     decideMs: 9000,
-    fallback: "wave", fallbackKicker: "Chime faded",
+    fallback: "wave", fallbackKicker: "City folded",
     choices: [
-      { key: "wave", move: "Step onto the platform", title: "The train vanishes in mist.", body: "Under the yellow umbrella sits a ticket dated ten years ago—stamped with the exact minute you left home.", trail: "You stepped off at 00:04.", stats: [{ label: "Lost ticket found", good: true }, { label: "Memory unlocked", good: true }, { label: "Last train gone", good: false }], x: 590, y: 515, side: "right" },
-      { key: "read", move: "Pull the emergency brake", title: "Every station light flares white.", body: "The blank tiles reveal a hidden metro map of stops that only appear between midnight and 00:05.", trail: "You revealed the hidden line.", stats: [{ label: "Secret map", good: true }, { label: "Time paused", good: true }, { label: "Alarm triggered", good: false }], x: 640, y: 265, side: "left" },
-      { key: "descend", move: "Stay in the warm carriage", title: "The doors hiss shut behind you.", body: "As the train accelerates into the tunnel, the person with the yellow umbrella is now sitting across from you.", trail: "You stayed aboard past 00:04.", stats: [{ label: "New passenger", good: true }, { label: "Next mystery", good: true }, { label: "No way back", good: false }], x: 470, y: 650, side: "right" },
+      { key: "wave", move: "Fold street 90°", title: "Gravity flips with the tiles.", body: "You stroll straight up the skyscraper facades and step onto the lighthouse balcony in ten seconds flat.", trail: "You walked up the folded street.", stats: [{ label: "Lighthouse reached", good: true }, { label: "Shortcut unlocked", good: true }, { label: "Vertigo spike", good: false }], x: 700, y: 455, side: "left" },
+      { key: "read", move: "Catch the red tram", title: "The tracks curve upside-down.", body: "The tram loops right underneath the island and unveils a hidden turquoise courtyard nobody else has found.", trail: "You rode the inverted tram.", stats: [{ label: "Secret courtyard", good: true }, { label: "Hidden key", good: true }, { label: "Missed the beacon", good: false }], x: 445, y: 540, side: "right" },
+      { key: "descend", move: "Dive the mirror pool", title: "The reflection is a doorway.", body: "You emerge on the twin sky-island floating west, looking back at the whole origami city turning in mid-air.", trail: "You crossed through the mirror pool.", stats: [{ label: "Twin island found", good: true }, { label: "Master puzzle", good: true }, { label: "Wet boots", good: false }], x: 470, y: 635, side: "right" },
     ],
   },
   {
-    id: "rooftop", name: "Paper Drift", genre: "Arcade",
+    id: "rooftop", name: "Gravity Bakery", genre: "Cozy",
     story: {
-      arrive: { kicker: "Golden hour", title: "Your paper plane caught a gale.", body: "It's carrying a secret note across the whole town." },
-      signal: { kicker: "Crosswind", title: "A seagull just locked onto it.", body: "The bakery chimney blasts a warm updraft below." },
-      choose: { kicker: "Catch it", title: "One gust left before the harbor.", body: "Steer the glide before it hits the sea." },
+      arrive: { kicker: "Zero-G", title: "Gravity just vanished mid-bake.", body: "Donuts, croissants, and the VIP soufflé are floating away." },
+      signal: { kicker: "Uh-oh", title: "The soufflé drifts toward the sky.", body: "Sprinkled donuts orbit the oven while the timer ticks down." },
+      choose: { kicker: "Grab it", title: "Five seconds till table service.", body: "Save the soufflé before it clears the clouds." },
     },
-    decideMs: 4800,
-    fallback: "jump", fallbackKicker: "Gust carried it",
+    decideMs: 5200,
+    fallback: "jump", fallbackKicker: "Timer dinged",
     choices: [
-      { key: "jump", move: "Ride the bakery updraft", title: "Sky-high loop over Main Street.", body: "Warm cinnamon air rockets your plane above the roofs—and drops it straight onto their balcony.", trail: "You rode the cinnamon updraft.", stats: [{ label: "Note delivered", good: true }, { label: "Perfect landing", good: true }, { label: "Smells like toast", good: false }], x: 465, y: 550, side: "right" },
-      { key: "zip", move: "Thread the clocktower bell", title: "A chime shakes the whole square.", body: "The brass echo scares off the gull and spirals your note onto a dry lily pad in the courtyard.", trail: "You rang the harbor bell.", stats: [{ label: "Gull outsmarted", good: true }, { label: "Style bonus", good: true }, { label: "Whole town looked", good: false }], x: 750, y: 525, side: "left" },
-      { key: "hide", move: "Race the gull to the pier", title: "You beat it by a wingtip.", body: "The gull drops a shiny brass key in trade as you snag the letter right off the harbor railing.", trail: "You outflew the harbor gull.", stats: [{ label: "Note saved", good: true }, { label: "Mystery key", good: true }, { label: "Soaked shoes", good: false }], x: 730, y: 310, side: "left" },
+      { key: "jump", move: "Lasso it with caramel", title: "Sweetest catch in the sky.", body: "A golden ribbon of warm caramel reels the soufflé straight onto a porcelain plate—sprinkles land on top.", trail: "You lassoed the floating soufflé.", stats: [{ label: "Soufflé saved", good: true }, { label: "Extra caramel", good: true }, { label: "Sticky fingers", good: false }], x: 590, y: 460, side: "right" },
+      { key: "zip", move: "Flip the gravity switch", title: "Everything drops in slow-mo.", body: "You catch three glazed donuts on one whisk and slide the soufflé cleanly onto the counter without a wobble.", trail: "You snapped gravity back on.", stats: [{ label: "5-star plating", good: true }, { label: "Zero spills", good: true }, { label: "Teacup cracked", good: false }], x: 470, y: 620, side: "right" },
+      { key: "hide", move: "Bounce off the giant donut", title: "Zero-G parkour at its finest.", body: "One springy leap off the strawberry glaze vaults you right above the soufflé—you surf it home like a pro.", trail: "You surfed the zero-G pastries.", stats: [{ label: "Style bonus", good: true }, { label: "Crowd cheered", good: true }, { label: "Pink frosting shoes", good: false }], x: 740, y: 340, side: "left" },
     ],
   },
   {
-    id: "snowball", name: "Kitchen Chaos", genre: "Party",
+    id: "snowball", name: "Turbo Toybox", genre: "Racing",
     story: {
-      arrive: { kicker: "Dinner rush", title: "The VIP critic just sat down.", body: "And your signature soup just caught fire." },
-      signal: { kicker: "00:15 left", title: "The waiter's hand is on the door.", body: "Three teammates are yelling three different recipes." },
-      choose: { kicker: "Plate it", title: "Flames kiss the range hood.", body: "One move to save the Michelin star." },
+      arrive: { kicker: "Final lap", title: "You're neck-and-neck across the desk.", body: "Neon boost pads glow right before the toy-brick jump." },
+      signal: { kicker: "Hazard", title: "A giant pencil rolls into lane two.", body: "The mint rival pulls alongside with turbo flames roaring." },
+      choose: { kicker: "Boost", title: "The orange ramp launches skyward.", body: "Hit your stunt line before the finish gate." },
     },
-    decideMs: 6500,
-    fallback: "charge", fallbackKicker: "Timer buzzed",
+    decideMs: 5800,
+    fallback: "charge", fallbackKicker: "Ramp hit",
     choices: [
-      { key: "charge", move: "Call it a tableside flambé", title: "The whole dining room gasps.", body: "You march the blazing copper pot straight to Table 4. The critic takes one bite and gives a standing ovation.", trail: "You turned a fire into flambé.", stats: [{ label: "5-star review", good: true }, { label: "Viral moment", good: true }, { label: "Singed eyebrows", good: false }], x: 590, y: 470, side: "right" },
-      { key: "build", move: "Douse it with espresso", title: "Accidentally invented a masterpiece.", body: "The smoky coffee glaze caramelizes the broth—three food bloggers immediately ask for the recipe.", trail: "You invented espresso bisque.", stats: [{ label: "New signature dish", good: true }, { label: "Fire out", good: true }, { label: "Barista furious", good: false }], x: 755, y: 325, side: "left" },
-      { key: "truce", move: "Serve the dishwasher's ramen", title: "Best bowl the critic ever had.", body: "The dishwasher gets promoted to head chef on the spot, and your crew survives the night with 5 stars.", trail: "You served the secret ramen.", stats: [{ label: "Kitchen saved", good: true }, { label: "New head chef", good: true }, { label: "Ego bruised", good: false }], x: 480, y: 625, side: "right" },
+      { key: "charge", move: "Full neon turbo jump", title: "Airborne through all five stars.", body: "Your candy-red buggy clears the giant die by an inch and lands flat on the checkered tape in first place.", trail: "You cleared the desk in 1st.", stats: [{ label: "1st place", good: true }, { label: "All 5 stars", good: true }, { label: "Tires smoking", good: false }], x: 600, y: 475, side: "right" },
+      { key: "build", move: "Wall-ride the toy bricks", title: "Gravity-defying overtake.", body: "You bank 80° across the yellow blocks, drop straight ahead of the mint rival, and steal the slipstream.", trail: "You wall-rode the toy bricks.", stats: [{ label: "Clean overtake", good: true }, { label: "Drift king", good: true }, { label: "Paint scratched", good: false }], x: 465, y: 550, side: "right" },
+      { key: "truce", move: "Launch off the giant pencil", title: "Double backflip over the gate.", body: "Using the rolling pencil as a kicker sends you soaring above the checkpoint arch for a record stunt score.", trail: "You flipped off the giant pencil.", stats: [{ label: "Stunt record", good: true }, { label: "Photo finish", good: true }, { label: "Wild landing", good: false }], x: 735, y: 615, side: "left" },
     ],
   },
 ];
@@ -82,7 +82,7 @@ const playables: Playable[] = [
 export const openings = Object.fromEntries(playables.map(p => [p.id, p.story.arrive.title])) as Record<PlayId, string>;
 
 /** Trail entries are versioned with the story, so a returning visitor never sees a line they didn't live. */
-const trailId = (world: PlayId, key: string) => `${world}:${key}:3`;
+const trailId = (world: PlayId, key: string) => `${world}:${key}:4`;
 
 const beats: Beat[] = ["arrive", "signal", "choose", "outcome"];
 // Story beats run on their own. The decision waits as long as its world does (Playable.decideMs).
@@ -215,7 +215,7 @@ export default function CasualReel({ request }: { request?: { world: PlayId; non
       <div className="casual-reel-intro">
         <p className="casual-eyebrow">Play an opening</p>
         <h2 id="casual-reel-heading">Feels like a reel. <span>Plays like a game.</span></h2>
-        <p>A phantom train at 00:04. A runaway paper plane. A VIP soup catching fire.</p>
+        <p>A city folding upright. A bakery losing gravity. A tabletop race going airborne.</p>
       </div>
 
       <div className="casual-reel-column">
@@ -240,8 +240,8 @@ export default function CasualReel({ request }: { request?: { world: PlayId; non
             {index < 2 && <>
               <button type="button" className="casual-reel-tap casual-reel-tap-back" onClick={back} aria-label="Previous scene" />
               <button type="button" className="casual-reel-tap casual-reel-tap-next" onClick={forward} aria-label="Next scene" />
-              {world.id === "archive" && <CasualSecret id="bottle" className="casual-bottle" label="A stamped metro ticket on the platform">
-                <svg viewBox="0 0 40 40" aria-hidden="true"><g transform="rotate(-14 20 20)"><rect x="7" y="12" width="26" height="16" rx="3" fill="#fef08a" stroke="#f59e0b" strokeWidth="1.5" /><path d="M15 12v16" stroke="#b45309" strokeWidth="1.2" strokeDasharray="2 2" /><rect x="18" y="16" width="11" height="3" rx="1" fill="#1e293b" opacity=".8" /><rect x="18" y="21" width="7" height="2.5" rx="1" fill="#f43f5e" /></g></svg>
+              {world.id === "archive" && <CasualSecret id="bottle" className="casual-bottle" label="An origami compass floating near the plaza">
+                <svg viewBox="0 0 40 40" aria-hidden="true"><g transform="rotate(-12 20 20)"><polygon points="20,4 25,15 36,20 25,25 20,36 15,25 4,20 15,15" fill="#fff3b0" stroke="#f96256" strokeWidth="1.5" /><circle cx="20" cy="20" r="3.2" fill="#1d4ed8" /></g></svg>
               </CasualSecret>}
             </>}
 

@@ -1,14 +1,14 @@
 import { useEffect, useRef } from "react";
 import type { PlayId } from "./CasualReel";
-import { renderMotionWorld, type MotionBeat } from "./portal-art/motionWorlds";
+import type { MotionBeat, WorldController } from "./portal-art/threeWorlds";
 
 /*
- * Live 60fps code motion-graphics canvas for Casual Realms worlds:
- * - Paper Drift (Golden-hour coastal arcade)
- * - Last Train 00:04 (Rainy midnight metro mystery)
- * - Kitchen Chaos (Pop-art diner meltdown)
- * Automatically pauses off-screen via IntersectionObserver and renders a crisp
- * static frame under prefers-reduced-motion.
+ * Real-time Three.js 3D stylized game world canvas for Casual Realms:
+ * - Gravity Bakery (Zero-G sunlit pastel pastry sky-island)
+ * - Folding City (Monument-Valley × Inception living origami island)
+ * - Turbo Toybox (Hot-Wheels × Toy Story miniature stunt racetrack)
+ * Dynamically imports Three.js on the client (SSR-safe & code-split),
+ * pauses automatically off-screen, and cleanly disposes GPU memory on unmount.
  */
 
 export default function CasualPortalArt({
@@ -28,41 +28,30 @@ export default function CasualPortalArt({
   const stateRef = useRef({ beat, choice });
   stateRef.current = { beat, choice };
 
-  const w = wide ? 1280 : 540;
-  const h = wide ? 720 : 960;
-
   useEffect(() => {
     const canvas = canvasRef.current;
     if (!canvas) return;
-    const ctx = canvas.getContext("2d");
-    if (!ctx) return;
 
-    const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
+    let cancelled = false;
+    let controller: WorldController | null = null;
     let raf = 0;
     let visible = true;
     let start = performance.now();
-
-    const paint = (timeSec: number) => {
-      ctx.clearRect(0, 0, w, h);
-      renderMotionWorld(ctx, world, w, h, timeSec, {
-        beat: stateRef.current.beat,
-        choice: stateRef.current.choice,
-        wide,
-      });
-    };
+    const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
 
     const tick = (now: number) => {
       raf = 0;
-      if (!visible || reducedMotion.matches) return;
-      paint((now - start) / 1000);
+      if (cancelled || !controller || !visible || reducedMotion.matches) return;
+      controller.update((now - start) / 1000, stateRef.current.beat, stateRef.current.choice);
       raf = requestAnimationFrame(tick);
     };
 
     const sync = () => {
       cancelAnimationFrame(raf);
       raf = 0;
+      if (cancelled || !controller) return;
       if (reducedMotion.matches) {
-        paint(2.4);
+        controller.update(1.4, stateRef.current.beat, stateRef.current.choice);
       } else if (visible) {
         start = performance.now();
         raf = requestAnimationFrame(tick);
@@ -74,25 +63,50 @@ export default function CasualPortalArt({
         visible = entry.isIntersecting;
         sync();
       },
-      { threshold: 0.05 }
+      { threshold: 0.02 }
     );
     observer.observe(canvas);
+
+    const resizeObserver = new ResizeObserver((entries) => {
+      const rect = entries[0]?.contentRect;
+      if (!rect || !controller) return;
+      if (rect.width > 0 && rect.height > 0) {
+        controller.resize(rect.width, rect.height);
+        if (reducedMotion.matches) {
+          controller.update(1.4, stateRef.current.beat, stateRef.current.choice);
+        }
+      }
+    });
+    resizeObserver.observe(canvas);
     reducedMotion.addEventListener("change", sync);
-    paint(0.4);
-    sync();
+
+    import("./portal-art/threeWorlds")
+      .then(({ mountThreeWorld }) => {
+        if (cancelled || !canvasRef.current) return;
+        try {
+          controller = mountThreeWorld(canvasRef.current, world, wide);
+          controller.update(0.8, stateRef.current.beat, stateRef.current.choice);
+          sync();
+        } catch {
+          // Graceful fallback if WebGL context is unavailable.
+        }
+      })
+      .catch(() => undefined);
 
     return () => {
+      cancelled = true;
       cancelAnimationFrame(raf);
       observer.disconnect();
+      resizeObserver.disconnect();
       reducedMotion.removeEventListener("change", sync);
+      controller?.dispose();
+      controller = null;
     };
-  }, [world, w, h, wide]);
+  }, [world, wide]);
 
   return (
     <canvas
       ref={canvasRef}
-      width={w}
-      height={h}
       className={className ?? (wide ? "casual-portal-world-art" : "casual-portal-art")}
       aria-hidden="true"
     />
