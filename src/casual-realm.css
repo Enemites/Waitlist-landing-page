@@ -418,28 +418,24 @@
   animation: casual-deal 850ms var(--spring) both;
 }
 .casual-card-inner { position: relative; }
-.casual-card-art { position: relative; aspect-ratio: 4 / 3; overflow: hidden; border-radius: 18px; background: #07080f; }
-.casual-card-art > :is(svg, .casual-card-upside) { position: absolute; inset: 0; display: block; width: 100%; height: 100%; transition: filter 600ms ease; }
+.casual-card-art { position: relative; aspect-ratio: 4 / 3; overflow: hidden; border-radius: 18px; background: #0f172a; }
+.casual-card-art > :is(svg, canvas, .casual-card-upside) { position: absolute; inset: 0; display: block; width: 100%; height: 100%; transition: filter 600ms ease; }
+.casual-card-canvas { object-fit: cover; pointer-events: none; user-select: none; }
 .casual-card-upside { transform: scaleY(-1); filter: hue-rotate(110deg) saturate(1.5); }
 .casual-card-upside > svg { position: absolute; inset: 0; width: 100%; height: 100%; }
 .casual-card-fx { position: absolute; inset: 0; pointer-events: none; }
 .casual-card-art[data-moment="sunset"] > :is(svg, .casual-card-upside) { filter: saturate(1.35) sepia(.28) hue-rotate(-12deg); }
-.casual-card-art[data-moment="sunset"] .casual-card-fx { background: linear-gradient(180deg, #ff7a5900 25%, #ff7a5980 100%); mix-blend-mode: screen; }
 .casual-card-art[data-moment="blackout"] > :is(svg, .casual-card-upside) { filter: brightness(.38) saturate(.6); }
-.casual-card-art[data-moment="blackout"] .casual-card-fx { background: radial-gradient(circle 70px at 50% 50%, #fff7cc66, transparent 70%) no-repeat; background-size: 200% 200%; mix-blend-mode: screen; animation: casual-torch 6s ease-in-out infinite alternate; }
 .casual-card-art[data-moment="festival"] > :is(svg, .casual-card-upside) { filter: hue-rotate(38deg) saturate(1.55); }
 .casual-card-art:is([data-moment="festival"], [data-moment="snow"]) .casual-card-fx > i { position: absolute; top: -10px; width: 7px; height: 11px; border-radius: 2px; animation: casual-confetti linear infinite; }
 .casual-card-art[data-moment="snow"] > :is(svg, .casual-card-upside) { filter: saturate(.7) brightness(1.08) hue-rotate(-8deg); }
-.casual-card-art[data-moment="snow"] .casual-card-fx { background: linear-gradient(180deg, transparent 70%, #ffffffb3); }
 .casual-card-art[data-moment="snow"] .casual-card-fx > i { width: 6px; height: 6px; border-radius: 50%; background: #fff !important; }
 .casual-card-art[data-moment="storm"] > :is(svg, .casual-card-upside) { filter: saturate(.45) brightness(.72) contrast(1.15); }
-.casual-card-art[data-moment="storm"] .casual-card-fx { background: repeating-linear-gradient(105deg, #ffffff30 0 2px, transparent 2px 13px); animation: casual-rain .5s linear infinite, casual-lightning 5s steps(1, end) infinite; }
+.casual-card-art[data-moment="storm"] .casual-card-fx { background: repeating-linear-gradient(105deg, #ffffff28 0 2px, transparent 2px 14px); animation: casual-rain .5s linear infinite; }
 .casual-card-art[data-moment="flood"] > :is(svg, .casual-card-upside) { filter: hue-rotate(-18deg) saturate(1.2); }
-.casual-card-art[data-moment="flood"] .casual-card-fx { background: linear-gradient(180deg, transparent 64%, #9ff6ffcc 64.5%, #3ee6c870 66%, #1f6f9add 100%); animation: casual-flood 3s ease-in-out infinite alternate; }
 .casual-card-art[data-moment="fog"] > :is(svg, .casual-card-upside) { filter: contrast(.7) brightness(1.12) saturate(.55); }
-.casual-card-art[data-moment="fog"] .casual-card-fx { background: linear-gradient(180deg, #ffffff70, #ffffff20 45%, #ffffff80); animation: casual-fog 5s ease-in-out infinite alternate; }
-.casual-card-genre { position: absolute; z-index: 1; top: 10px; left: 10px; padding: 5px 11px; border-radius: 999px; color: #fff; background: var(--ink); font: 700 12px/1.1 var(--display); }
-.casual-card-stars { position: absolute; z-index: 1; top: 10px; right: 10px; display: flex; gap: 2px; padding: 5px 8px; border-radius: 999px; color: var(--ink); background: #fff; }
+.casual-card-genre { position: absolute; z-index: 1; top: 10px; left: 10px; padding: 5px 11px; border: 1px solid rgba(255, 255, 255, .24); border-radius: 999px; color: #fff; background: rgba(11, 18, 32, .62); backdrop-filter: blur(8px); font: 700 12px/1.1 var(--display); }
+.casual-card-stars { position: absolute; z-index: 1; top: 10px; right: 10px; display: flex; gap: 2px; padding: 5px 8px; border-radius: 999px; color: var(--ink); background: rgba(255, 255, 255, .94); box-shadow: 0 4px 12px rgba(0, 0, 0, .18); }
 .realms-entry-panel[data-entry="casual"] .casual-path .casual-card-moment { margin-top: 16px; padding-inline: 6px; color: #6b6b75; font: 600 10.5px/1.4 "JetBrains Mono Variable", monospace; letter-spacing: .1em; text-transform: uppercase; }
 .realms-entry-panel[data-entry="casual"] .casual-path .casual-card h3 { margin-top: 6px; padding-inline: 6px; color: var(--ink); font: 800 28px/1 var(--display); letter-spacing: -.035em; }
 .realms-entry-panel[data-entry="casual"] .casual-path .casual-card-line { margin-top: 10px; padding-inline: 6px; color: #2c2c33; font-size: 15px; line-height: 1.5; }

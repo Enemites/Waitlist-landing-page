@@ -1,27 +1,30 @@
-import { useEffect, useRef, useState, type CSSProperties, type PointerEvent as ReactPointerEvent } from "react";
+import { useEffect, useRef, useState, type PointerEvent as ReactPointerEvent } from "react";
 import { Check, Dices, Link2, Lock, LockOpen, Shuffle, Star } from "lucide-react";
-import CasualWorldPoster, { worlds, type WorldId } from "./CasualWorldPoster";
-import TidalArchiveScene from "./TidalArchiveScene";
+import type { MakerMomentId, MakerPlaceId, MakerWorldController } from "./portal-art/makerWorlds";
 import { CasualBurst, CasualSecret, secretNames, useCasualGame, type SecretId } from "./CasualGame";
 
 /*
  * The World Maker: a slot machine with three reels (a place, a moment, a twist). Each spin deals a
- * world card: the place's art under the moment's weather, the twist as its premise, and three first
- * moves. Hold a reel to keep it. Cards can be sent to a friend, who opens them ready to remix. The
- * secret place appears on the place reel once the three secrets on the page are found.
+ * live Three.js 3D world card: seven wildly different biomes transformed in real time by the
+ * moment's 3D lighting and weather, paired with a twist and three first moves. Hold a reel to keep
+ * it. Cards can be sent to a friend, who opens them ready to remix. The secret place appears on the
+ * place reel once the three secrets on the page are found.
  */
 
-export type PlaceId = WorldId | "archive" | "upside";
+export type PlaceId = MakerPlaceId;
 
 type Place = { id: PlaceId; label: string; name: string; secret?: boolean };
-type Moment = { id: string; label: string; phrase: string };
+type Moment = { id: MakerMomentId; label: string; phrase: string };
 type Twist = { id: string; label: string; line: string; genre: string; moves: [string, string, string] };
 
 const places: Place[] = [
-  ...worlds.slice(0, 2).map(w => ({ id: w.id, label: w.short, name: w.name })),
-  { id: "archive", label: "Tidal Archive", name: "The Tidal Archive" },
-  ...worlds.slice(2).map(w => ({ id: w.id, label: w.short, name: w.name })),
-  { id: "upside", label: "Upside-down Archive", name: "The Upside-down Archive", secret: true },
+  { id: "bonsai", label: "Cloud Bonsai", name: "Cloud Bonsai" },
+  { id: "reef", label: "Neon Coral", name: "Neon Coral Express" },
+  { id: "clockwork", label: "Clockwork Dome", name: "Clockwork Observatory" },
+  { id: "canyon", label: "Canyon Rail", name: "Canyon Monorail" },
+  { id: "pinball", label: "Pinball Plaza", name: "Pixel Pinball Plaza" },
+  { id: "glacier", label: "Glacier Peak", name: "Glacier Gondola" },
+  { id: "prism", label: "Mirror Prism", name: "The Mirror Prism", secret: true },
 ];
 
 const moments: Moment[] = [
@@ -58,18 +61,91 @@ const rarity = (pick: Pick) => {
 };
 const rarityName = ["", "Common", "Rare", "Legendary"];
 
-function WorldArt({ place }: { place: PlaceId }) {
-  if (place === "archive") return <TidalArchiveScene beat="arrive" />;
-  if (place === "upside") return <div className="casual-card-upside"><TidalArchiveScene beat="arrive" /></div>;
-  return <CasualWorldPoster world={place} />;
+function WorldArt({ place, moment }: { place: PlaceId; moment: MakerMomentId }) {
+  const canvasRef = useRef<HTMLCanvasElement>(null);
+
+  useEffect(() => {
+    const canvas = canvasRef.current;
+    if (!canvas) return;
+    let cancelled = false;
+    let controller: MakerWorldController | null = null;
+    let raf = 0;
+    let visible = true;
+    let start = performance.now();
+    const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
+
+    const tick = (now: number) => {
+      raf = 0;
+      if (cancelled || !controller || !visible || reducedMotion.matches) return;
+      controller.update((now - start) / 1000);
+      raf = requestAnimationFrame(tick);
+    };
+
+    const sync = () => {
+      cancelAnimationFrame(raf);
+      raf = 0;
+      if (cancelled || !controller) return;
+      if (reducedMotion.matches) {
+        controller.update(1.4);
+      } else if (visible) {
+        start = performance.now();
+        raf = requestAnimationFrame(tick);
+      }
+    };
+
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        visible = entry.isIntersecting;
+        sync();
+      },
+      { threshold: 0.02 }
+    );
+    observer.observe(canvas);
+
+    const resizeObserver = new ResizeObserver((entries) => {
+      const rect = entries[0]?.contentRect;
+      if (!rect || !controller) return;
+      if (rect.width > 0 && rect.height > 0) {
+        controller.resize(rect.width, rect.height);
+        if (reducedMotion.matches) controller.update(1.4);
+      }
+    });
+    resizeObserver.observe(canvas);
+    reducedMotion.addEventListener("change", sync);
+
+    import("./portal-art/makerWorlds")
+      .then(({ mountMakerWorld }) => {
+        if (cancelled || !canvasRef.current) return;
+        try {
+          controller = mountMakerWorld(canvasRef.current, place, moment);
+          controller.update(0.8);
+          sync();
+        } catch {
+          // Graceful fallback if WebGL is unavailable.
+        }
+      })
+      .catch(() => undefined);
+
+    return () => {
+      cancelled = true;
+      cancelAnimationFrame(raf);
+      observer.disconnect();
+      resizeObserver.disconnect();
+      reducedMotion.removeEventListener("change", sync);
+      controller?.dispose();
+      controller = null;
+    };
+  }, [place, moment]);
+
+  return <canvas ref={canvasRef} className="casual-card-canvas" aria-hidden="true" />;
 }
 
 export default function CasualWorldMaker({ request }: { request?: { place: PlaceId; nonce: number } }) {
   const { unlocked, secrets } = useCasualGame();
   const [fromFriend, setFromFriend] = useState(false);
-  const [pick, setPick] = useState<Pick>([0, 2, 0]);
+  const [pick, setPick] = useState<Pick>([0, 0, 0]);
   const [held, setHeld] = useState<[boolean, boolean, boolean]>([false, false, false]);
-  const [motion, setMotion] = useState<ReelMotion[]>(() => reelsDef.map((r, i) => ({ pos: rest(r.items.length, [0, 2, 0][i]), ms: 0 })));
+  const [motion, setMotion] = useState<ReelMotion[]>(() => reelsDef.map((r, i) => ({ pos: rest(r.items.length, [0, 0, 0][i]), ms: 0 })));
   const [spinning, setSpinning] = useState(false);
   const [deal, setDeal] = useState(0);
   const [made, setMade] = useState(0);
@@ -244,7 +320,7 @@ export default function CasualWorldMaker({ request }: { request?: { place: Place
           <article key={deal} ref={card} className="casual-card" data-shine={shine} data-rarity={stars} onPointerMove={tilt} onPointerLeave={untilt}>
             <div className="casual-card-inner">
               <div className="casual-card-art" data-moment={moment.id}>
-                <WorldArt place={place.id} />
+                <WorldArt place={place.id} moment={moment.id} />
                 <span className="casual-card-fx" aria-hidden="true">{(moment.id === "festival" || moment.id === "snow") && Array.from({ length: 14 }, (_, i) => <i key={i} />)}</span>
                 <span className="casual-card-genre">{twist.genre}</span>
                 <span className="casual-card-stars" aria-label={`${rarityName[stars]} world`}>{Array.from({ length: 3 }, (_, i) => <Star key={i} size={14} fill={i < stars ? "currentColor" : "none"} aria-hidden="true" />)}</span>
