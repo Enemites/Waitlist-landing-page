@@ -1,111 +1,86 @@
-import { useEffect, useRef, useState } from "react";
-import { drawFloodgate, project } from "./floodgate";
+import { useRef, useState } from "react";
+import { AudioLines, RotateCcw, Shield, Wrench } from "lucide-react";
 
 const plays = {
   repair: {
     label: "Fix the pumps",
+    icon: Wrench,
     message: "Emre bought us just enough time. We opened the gate first.",
     winner: "Atlas",
   },
   defend: {
     label: "Back up Emre",
+    icon: Shield,
     message: "We held the bridge, but Vega opened the gate while our pumps were down.",
     winner: "Vega",
   },
 } as const;
 
 type Move = keyof typeof plays;
-const gold = "#ffca6f";
-const red = "#ff7259";
+type Side = (typeof plays)[Move]["winner"];
 
-function Team({ name, score }: { name: "Atlas" | "Vega"; score: number }) {
-  const atlas = name === "Atlas";
+function Crest({ team }: { team: Side }) {
   return (
-    <span className="floodgate-team" style={{ color: atlas ? gold : red }}>
-      <svg viewBox="0 0 32 32" aria-hidden="true" fill="currentColor">
-        {atlas ? (
-          <path d="M1 27 16 2l15 25h-7L16 13 8 27Zm11 0 4-7 4 7Z" />
-        ) : (
-          <path d="M0 6h7l9 13 9-13h7L16 30Zm11 0h10l-5 8Z" />
-        )}
-      </svg>
+    <svg viewBox="0 0 32 32" aria-hidden="true" fill="currentColor">
+      {team === "Atlas" ? (
+        <path d="M1 27 16 2l15 25h-7L16 13 8 27Zm11 0 4-7 4 7Z" />
+      ) : (
+        <path d="M0 6h7l9 13 9-13h7L16 30Zm11 0h10l-5 8Z" />
+      )}
+    </svg>
+  );
+}
+
+function Team({ name, score }: { name: Side; score: number }) {
+  return (
+    <span className="floodgate-team" data-side={name}>
+      <Crest team={name} />
       {name} <b>{score}</b>
     </span>
   );
 }
 
+// Coordinates on the 1000 × 500 camera plane, from the Atlas bank to Vega.
+const beacons = [[152,338], [218,342], [285,346], [353,351], [424,355], [496,360], [571,365], [647,370], [725,375]];
+
 function Field({ move }: { move: Move | null }) {
-  const canvas = useRef<HTMLCanvasElement>(null);
-  useEffect(() => {
-    const ctx = canvas.current?.getContext("2d");
-    if (ctx) drawFloodgate(ctx);
-  }, []);
-
-  const repair = move === "repair";
-  const defend = move === "defend";
-  const gateColor = repair ? gold : defend ? red : "#fff4dc";
-  const pumps = [project(-120, 120), project(128, 120)];
-  const gate = project(0, 120);
-  const support = [pumps[0], project(-95, 120), project(-95, 0), project(-24, 0)];
-  const advance = [project(175, -80), project(95, -80), project(95, 0), project(57, 0)];
-  const players = [
-    { position: project(-178, 0) },
-    { position: project(defend ? 34 : repair ? -95 : -59, 0) },
-    { position: pumps[0], route: support, moving: defend },
-    { position: project(repair ? -16 : defend ? 91 : 55, 0) },
-    { position: advance[0], route: advance, moving: repair },
-    { position: pumps[1] },
-  ];
-
+  const winner = move && plays[move].winner;
   return (
-    <div
-      className="floodgate-field"
-      role="img"
-      aria-label="Three gold Atlas players face three red Vega players across the river. Each team can open the floodgate from its own pumps."
-    >
-      <canvas ref={canvas} width="1520" height="880" />
-      <svg className="floodgate-tactics" viewBox="0 0 760 440" aria-hidden="true">
-        <g fill="none" strokeLinecap="round" strokeLinejoin="round">
-          {!move && <polyline points={support.join(" ")} stroke={gold} strokeWidth="2.5" strokeDasharray="3 8" />}
-          {!move && <polyline points={advance.join(" ")} stroke={red} strokeWidth="2.5" strokeDasharray="3 8" />}
-          {move && <polyline points={[pumps[repair ? 0 : 1], gate].join(" ")} stroke={gateColor} strokeWidth="4" />}
-          <g transform={`translate(${gate})`} stroke={gateColor}>
-            <path d="M0 -19 19 0 0 19 -19 0Z" fill="#14171a" strokeWidth="2" />
-            <path d="M-6 6V-5H6V6M0-5V6" strokeWidth="3" />
-          </g>
-        </g>
-        {players.map(({ position, route, moving }, i) => (
-          <g
-            key={i}
-            className="floodgate-player"
-            style={
-              route
-                ? {
-                    offsetPath: `path("M${route.join(" ")}")`,
-                    offsetDistance: moving ? "100%" : "0%",
-                    offsetRotate: "0deg",
-                    offsetAnchor: "0 0",
-                  }
-                : { transform: `translate(${position[0]}px, ${position[1]}px)` }
-            }
-            fill={i < 3 ? gold : red}
-            stroke="#160e0b"
-            strokeWidth="3"
-          >
-            {i < 3 ? <circle r="11" /> : <path d="M0-15 14 10H-14Z" strokeLinejoin="round" />}
-            {i === 2 && !move && <circle r="19" fill="none" stroke={gold} strokeWidth="2" />}
-          </g>
-        ))}
-      </svg>
-      <span className="floodgate-objective" style={{ color: gateColor }}>
-        Floodgate
-      </span>
-      {!move && (
-        <>
-          <span className="floodgate-nora">Nora</span>
-          <span className="floodgate-emre">Emre</span>
-        </>
-      )}
+    <div className="floodgate-field" data-move={move}>
+      <div className="floodgate-panorama">
+        <img
+          src="/assets/realms/floodgate.webp"
+          alt="A suspension bridge connects two city districts at dusk. The two pumping stations face each other across the floodgate."
+          width="1920"
+          height="960"
+          decoding="async"
+          draggable={false}
+        />
+        <div className="floodgate-position" data-side="Atlas" data-unit="nora">
+          <span><Crest team="Atlas" />Nora</span>
+        </div>
+        <div className="floodgate-position" data-side="Atlas" data-unit="emre">
+          <span><Crest team="Atlas" />Emre</span>
+        </div>
+        <div className="floodgate-position" data-side="Vega" data-unit="vega">
+          <span><Crest team="Vega" />Vega</span>
+        </div>
+        {winner && (
+          <svg className="floodgate-power" data-side={winner} viewBox="0 0 1000 500" aria-hidden="true">
+            {beacons.map(([x, y], index) => (
+              <g
+                key={x}
+                transform={`translate(${x} ${y})`}
+                style={{ animationDelay: `${(winner === "Atlas" ? index : beacons.length - 1 - index) * 90}ms` }}
+              >
+                <circle r="5" fill="currentColor" />
+                <circle r="2" fill="white" />
+                <path d="M-6 8H6L13 48H-14Z" fill="currentColor" opacity=".43" />
+              </g>
+            ))}
+          </svg>
+        )}
+      </div>
     </div>
   );
 }
@@ -121,36 +96,40 @@ export default function CompetitiveMatchBoard() {
 
   return (
     <div className="competitive-match-board" role="group" aria-label="Floodgate match preview">
+      <Field move={move} />
       <div className="floodgate-score">
         <Team name="Atlas" score={result?.winner === "Atlas" ? 2 : 1} />
-        <span>Round 3</span>
+        <span className="floodgate-round">Floodgate <small>Round 3</small></span>
         <Team name="Vega" score={result?.winner === "Vega" ? 2 : 1} />
       </div>
-      <Field move={move} />
       <div className="floodgate-call">
-        <p aria-live="polite" aria-atomic="true">
+        <div className="floodgate-message" aria-live="polite" aria-atomic="true">
           {result ? (
             <>
-              <strong style={{ color: result.winner === "Atlas" ? gold : red }}>{result.winner} wins</strong>{" "}
-              {result.message}
+              <strong data-side={result.winner}><Crest team={result.winner} />{result.winner} wins</strong>
+              <p>{result.message}</p>
             </>
           ) : (
             <>
-              <strong>Nora</strong> Vega’s pushing across the bridge. Can Emre hold them off while I fix the pumps?
+              <strong data-side="Atlas"><AudioLines aria-hidden="true" />Nora</strong>
+              <p>Vega’s pushing across the bridge. Can Emre hold them off while I fix the pumps?</p>
             </>
           )}
-        </p>
+        </div>
         <div ref={actions} className="floodgate-actions">
           {result ? (
             <button type="button" onClick={() => choose(null)}>
-              Replay round
+              <RotateCcw aria-hidden="true" />Replay round
             </button>
           ) : (
-            (["repair", "defend"] as const).map((key) => (
-              <button key={key} type="button" onClick={() => choose(key)}>
-                {plays[key].label}
-              </button>
-            ))
+            (["repair", "defend"] as const).map((key) => {
+              const Icon = plays[key].icon;
+              return (
+                <button key={key} data-command={key} type="button" onClick={() => choose(key)}>
+                  <Icon aria-hidden="true" />{plays[key].label}
+                </button>
+              );
+            })
           )}
         </div>
       </div>

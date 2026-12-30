@@ -9,8 +9,10 @@ test("Floodgate gives each decision a distinct result and can be replayed", asyn
   const replay = match.getByRole("button", { name: "Replay round" });
 
   await expect(score).toHaveText(["1", "1"]);
+  await expect(match.getByRole("img")).toHaveJSProperty("naturalWidth", 1920);
   await repair.click();
   await expect(match.getByText("Atlas wins")).toBeVisible();
+  await expect(match.locator(".floodgate-power")).toHaveAttribute("data-side", "Atlas");
   await expect(score).toHaveText(["2", "1"]);
   await expect(replay).toBeFocused();
 
@@ -21,9 +23,11 @@ test("Floodgate gives each decision a distinct result and can be replayed", asyn
   await expect(defend).toBeFocused();
   await page.keyboard.press("Enter");
   await expect(match.getByText("Vega wins")).toBeVisible();
+  await expect(match.locator(".floodgate-power")).toHaveAttribute("data-side", "Vega");
   await expect(score).toHaveText(["1", "2"]);
 
   await replay.click();
+  await expect(match.locator(".floodgate-power")).toHaveCount(0);
   await expect(score).toHaveText(["1", "1"]);
   await expect(defend).toBeVisible();
 });
