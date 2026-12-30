@@ -21,7 +21,7 @@ const entries = [
   {
     id: "competitive",
     label: "Competitive",
-    reason: "Team match",
+    reason: "Face another team",
     routes: [
       "M480 440C400 412 356 362 320 304C292 258 276 214 248 180",
       "M12 92C58 90 108 102 156 124C190 140 222 150 248 180",
@@ -33,7 +33,7 @@ const entries = [
   {
     id: "focused",
     label: "Focused",
-    reason: "Skill practice",
+    reason: "Pursue a field",
     routes: ["M480 440C482 390 506 350 500 300S474 222 480 180"],
     end: { x: 480, y: 165 },
     cardPos: { left: "50%", top: "56%" },
@@ -41,7 +41,7 @@ const entries = [
   {
     id: "casual",
     label: "Casual",
-    reason: "Free play",
+    reason: "Follow the unknown",
     routes: [
       "M480 440C508 418 542 410 558 384C576 354 546 330 574 306C604 282 642 320 674 300C706 280 682 252 714 240C730 234 742 232 754 228",
     ],

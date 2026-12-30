@@ -25,9 +25,9 @@ const YOUTUBE_DEMO_VIDEO_ID = "sga8QDniKls";
 const introDesktopNavItems = novaGlobalNavItems.filter((item) => item.label !== "Home");
 
 const entryPaths = [
-  { id: "casual" },
-  { id: "focused" },
-  { id: "competitive" },
+  { id: "casual", label: "Casual", reason: "Follow the unknown" },
+  { id: "focused", label: "Focused", reason: "Pursue a field" },
+  { id: "competitive", label: "Competitive", reason: "Face another team" },
 ] as const;
 
 type EntryPath = typeof entryPaths[number]["id"];
@@ -44,9 +44,9 @@ const registrationCopy = {
     copy: "Join the launch waitlist for Enemites Realms and help shape a new approach to learning through simulation.",
   },
   competitive: {
-    eyebrow: "Competitive",
-    title: "Join the waitlist",
-    copy: "Sign up for launch and early access news about Realms, including team matches.",
+    eyebrow: "Your next challenge",
+    title: <>Make your <span>next move.</span></>,
+    copy: "Join the Realms waitlist for launch and early access updates, including the team challenges taking shape.",
   },
 };
 
@@ -235,7 +235,8 @@ const IntroductionPage = () => {
           <RealmsEntryScenery />
           <div className="product-container">
             <div className="realms-entry-heading">
-              <h2 id="realms-entry-title">Choose a mode</h2>
+              <h2 id="realms-entry-title">Your way into <span>Realms.</span></h2>
+              <p>Start with a question, a purpose, or a team.</p>
             </div>
             <RealmsEntrySelector value={entry} onChange={chooseEntry} />
           </div>
@@ -256,8 +257,9 @@ const IntroductionPage = () => {
             {path.id === "casual" ? <CasualPath><RealmsScreens entry="casual" /></CasualPath> : path.id === "competitive" ? <CompetitivePath><RealmsScreens entry="competitive" /></CompetitivePath> : <>
         <section className="focused-entry-intro">
           <div className="product-container">
-            <h2>What would you like to practice?</h2>
-            <p>Pick a skill and try it in a simulation. If you’re practicing negotiation, for example, you might have to agree on a price without knowing what the other person will accept.</p>
+            <p className="product-eyebrow">Focused / A purpose to pursue</p>
+            <h2>A field to master.<br /><span>A world to apply it in.</span></h2>
+            <p>Start with something you want to get better at. Step into situations that call on what you know, make decisions, and follow their consequences.</p>
           </div>
         </section>
 
