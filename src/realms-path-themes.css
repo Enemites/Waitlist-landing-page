@@ -91,7 +91,7 @@
 /* Competitive: a warm, angular match briefing with firmer type and clear rails. */
 .realms-entry-panel[data-entry="competitive"] .competitive-path { background: transparent; }
 .realms-entry-panel[data-entry="competitive"] .competitive-opening { padding-block: 59px 84px; }
-.realms-entry-panel[data-entry="competitive"] .competitive-intro { grid-template-columns: .95fr 1.05fr; gap: 67px; }
+.realms-entry-panel[data-entry="competitive"] .competitive-intro { grid-template-columns: .83fr 1.17fr; gap: 54px; }
 .realms-entry-panel[data-entry="competitive"] .competitive-intro-copy { max-width: 520px; }
 .realms-entry-panel[data-entry="competitive"] .competitive-intro h2 { font-weight: 650; line-height: 1.04; letter-spacing: -.055em; }
 .realms-entry-panel[data-entry="competitive"] .competitive-intro h2 span { color: var(--entry-accent); }
