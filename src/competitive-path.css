@@ -6,7 +6,7 @@
 .product-site .competitive-intro h2 { font-size: clamp(48px,4.5vw,64px); line-height: 1.06; letter-spacing: -.065em; margin-top: 25px; }
 .product-site .competitive-intro h2 span { color: #c4ed6c; }
 .competitive-intro-description { font-size: 15px; line-height: 1.85; max-width: 355px; margin-top: 28px; color: #abb8af; }
-.competitive-entry-link { display: inline-flex; align-items: center; gap: 22px; padding-bottom: 5px; margin-top: 29px; color: #d8e1da; font-size: 12px; }
+.competitive-entry-link { display: inline-flex; align-items: center; padding-bottom: 5px; margin-top: 29px; color: #d8e1da; font-size: 12px; }
 .competitive-entry-link:hover { color: #c4ed6c; }
 .competitive-path a:focus-visible { outline: 2px solid #c4ed6c; outline-offset: 5px; }
 .competitive-world-illustration { min-width: 0; margin: 0; }
@@ -29,7 +29,7 @@
 .competitive-invitation { display: flex; justify-content: space-between; align-items: center; gap: 70px; padding-top: 36px; border-top: 1px solid #344739; }
 .product-site .competitive-invitation > h3 { font-size: clamp(26px,2.6vw,35px); line-height: 1.25; max-width: 450px; }
 .competitive-invitation > div { flex: 0 1 320px; }
-.competitive-waitlist-link { display: inline-flex; align-items: center; justify-content: space-between; gap: 35px; min-height: 52px; padding: 0 23px; background: #c4ed6c; border: 1px solid #c4ed6c; border-radius: 4px; color: #172114; font-size: 14px; font-weight: 700; }
+.competitive-waitlist-link { display: inline-flex; align-items: center; justify-content: center; min-height: 52px; padding: 0 23px; background: #c4ed6c; border: 1px solid #c4ed6c; border-radius: 4px; color: #172114; font-size: 14px; font-weight: 700; }
 .competitive-waitlist-link:hover { background: #d7f89d; border-color: #d7f89d; }
 .competitive-waitlist-link:active { transform: translateY(1px); }
 .competitive-invitation > div > p { font-size: 11px; line-height: 1.8; color: #859b8c; margin-top: 13px; max-width: 280px; }

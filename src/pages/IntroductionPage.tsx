@@ -3,7 +3,6 @@ import { Button } from "@/components/ui/button";
 import ResponsiveHeader, { novaGlobalNavItems } from "@/components/ResponsiveHeader";
 import { startTransition, useEffect, useRef, useState } from "react";
 import ScrollExpandMedia from "@/components/ui/scroll-expansion-hero";
-import { motion } from "motion/react";
 import { useReducedMotion } from "@/hooks/useReducedMotion";
 import WaitlistForm from "@/components/WaitlistForm";
 import ArenaScene from "@/components/product/ArenaScene";
@@ -18,7 +17,7 @@ import CompetitivePath from "@/components/product/CompetitivePath";
 import RealmsEntrySelector from "@/components/product/RealmsEntrySelector";
 import RealmsEntryScenery from "@/components/product/RealmsEntryScenery";
 import RealmsScreens from "@/components/product/RealmsScreens";
-import { ArrowUpRight, Play } from "lucide-react";
+import { Play } from "lucide-react";
 import { scrollToWaitlist } from "@/lib/scroll";
 
 const YOUTUBE_DEMO_VIDEO_ID = "sga8QDniKls";
@@ -199,18 +198,13 @@ const IntroductionPage = () => {
           <ArenaScene />
           <div className="product-hero-vignette" aria-hidden="true" />
           <div className="product-container hero-content">
-            <motion.p className="hero-eyebrow" initial={reduce ? false : {opacity:0}} animate={{opacity:1}} transition={{duration:.7}}>
-              Beyond the world you know
-            </motion.p>
-            <motion.h1 className="product-wordmark" initial={reduce ? false : {opacity:0,transform:"translateY(42px)",clipPath:"inset(0 0 100% 0)"}} animate={{opacity:1,transform:"translateY(0px)",clipPath:"inset(0 0 0% 0)"}} transition={{duration:1.1,ease:[.23,1,.32,1]}}>
-              Realms
-            </motion.h1>
+            <h1 className="product-wordmark">Realms</h1>
             <ProductReveal className="hero-bottom" delay={.12}>
               <p>Worlds imagined by AI. Shaped by your decisions.</p>
               <div className="hero-actions">
                 <Button asChild className="product-cta">
                   <a href="#join-waitlist" onClick={scrollToWaitlist}>
-                    Join Waitlist <ArrowUpRight aria-hidden="true" size={18} />
+                    Join Waitlist
                   </a>
                 </Button>
                 <div className="beta-status"><i aria-hidden="true" />Private beta</div>
@@ -226,10 +220,12 @@ const IntroductionPage = () => {
         <section className="product-definition product-section" aria-labelledby="realms-definition-title">
           <div className="product-container definition-layout">
             <div className="definition-copy">
-              <p className="product-eyebrow">Get to know Enemites Realms</p>
               <h2 id="realms-definition-title">What is Enemites Realms?</h2>
               <p>Enemites Realms is a simulation environment built on our own AI world model. It imagines worlds, situations, and consequences that respond to your decisions.</p>
-              <div className="definition-links"><Link to="/realms/blogs/what-is-enemites-realms">Read the Realms guide <ArrowUpRight size={16} aria-hidden="true" /></Link><Link to="/realms/blogs/how-enemites-realms-works">Explore the learning loop <ArrowUpRight size={16} aria-hidden="true" /></Link></div>
+              <div className="definition-links">
+                <Link to="/realms/blogs/what-is-enemites-realms">Read the Realms guide</Link>
+                <Link to="/realms/blogs/how-enemites-realms-works">Explore the learning loop</Link>
+              </div>
             </div>
             <RealmTerrain />
           </div>

@@ -4,7 +4,7 @@ import { Link } from "react-router-dom";
 import AgeGate from "./AgeGate";
 import ParentWaitlistInvite from "./ParentWaitlistInvite";
 import { isEligibleAgeGroup, requiresParentRegistration, MARKETING_CONSENT_TEXT, PARENT_WAITLIST_NOTICE } from "../../shared/privacy";
-import { ArrowRight, Loader2, AlertCircle } from "lucide-react";
+import { Loader2, AlertCircle } from "lucide-react";
 
 interface FormData {
   name: string;
@@ -432,10 +432,7 @@ export function EligibleWaitlistForm({
                     <span>Processing Submission...</span>
                   </>
                 ) : (
-                  <>
-                    <span>Submit</span>
-                    <ArrowRight className="h-3.5 w-3.5 sm:h-4 sm:w-4" />
-                  </>
+                  <span>Submit</span>
                 )}
               </button>
             </div>

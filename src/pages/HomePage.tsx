@@ -42,14 +42,14 @@ const projects = [
   {
     id: "01",
     title: "Realms Infrastructure",
-    description: "Developing the core infrastructure and interactive environments where complex learning takes place. We build responsive, adaptive systems designed to provide real-time, grounded feedback rather than static curriculum.",
+    description: "In Realms, each decision changes the situation a learner faces. We build the systems that track those choices and give feedback as the scenario unfolds.",
     link: "/realms",
     image: "/assets/arena-infrastructure-960.webp"
   },
   {
     id: "02",
     title: "World Model for Simulation",
-    description: "Engineering simulation engines that understand user context deeply. This world model guides scenarios, ensuring every interaction possesses logical depth, realistic consequences, and continuous adaptation.",
+    description: "How should a simulated world respond when someone tries something unexpected? We’re building a model that keeps each new outcome consistent with what came before.",
     link: null,
     image: "/assets/world-model-960.webp"
   }
@@ -92,7 +92,7 @@ const HomePage = () => {
                 Enemites Research Lab
               </motion.p>
               <motion.h1 variants={itemVariants} className="nova-display text-3xl sm:text-4xl md:text-6xl lg:text-[84px] font-medium leading-[1.1] sm:leading-[1.05] tracking-tight text-[#272C27]">
-                We shape the future by seeking the <span className="text-[#A64B31]">ground truth</span>.
+                We shape the future by seeking the <span className="text-[#A64B31]">ground truth.</span>
               </motion.h1>
             </motion.div>
             
@@ -103,7 +103,7 @@ const HomePage = () => {
               className="lab-hero-description lg:col-span-4 lg:pt-20"
             >
               <motion.p variants={itemVariants} className="text-sm sm:text-base md:text-[19px] leading-relaxed text-[#62675E]">
-                We are a research-driven collective focused on the next generation of tech and cognitive infrastructure. Our work spans from foundational world models to applied educational environments.
+                We study how people learn from decisions. Our team builds world models and simulations where learners can try an idea and see what happens next.
               </motion.p>
               <motion.div variants={itemVariants} className="mt-8 sm:mt-10">
                 <a 
@@ -112,12 +112,9 @@ const HomePage = () => {
                     e.preventDefault();
                     document.getElementById('projects')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
                   }}
-                  className="inline-flex items-center text-xs sm:text-[13px] font-medium tracking-wide uppercase text-[#272C27] hover:text-[#A64B31] transition-colors group"
+                  className="lab-link"
                 >
-                  <span className="border-b border-[#272C27] group-hover:border-[#A64B31] pb-1">View our work</span>
-                  <svg className="ml-2 w-3.5 sm:w-4 h-3.5 sm:h-4 transform group-hover:translate-x-1 transition-transform" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                    <path strokeLinecap="square" strokeLinejoin="miter" strokeWidth={1.5} d="M14 5l7 7m0 0l-7 7m7-7H3" />
-                  </svg>
+                  View our work
                 </a>
               </motion.div>
             </motion.div>
@@ -129,13 +126,13 @@ const HomePage = () => {
 
         {/* ONGOING PROJECTS SECTION - Clean Academic/Editorial Grid */}
         <section id="projects" className="lab-projects px-4 sm:px-6 lg:px-8">
-          <div className="max-w-[1400px] mx-auto pt-16 sm:pt-24 lg:pt-32">
+          <div className="max-w-[1400px] mx-auto">
             <motion.div initial={reduce ? false : "hidden"} whileInView="visible" viewport={{ once: true }} variants={itemVariants} className="mb-12 sm:mb-16 lg:mb-24 max-w-4xl">
               <h2 className="nova-display text-base sm:text-xl md:text-2xl font-medium leading-[1.1] text-[#62675E] mb-3 sm:mb-6">
                 Active Initiatives
               </h2>
               <p className="nova-display text-2xl sm:text-4xl md:text-5xl lg:text-[56px] font-medium leading-[1.15] sm:leading-[1.05] text-[#272C27] tracking-tight">
-                We build intelligent environments for <span className="text-[#62675E]">human capability</span>.
+                The worlds we build and the models behind them.
               </p>
             </motion.div>
 
@@ -177,11 +174,8 @@ const HomePage = () => {
                     
                     {project.link && (
                       <div className="mt-6 sm:mt-8">
-                        <Link to={project.link} className="inline-flex items-center text-xs sm:text-[13px] font-medium text-[#272C27] border-b border-[#DAD6CB] pb-1 hover:border-[#272C27] transition-colors">
-                          Explore applied product
-                          <svg className="ml-1.5 w-3.5 h-3.5 transform group-hover:translate-x-1 transition-transform" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                            <path strokeLinecap="square" strokeLinejoin="miter" strokeWidth={1.5} d="M14 5l7 7m0 0l-7 7m7-7H3" />
-                          </svg>
+                        <Link to={project.link} className="lab-link">
+                          Explore Realms
                         </Link>
                       </div>
                     )}

@@ -1,5 +1,5 @@
 import { useEffect, useRef, type CSSProperties } from "react";
-import { ArrowDownRight, Play } from "lucide-react";
+import { Play } from "lucide-react";
 import { CasualSecret } from "./CasualGame";
 import { type PlayId } from "./CasualReel";
 import CasualPortalArt from "./CasualPortalScenes";
@@ -170,7 +170,7 @@ export default function CasualPortal({ onPlay }: { onPlay?: (world: PlayId) => v
         <h2 id="casual-portal-heading">Pick a world. <span>Jump in.<svg viewBox="0 0 220 24" aria-hidden="true"><path d="M4 16c18-10 30-10 42 0s26 10 40 0 28-10 42 0 26 10 40 0 26-10 48-2" fill="none" stroke="currentColor" strokeWidth="5" strokeLinecap="round" /></svg></span></h2>
         <p>Swipe into a living world in seconds. One choice, instant consequences, zero tutorial walls.</p>
         <div className="casual-portal-actions">
-          <a className="casual-btn" href="#casual-signal">Play an opening <ArrowDownRight size={18} strokeWidth={2.4} aria-hidden="true" /></a>
+          <a className="casual-btn" href="#casual-signal">Play an opening</a>
           <a className="casual-btn casual-btn-ghost" href="#casual-maker">Make a world</a>
         </div>
       </div>

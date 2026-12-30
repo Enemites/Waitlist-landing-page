@@ -1,4 +1,3 @@
-import { ArrowDownRight, ArrowRight } from "lucide-react";
 import type { ReactNode } from "react";
 import { scrollToWaitlist } from "../../lib/scroll";
 import CompetitiveFilm from "./CompetitiveFilm";
@@ -19,7 +18,7 @@ export default function CompetitivePath({ children }: { children?: ReactNode }) 
           <p className="product-eyebrow">Competitive / Team against team</p>
           <h2 id="competitive-heading">One world.<br /><span>Opposing plans.</span></h2>
           <p className="competitive-intro-description">Bring your team. Match against another. Read the same situation, coordinate your decisions, and see whose strategy holds.</p>
-          <a className="competitive-entry-link" href="#competitive-matchmaking">How teams enter <ArrowDownRight size={17} aria-hidden="true" /></a>
+          <a className="competitive-entry-link" href="#competitive-matchmaking">How teams enter</a>
         </div>
         <figure className="competitive-world-illustration">
           <CompetitiveMatchBoard />
@@ -57,7 +56,7 @@ export default function CompetitivePath({ children }: { children?: ReactNode }) 
     <CompetitiveSymbolInterlude symbol="accountability" />
 
     <section className="competitive-invitation-section" aria-labelledby="competitive-invitation-heading">
-      <div className="product-container"><div className="competitive-invitation"><h3 id="competitive-invitation-heading">Bring this challenge to your group.</h3><div><a href="#join-waitlist" className="competitive-waitlist-link" onClick={scrollToWaitlist}>Get match updates <ArrowRight size={18} aria-hidden="true" /></a><p>Follow team challenges and matchmaking as they take shape.</p></div></div></div>
+      <div className="product-container"><div className="competitive-invitation"><h3 id="competitive-invitation-heading">Bring this challenge to your group.</h3><div><a href="#join-waitlist" className="competitive-waitlist-link" onClick={scrollToWaitlist}>Get match updates</a><p>Follow team challenges and matchmaking as they take shape.</p></div></div></div>
     </section>
   </div>;
 }
