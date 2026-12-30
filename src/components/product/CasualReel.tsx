@@ -213,7 +213,6 @@ export default function CasualReel({ request }: { request?: { world: PlayId; non
   return <section id="casual-signal" className="casual-reel-section" aria-labelledby="casual-reel-heading">
     <div className="product-container casual-reel-layout">
       <div className="casual-reel-intro">
-        <p className="casual-eyebrow">Play an opening</p>
         <h2 id="casual-reel-heading">Feels like a reel. <span>Plays like a game.</span></h2>
         <p>A city folding upright. A bakery losing gravity. A tabletop race going airborne.</p>
       </div>

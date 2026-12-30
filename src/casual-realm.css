@@ -26,7 +26,6 @@
 }
 .realms-entry-panel[data-entry="casual"] .casual-path :is(.casual-portal-copy, .casual-reel-intro, .casual-maker-heading) h2 span { position: relative; display: block; width: fit-content; margin-top: .06em; color: var(--ink); transform: rotate(-2deg); transform-origin: left center; }
 .realms-entry-panel[data-entry="casual"] .casual-path :is(.casual-reel-intro, .casual-maker-heading) h2 span { margin-inline: auto; transform-origin: center; }
-.realms-entry-panel[data-entry="casual"] .casual-path .casual-eyebrow { color: #6b6b75; font: 600 11px/1.4 "JetBrains Mono Variable", monospace; letter-spacing: .14em; text-transform: uppercase; }
 
 /* Buttons: black pills that lift and squash. Over the open world they turn white. */
 .casual-btn {
@@ -203,9 +202,8 @@
   will-change: transform, opacity;
 }
 .casual-portal-stage[data-open="true"] .casual-portal-copy { visibility: hidden; }
-.realms-entry-panel[data-entry="casual"] .casual-path .casual-portal-copy h2 { margin-top: 18px; }
 .casual-portal-copy h2 span > svg { position: absolute; left: -2%; bottom: -16px; width: 104%; height: 20px; color: var(--ink); stroke-dasharray: 320; stroke-dashoffset: 0; animation: casual-draw 1.1s cubic-bezier(.65,0,.35,1) .3s both; }
-.realms-entry-panel[data-entry="casual"] .casual-path .casual-portal-copy > p:not(.casual-eyebrow) { margin-top: 30px; max-width: 390px; color: #3f3f46; font-size: 16px; line-height: 1.7; }
+.realms-entry-panel[data-entry="casual"] .casual-path .casual-portal-copy > p { margin-top: 30px; max-width: 390px; color: #3f3f46; font-size: 16px; line-height: 1.7; }
 .casual-portal-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; margin-top: 30px; }
 .casual-portal-arrival {
   position: absolute;
@@ -219,10 +217,7 @@
   will-change: transform, opacity;
 }
 .casual-portal-stage:not([data-arrived="true"]) .casual-portal-arrival, .casual-portal[data-ready="false"] .casual-portal-arrival { visibility: hidden; }
-.realms-entry-panel[data-entry="casual"] .casual-path .casual-portal-arrival-kicker { display: flex; align-items: center; gap: 8px; color: var(--ui); font: 600 11px/1 "JetBrains Mono Variable", monospace; letter-spacing: .12em; text-transform: uppercase; }
-.casual-portal-arrival-kicker > * { padding: 7px 10px; border: 1.5px solid #ffffff66; border-radius: 999px; font-style: normal; }
-.casual-portal-arrival-kicker > span { color: var(--ink); background: var(--ui); border-color: var(--ui); }
-.realms-entry-panel[data-entry="casual"] .casual-path .casual-portal-arrival-name { margin-top: 14px; color: var(--ui); font: 800 clamp(60px, 9.5vw, 150px)/.86 var(--display); font-variation-settings: "opsz" 96; letter-spacing: -.05em; }
+.realms-entry-panel[data-entry="casual"] .casual-path .casual-portal-arrival-name { color: var(--ui); font: 800 clamp(60px, 9.5vw, 150px)/.86 var(--display); font-variation-settings: "opsz" 96; letter-spacing: -.05em; }
 .realms-entry-panel[data-entry="casual"] .casual-path .casual-portal-arrival-line { margin-top: 20px; max-width: 440px; color: #e7e7ee; font-size: 17px; line-height: 1.6; }
 .casual-portal-start { margin-top: 26px; }
 .casual-falling-star { position: absolute; z-index: 4; top: 15%; left: 66%; width: 64px; height: 64px; visibility: hidden; }
@@ -248,7 +243,6 @@
   align-items: center;
 }
 .casual-reel-intro { grid-area: intro; max-width: 760px; margin: 0 auto 60px; text-align: center; }
-.realms-entry-panel[data-entry="casual"] .casual-path .casual-reel-intro h2 { margin-top: 18px; }
 .realms-entry-panel[data-entry="casual"] .casual-path .casual-reel-intro > p:last-child { max-width: 460px; margin: 26px auto 0; color: #3f3f46; font-size: 16px; }
 .casual-reel-column { grid-area: player; width: clamp(300px, 27vw, 380px); }
 .casual-reel { position: relative; }
@@ -382,7 +376,6 @@
 /* ---------- The World Maker ---------- */
 .casual-maker { padding-block: 130px 40px; scroll-margin-top: 40px; }
 .casual-maker-heading { max-width: 760px; margin: 0 auto 56px; text-align: center; }
-.realms-entry-panel[data-entry="casual"] .casual-path .casual-maker-heading h2 { margin-top: 18px; }
 .realms-entry-panel[data-entry="casual"] .casual-path .casual-maker-heading > p:last-child { max-width: 540px; margin: 26px auto 0; color: #3f3f46; font-size: 16px; }
 .casual-maker-layout { display: grid; grid-template-columns: minmax(0, 1.12fr) minmax(320px, .88fr); gap: clamp(36px, 5vw, 72px); align-items: center; }
 .casual-machine { position: relative; padding: 20px 22px 24px; border: 1px solid #0b0b0f14; border-radius: 32px; background: linear-gradient(180deg, #fafafb, var(--panel)); box-shadow: 0 50px 90px -40px #0b0b0f4d, inset 0 1px 0 #ffffff; }
@@ -569,8 +562,7 @@
   .casual-portal-copy { left: 24px; right: 24px; top: 88px; }
   .realms-entry-panel[data-entry="casual"] .casual-path :is(.casual-portal-copy, .casual-reel-intro, .casual-maker-heading) h2 { font-size: clamp(40px, 12vw, 54px); }
   .realms-entry-panel[data-entry="casual"] .casual-path :is(.casual-reel-intro, .casual-maker-heading) h2 span { margin-inline: 0; transform-origin: left center; }
-  .realms-entry-panel[data-entry="casual"] .casual-path .casual-portal-copy h2 { margin-top: 14px; }
-  .realms-entry-panel[data-entry="casual"] .casual-path .casual-portal-copy > p:not(.casual-eyebrow) { margin-top: 22px; font-size: 14.5px; line-height: 1.6; }
+  .realms-entry-panel[data-entry="casual"] .casual-path .casual-portal-copy > p { margin-top: 22px; font-size: 14.5px; line-height: 1.6; }
   .casual-portal-actions { margin-top: 18px; gap: 10px; }
   .casual-portal-actions .casual-btn { min-height: 48px; padding: 0 20px; font-size: 15px; }
   .casual-portal-reel-body { border-radius: 15px; }

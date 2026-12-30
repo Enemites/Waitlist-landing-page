@@ -32,7 +32,6 @@
 }
 .realms-entry-panel[data-entry]:not([data-entry="focused"]) p { color: var(--entry-muted); }
 .realms-entry-panel[data-entry]:not([data-entry="focused"]) h2 span { color: var(--entry-accent); }
-.realms-entry-panel[data-entry]:not([data-entry="focused"]) .product-eyebrow { color: var(--entry-accent); }
 .realms-entry-panel[data-entry]:not([data-entry="focused"]) :is(a,button,input):focus-visible { outline-color: var(--entry-accent); }
 .realms-entry-panel[data-entry]:not([data-entry="focused"])::selection,
 .realms-entry-panel[data-entry]:not([data-entry="focused"]) ::selection { color: var(--entry-bg); background: var(--entry-accent); }
@@ -62,16 +61,16 @@
 .realms-entry-panel[data-entry="focused"] .focused-entry-intro { padding-block: 48px 65px; }
 .realms-entry-panel[data-entry="focused"] .focused-entry-intro .product-container {
   display: grid;
-  grid-template-columns: minmax(160px,.4fr) minmax(0,1fr);
+  grid-template-columns: 1fr 1fr;
+  align-items: center;
   column-gap: 68px;
   row-gap: 24px;
   padding-block: 33px 39px;
   border-top: 1px solid var(--product-line);
   border-bottom: 1px solid var(--product-line);
 }
-.realms-entry-panel[data-entry="focused"] .focused-entry-intro .product-eyebrow { grid-column: 1; grid-row: 1; max-width: 190px; padding-top: 8px; font-size: 11px; line-height: 1.9; }
-.realms-entry-panel[data-entry="focused"] .focused-entry-intro h2 { grid-column: 2; grid-row: 1; margin-top: 0; font-size: clamp(42px,4.6vw,65px); font-weight: 500; line-height: 1.12; letter-spacing: -.05em; }
-.realms-entry-panel[data-entry="focused"] .focused-entry-intro .product-container > p:last-child { grid-column: 2; grid-row: 2; margin-top: 0; max-width: 510px; line-height: 1.85; }
+.realms-entry-panel[data-entry="focused"] .focused-entry-intro h2 { margin-top: 0; font-size: clamp(42px,4.6vw,65px); font-weight: 500; line-height: 1.12; letter-spacing: -.05em; }
+.realms-entry-panel[data-entry="focused"] .focused-entry-intro .product-container > p:last-child { margin-top: 0; max-width: 510px; line-height: 1.85; }
 .realms-entry-panel[data-entry="focused"] .values-opening { grid-template-columns: .85fr 1.15fr; gap: 64px; margin-bottom: 73px; padding-bottom: 57px; border-bottom: 1px solid #334036; }
 .realms-entry-panel[data-entry="focused"] .values-opening h2 { font-size: clamp(38px,4.3vw,61px); font-weight: 500; line-height: 1.12; }
 .realms-entry-panel[data-entry="focused"] .intro-preview-trigger { border-radius: 3px; }
@@ -99,11 +98,9 @@
 .realms-entry-panel[data-entry="competitive"] .competitive-intro-description { max-width: 355px; color: #b8afa2; line-height: 1.8; }
 .realms-entry-panel[data-entry="competitive"] .competitive-world-illustration > figcaption > span { color: #a99f91; font-family: "JetBrains Mono Variable",monospace; font-size: 11px; }
 .realms-entry-panel[data-entry="competitive"] .competitive-matchmaking { background: #101012; border-color: #51422e; }
-.realms-entry-panel[data-entry="competitive"] .competitive-matchmaking-heading { display: flex; align-items: end; justify-content: space-between; gap: 40px; padding-bottom: 30px; border-bottom: 1px solid #5a472f; }
-.realms-entry-panel[data-entry="competitive"] .competitive-matchmaking-heading .product-eyebrow { max-width: 170px; line-height: 1.9; letter-spacing: .12em; }
-.realms-entry-panel[data-entry="competitive"] .competitive-matchmaking-heading h2 { margin-top: 0; text-align: right; font-weight: 600; line-height: 1.08; }
+.realms-entry-panel[data-entry="competitive"] .competitive-matchmaking-heading { padding-bottom: 30px; border-bottom: 1px solid #5a472f; }
+.realms-entry-panel[data-entry="competitive"] .competitive-matchmaking-heading h2 { font-weight: 600; line-height: 1.08; }
 .realms-entry-panel[data-entry="competitive"] .competitive-match-steps > li { padding-left: 22px; border-left: 1px solid #6b5130; border-bottom-color: #4a3c2b; }
-.realms-entry-panel[data-entry="competitive"] .competitive-match-steps .competitive-label { color: var(--entry-accent); font-family: "JetBrains Mono Variable",monospace; text-transform: uppercase; letter-spacing: .06em; }
 .realms-entry-panel[data-entry="competitive"] .competitive-match-steps h3 { color: #eee5d7; font-weight: 600; }
 .realms-entry-panel[data-entry="competitive"] .competitive-match-steps h3 + p { color: #b8afa2; }
 .realms-entry-panel[data-entry="competitive"] .competitive-strategy-table > figcaption { color: #a89a85; }
@@ -116,7 +113,7 @@
 
 @media (max-width: 1100px) {
   .realms-entry-panel[data-entry="casual"] .casual-invitation { padding-inline: 27px; }
-  .realms-entry-panel[data-entry="focused"] .focused-entry-intro .product-container { grid-template-columns: minmax(145px,.35fr) minmax(0,1fr); column-gap: 38px; }
+  .realms-entry-panel[data-entry="focused"] .focused-entry-intro .product-container { column-gap: 38px; }
   .realms-entry-panel[data-entry="focused"] .values-opening { gap: 42px; }
   .realms-entry-panel[data-entry="competitive"] .competitive-intro { gap: 42px; }
   .realms-entry-panel[data-entry="competitive"] .competitive-intro h2 { font-size: clamp(44px,4.5vw,48px); }
@@ -130,9 +127,8 @@
   .realms-entry-panel[data-entry="casual"] .casual-invitation-actions { gap: 8px 20px; }
   .realms-entry-panel[data-entry="focused"] .focused-entry-intro { padding-block: 33px 48px; }
   .realms-entry-panel[data-entry="focused"] .focused-entry-intro .product-container { grid-template-columns: 1fr; row-gap: 21px; padding-block: 25px 28px; }
-  .realms-entry-panel[data-entry="focused"] .focused-entry-intro .product-eyebrow { grid-column: 1; grid-row: auto; max-width: none; padding-top: 0; font-size: 12px; }
-  .realms-entry-panel[data-entry="focused"] .focused-entry-intro h2 { grid-column: 1; grid-row: auto; font-size: clamp(36px,8.8vw,54px); line-height: 1.14; }
-  .realms-entry-panel[data-entry="focused"] .focused-entry-intro .product-container > p:last-child { grid-column: 1; grid-row: auto; font-size: 14px; line-height: 1.85; }
+  .realms-entry-panel[data-entry="focused"] .focused-entry-intro h2 { font-size: clamp(36px,8.8vw,54px); line-height: 1.14; }
+  .realms-entry-panel[data-entry="focused"] .focused-entry-intro .product-container > p:last-child { font-size: 14px; line-height: 1.85; }
   .realms-entry-panel[data-entry="focused"] .values-opening { grid-template-columns: 1fr; gap: 31px; padding-bottom: 39px; margin-bottom: 48px; }
   .realms-entry-panel[data-entry="focused"] .values-opening h2 { font-size: clamp(36px,8.5vw,49px); }
   .realms-entry-panel[data-entry="focused"] .value-stories { column-gap: 26px; }
@@ -144,11 +140,8 @@
   .realms-entry-panel[data-entry="competitive"] .competitive-opening { padding-block: 39px 59px; }
   .realms-entry-panel[data-entry="competitive"] .competitive-intro h2 { font-size: clamp(39px,8.7vw,57px); line-height: 1.06; letter-spacing: -.05em; }
   .realms-entry-panel[data-entry="competitive"] .competitive-world-illustration > figcaption > span { font-size: 12px; }
-  .realms-entry-panel[data-entry="competitive"] .competitive-matchmaking-heading { display: block; padding-bottom: 25px; }
-  .realms-entry-panel[data-entry="competitive"] .competitive-matchmaking-heading .product-eyebrow { max-width: none; font-size: 12px; }
-  .realms-entry-panel[data-entry="competitive"] .competitive-matchmaking-heading h2 { margin-top: 20px; text-align: left; }
+  .realms-entry-panel[data-entry="competitive"] .competitive-matchmaking-heading { padding-bottom: 25px; }
   .realms-entry-panel[data-entry="competitive"] .competitive-match-steps > li { padding-left: 19px; }
-  .realms-entry-panel[data-entry="competitive"] .competitive-match-steps .competitive-label { font-size: 11px; letter-spacing: .03em; line-height: 1.8; }
   .realms-entry-panel[data-entry="competitive"] .competitive-invitation { padding-top: 31px; }
 }
 @media (max-width: 375px) {

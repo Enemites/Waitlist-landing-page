@@ -166,7 +166,6 @@ export default function CasualPortal({ onPlay }: { onPlay?: (world: PlayId) => v
       </div>
 
       <div className="casual-portal-copy">
-        <p className="casual-eyebrow">Casual / Instant Play</p>
         <h2 id="casual-portal-heading">Pick a world. <span>Jump in.<svg viewBox="0 0 220 24" aria-hidden="true"><path d="M4 16c18-10 30-10 42 0s26 10 40 0 28-10 42 0 26 10 40 0 26-10 48-2" fill="none" stroke="currentColor" strokeWidth="5" strokeLinecap="round" /></svg></span></h2>
         <p>Swipe into a living world in seconds. One choice, instant consequences, zero tutorial walls.</p>
         <div className="casual-portal-actions">
@@ -176,7 +175,6 @@ export default function CasualPortal({ onPlay }: { onPlay?: (world: PlayId) => v
       </div>
 
       <div className="casual-portal-arrival">
-        <p className="casual-portal-arrival-kicker"><span>Instant Play</span><em>Puzzle</em></p>
         <p className="casual-portal-arrival-name">{FEATURED_REEL.name}</p>
         <p className="casual-portal-arrival-line">{FEATURED_REEL.hook}</p>
         <a className="casual-btn casual-portal-start" href="#casual-signal">Press start <Play size={16} fill="currentColor" aria-hidden="true" /></a>

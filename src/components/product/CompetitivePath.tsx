@@ -5,9 +5,9 @@ import { CompetitiveLegendInterlude, CompetitiveLegendsIntro, CompetitiveSymbolI
 import CompetitiveMatchBoard from "./CompetitiveMatchBoard";
 
 const matchSteps = [
-  { label: "Form your team", title: "Bring friends. Or join a team.", copy: "Start with people you know, or find a team to join. Share observations and decide how you’ll work together." },
-  { label: "Find your opposition", title: "The same challenge. Another approach.", copy: "The planned matchmaking pairs two teams with shared starting conditions and an objective. Each team brings its own strategy." },
-  { label: "Make your move", title: "Coordinate. Commit. Adapt.", copy: "Divide responsibilities and make the call together. Your decisions and the other team’s moves change what happens next." },
+  { title: "Bring friends. Or join a team.", copy: "Start with people you know, or find a team to join. Share observations and decide how you’ll work together." },
+  { title: "The same challenge. Another approach.", copy: "The planned matchmaking pairs two teams with shared starting conditions and an objective. Each team brings its own strategy." },
+  { title: "Coordinate. Commit. Adapt.", copy: "Divide responsibilities and make the call together. Your decisions and the other team’s moves change what happens next." },
 ] as const;
 
 export default function CompetitivePath({ children }: { children?: ReactNode }) {
@@ -33,14 +33,14 @@ export default function CompetitivePath({ children }: { children?: ReactNode }) 
 
     <section id="competitive-matchmaking" className="competitive-matchmaking" aria-labelledby="competitive-matchmaking-heading">
       <div className="product-container">
-        <header className="competitive-matchmaking-heading"><p className="product-eyebrow">The way into a match</p><h2 id="competitive-matchmaking-heading">Find your team.<br /><span>Then face another.</span></h2></header>
+        <header className="competitive-matchmaking-heading"><h2 id="competitive-matchmaking-heading">Find your team.<br /><span>Then face another.</span></h2></header>
         <div className="competitive-matchmaking-layout">
           <figure className="competitive-strategy-table">
             <img src="/assets/realms/competitive-strategy-table-1536.webp" srcSet="/assets/realms/competitive-strategy-table-768.webp 768w, /assets/realms/competitive-strategy-table-1536.webp 1536w" sizes="(max-width: 767px) calc(100vw - 40px), 52vw" width="1536" height="1024" alt="A physical architectural relief of a coastal world on a dark strategy table, with two distinct sets of team tokens placed along its routes." loading="lazy" decoding="async" />
             <figcaption>A shared problem. Different ways through it.</figcaption>
           </figure>
           <ol className="competitive-match-steps">
-            {matchSteps.map(step => <li key={step.label}><p className="competitive-label">{step.label}</p><h3>{step.title}</h3><p>{step.copy}</p></li>)}
+            {matchSteps.map(step => <li key={step.title}><h3>{step.title}</h3><p>{step.copy}</p></li>)}
           </ol>
         </div>
       </div>

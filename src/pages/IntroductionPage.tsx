@@ -34,17 +34,14 @@ type EntryPath = typeof entryPaths[number]["id"];
 
 const registrationCopy = {
   casual: {
-    eyebrow: "Your next world",
     title: <>Something <span>awaits.</span></>,
     copy: "Leave your name at the threshold. Join the waitlist for launch and early access updates as Realms takes shape.",
   },
   focused: {
-    eyebrow: "Early Access Registration",
     title: <>Ready to <span>join</span>?</>,
     copy: "Join the launch waitlist for Enemites Realms and help shape a new approach to learning through simulation.",
   },
   competitive: {
-    eyebrow: "Your next challenge",
     title: <>Make your <span>next move.</span></>,
     copy: "Join the Realms waitlist for launch and early access updates, including the team challenges taking shape.",
   },
@@ -257,7 +254,6 @@ const IntroductionPage = () => {
             {path.id === "casual" ? <CasualPath><RealmsScreens entry="casual" /></CasualPath> : path.id === "competitive" ? <CompetitivePath><RealmsScreens entry="competitive" /></CompetitivePath> : <>
         <section className="focused-entry-intro">
           <div className="product-container">
-            <p className="product-eyebrow">Focused / A purpose to pursue</p>
             <h2>A field to master.<br /><span>A world to apply it in.</span></h2>
             <p>Start with something you want to get better at. Step into situations that call on what you know, make decisions, and follow their consequences.</p>
           </div>
@@ -296,12 +292,12 @@ const IntroductionPage = () => {
           <div className="product-container">
             <ProductReveal className="proof-heading"><h2>A new way to prove your abilities.</h2><p>We're reinventing proof of ability: real evidence of what you can solve, not just what you memorized.</p></ProductReveal>
             <ProductReveal className="proof-network">
-              <div className="proof-copy"><span className="proof-number">01</span><h3>{proofFeatures[0].title}</h3><p>{proofFeatures[0].copy}</p></div>
+              <div className="proof-copy"><h3>{proofFeatures[0].title}</h3><p>{proofFeatures[0].copy}</p></div>
               <DecisionTree />
             </ProductReveal>
             <ProductReveal className="proof-evidence">
               <div className="proof-evidence-art"><CapabilitySeal label={proofFeatures[1].alt} /></div>
-              <div className="proof-copy"><span className="proof-number">02</span><h3>{proofFeatures[1].title}</h3><p>{proofFeatures[1].copy}</p></div>
+              <div className="proof-copy"><h3>{proofFeatures[1].title}</h3><p>{proofFeatures[1].copy}</p></div>
             </ProductReveal>
             <div ref={videoDemoRef} className="product-demo">
               <ScrollExpandMedia mediaType="video" mediaSrc={`https://www.youtube.com/embed/${YOUTUBE_DEMO_VIDEO_ID}`} posterSrc="/assets/work-1280.webp" />
@@ -316,7 +312,6 @@ const IntroductionPage = () => {
         <section id="join-waitlist" className="product-registration product-section">
           <div className="product-container registration-layout">
             <ProductReveal className="registration-copy">
-              <span className="registration-eyebrow">{registration.eyebrow}</span>
               <h2>{registration.title}</h2>
               <p>{registration.copy}</p>
               <div className="registration-art registration-threshold" aria-hidden="true"><img src="/assets/waitlist-threshold.webp" alt="" loading="lazy" /></div>

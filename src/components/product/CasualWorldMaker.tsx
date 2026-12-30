@@ -316,7 +316,6 @@ export default function CasualWorldMaker({ request }: { request?: { place: Place
   return <section id="casual-maker" className="casual-maker" aria-labelledby="casual-maker-heading">
     <div className="product-container">
       <div className="casual-maker-heading">
-        <p className="casual-eyebrow">World Maker</p>
         <h2 id="casual-maker-heading">Spin up <span>a world.</span></h2>
         <p>Pick a place, a moment and a twist, or let the machine choose. Send it to a friend and see what they make of it. In Realms, our AI world model imagines everything else around it.</p>
       </div>

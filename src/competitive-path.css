@@ -9,8 +9,7 @@
 .competitive-world-illustration { min-width: 0; margin: 0; }
 .competitive-matchmaking { padding: 83px 0 80px; border-top: 1px solid #273a31; background: #080e10; scroll-margin-top: 110px; }
 .competitive-matchmaking-heading { margin-bottom: 44px; }
-.competitive-matchmaking-heading .product-eyebrow { font-size: 11px; }
-.product-site .competitive-matchmaking-heading h2 { font-size: clamp(39px,4.1vw,57px); line-height: 1.1; margin-top: 23px; }
+.product-site .competitive-matchmaking-heading h2 { font-size: clamp(39px,4.1vw,57px); line-height: 1.1; }
 .competitive-matchmaking-layout { display: grid; grid-template-columns: 1.1fr .85fr; gap: clamp(55px,7vw,110px); align-items: start; }
 .competitive-strategy-table { margin: 0; min-width: 0; }
 .competitive-strategy-table > img { display: block; width: 100%; height: auto; aspect-ratio: 3/2; object-fit: contain; border-radius: 4px; background: #15201d; }
@@ -19,8 +18,7 @@
 .competitive-match-steps > li { padding: 27px 0; border-bottom: 1px solid #2e4235; }
 .competitive-match-steps > li:first-child { padding-top: 0; }
 .competitive-match-steps > li:last-child { border-bottom: 0; padding-bottom: 0; }
-.product-site .competitive-match-steps .competitive-label { color: #94a989; font-size: 11px; line-height: 1.7; }
-.product-site .competitive-match-steps h3 { font-size: clamp(23px,2.1vw,29px); line-height: 1.2; letter-spacing: -.045em; margin-top: 11px; }
+.product-site .competitive-match-steps h3 { font-size: clamp(23px,2.1vw,29px); line-height: 1.2; letter-spacing: -.045em; }
 .competitive-match-steps h3 + p { font-size: 14px; line-height: 1.8; color: #a0afa4; margin-top: 14px; }
 .competitive-invitation-section { padding: 0 0 80px; background: #080e10; }
 .competitive-invitation { display: flex; justify-content: space-between; align-items: center; gap: 70px; padding-top: 36px; border-top: 1px solid #344739; }
@@ -71,15 +69,13 @@
   .competitive-world-illustration { max-width: 560px; width: 100%; margin-inline: auto; }
   .competitive-matchmaking { padding-top: 61px; padding-bottom: 60px; scroll-margin-top: 105px; }
   .competitive-matchmaking-heading { margin-bottom: 32px; }
-  .competitive-matchmaking-heading .product-eyebrow { font-size: 12px; }
-  .product-site .competitive-matchmaking-heading h2 { font-size: clamp(37px,8vw,51px); margin-top: 22px; line-height: 1.12; }
+  .product-site .competitive-matchmaking-heading h2 { font-size: clamp(37px,8vw,51px); line-height: 1.12; }
   .competitive-matchmaking-layout { grid-template-columns: 1fr; gap: 35px; }
   .competitive-strategy-table > img { aspect-ratio: 3/2; object-fit: contain; }
   .competitive-strategy-table > figcaption { font-size: 12px; margin-top: 13px; }
   .competitive-match-steps > li { padding-block: 27px; }
   .competitive-match-steps > li:first-child { padding-top: 0; }
-  .product-site .competitive-match-steps .competitive-label { font-size: 12px; }
-  .product-site .competitive-match-steps h3 { font-size: 25px; margin-top: 10px; }
+  .product-site .competitive-match-steps h3 { font-size: 25px; }
   .competitive-match-steps h3 + p { font-size: 14px; margin-top: 14px; max-width: 440px; }
   .competitive-invitation-section { padding-bottom: 60px; }
   .competitive-invitation { display: block; padding-top: 30px; }
