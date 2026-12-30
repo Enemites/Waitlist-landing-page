@@ -2,13 +2,13 @@ type ScreenEntry = 'casual' | 'competitive';
 
 const screenCopy = {
   casual: {
-    heading: <>Another world.<br /><span>Another first move.</span></>,
-    copy: 'Find an unfamiliar place. Read the situation. Decide what happens next.',
+    heading: <>A night in Vespera</>,
+    copy: 'The bell tower is half underwater. Your journal gives you three ways to investigate.',
     alt: 'Concept screenshot of Vespera, a painted twilight sanctuary world in Realms: a cloaked traveler holding a lantern on a wet stone causeway facing a half-submerged bell tower, paired with a story journal and three editorial choices.',
   },
   competitive: {
-    heading: <>From the lobby.<br /><span>Into the match.</span></>,
-    copy: 'Meet the other side. Assign your roles. Take one shared plan into the challenge.',
+    heading: <>Inside a match</>,
+    copy: 'In Floodgate, Atlas needs to restore power before Vega does. While Nora heads to the pump station, Emre watches the crossing.',
     alt: 'Concept screenshot of a Competitive match: Atlas and Vega on a river map, the team roster, a team channel with the agreed plan, and the floodgate objective.',
   },
 };

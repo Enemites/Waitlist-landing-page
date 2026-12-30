@@ -5,6 +5,31 @@
 .product-site .realms-screens-heading h2 > span { color: var(--screen-tone); }
 .product-site .realms-screens-heading > p { margin-top: 25px; max-width: 460px; color: var(--entry-muted, #a8b1c5); font-size: 15px; line-height: 1.85; }
 
+.realms-screens[data-screen-entry="competitive"] .realms-screens-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+  max-width: none;
+}
+.realms-screens[data-screen-entry="competitive"] .realms-screens-heading p { margin: 0; }
+.realms-screens[data-screen-entry="competitive"] .realms-screen-frame {
+  width: 100%;
+  padding: 0;
+  background: none;
+  border: none;
+  box-shadow: none;
+}
+.realms-screens[data-screen-entry="competitive"] .realms-screen-main { border-radius: 0; }
+.realms-screens[data-screen-entry="competitive"] .realms-screen-composition::before { content: none; }
+@media (max-width: 900px) {
+  .realms-screens[data-screen-entry="competitive"] .realms-screens-heading {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 16px;
+  }
+}
+
 /* One flat screenshot, presented the way a product shot is: straight, large, lit from behind. */
 .realms-screen-composition { position: relative; margin: 56px 0 0; isolation: isolate; }
 .realms-screen-composition::before {
