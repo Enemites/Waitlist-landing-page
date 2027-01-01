@@ -91,7 +91,6 @@ export class Battle {
   private clock = 0;
   private replies: { at: number; run: () => void }[] = [];
   private random: () => number;
-  onOrder: (company: Company) => void = () => {};
 
   constructor(random: () => number = Math.random) {
     this.random = random;
@@ -157,7 +156,6 @@ export class Battle {
     company.y = company.cy;
     this.quiet = 0;
     this.orders++;
-    this.onOrder(company);
     if (company.side === ATLAS) this.answer(company);
   }
 
@@ -198,6 +196,7 @@ export class Battle {
   /** Everyone walks back to their own line, in their own colour. */
   reform() {
     this.phase = "reform";
+    this.quiet = 0;
     this.winner = null;
     this.replies = [];
     this.orders = 0;

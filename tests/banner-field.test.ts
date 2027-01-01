@@ -1,6 +1,7 @@
 import assert from "node:assert/strict";
 import test from "node:test";
 import { ATLAS, Battle, VEGA } from "../src/components/product/banner-field/battle.ts";
+import { Choreography } from "../src/components/product/banner-field/choreography.ts";
 
 const seeded = (seed: number) => () => {
   seed = (seed * 1664525 + 1013904223) >>> 0;
@@ -39,4 +40,32 @@ test("A straight charge and a flank do not settle the same way", () => {
   assert.notEqual(straight.count(ATLAS), flank.count(ATLAS));
   assert.equal(flank.winner, ATLAS);
   assert.ok(flank.count(ATLAS) > flank.count(VEGA));
+});
+
+test("The opening waits for a held gesture and yields to a visitor's plan", () => {
+  const battle = new Battle(seeded(21));
+  const scene = new Choreography(battle);
+  scene.step(2, true);
+  assert.equal(battle.orders, 0);
+  scene.step(1.5, false);
+  assert.equal(battle.orders, 1);
+  scene.takeControl();
+  scene.step(13, false);
+  assert.equal(battle.orders, 1);
+  scene.step(1, false);
+  assert.equal(battle.phase, "reform");
+  assert.equal(battle.quiet, 0);
+});
+
+test("The two sides regroup and advance again without any input", () => {
+  const battle = new Battle(seeded(21));
+  const scene = new Choreography(battle);
+  let regrouped = false;
+  for (let frame = 0; frame < 30 * 32; frame++) {
+    scene.step(1 / 30, false);
+    battle.step(1 / 30);
+    if (battle.phase === "reform") regrouped = true;
+    if (regrouped && battle.orders > 0) return;
+  }
+  assert.fail("Expected a second advance");
 });

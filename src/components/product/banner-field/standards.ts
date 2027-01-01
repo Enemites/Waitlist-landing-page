@@ -6,21 +6,40 @@ function weave(side: Side) {
   canvas.width = 384;
   canvas.height = 256;
   const ctx = canvas.getContext("2d")!;
-  ctx.fillStyle = side === ATLAS ? "#ffbd42" : "#e33c23";
+  const fabric = side === ATLAS ? "#ffbd42" : "#bd3427";
+  ctx.fillStyle = fabric;
   ctx.fillRect(0, 0, 384, 256);
   const thread = side === ATLAS ? "#502610" : "#ffdfa1";
   ctx.fillStyle = thread;
   for (const y of [10, 21, 233, 241]) ctx.fillRect(0, y, 384, y === 10 || y === 241 ? 5 : 2);
   ctx.fillRect(361, 0, 6, 256);
   ctx.fillRect(353, 0, 2, 256);
+  // A sun and a crescent woven into the fabric, with no lettering.
   ctx.save();
-  ctx.translate(143, 56);
-  ctx.scale(4.5, 4.5);
-  ctx.fill(
-    new Path2D(
-      side === ATLAS ? "M1 27 16 2l15 25h-7L16 13 8 27Zm11 0 4-7 4 7Z" : "M0 6h7l9 13 9-13h7L16 30Zm11 0h10l-5 8Z",
-    ),
-  );
+  ctx.translate(218, 128);
+  ctx.beginPath();
+  if (side === ATLAS) {
+    ctx.arc(0, 0, 43, 0, 2 * Math.PI);
+    ctx.fill();
+    for (let ray = 0; ray < 16; ray++) {
+      ctx.rotate(Math.PI / 8);
+      ctx.beginPath();
+      ctx.moveTo(51, -6);
+      ctx.lineTo(ray % 2 ? 70 : 82, 0);
+      ctx.lineTo(51, 6);
+      ctx.fill();
+    }
+  } else {
+    ctx.rotate(-Math.PI / 5);
+    ctx.arc(0, 0, 72, 0, 2 * Math.PI);
+    ctx.fill();
+    ctx.fillStyle = fabric;
+    ctx.beginPath();
+    ctx.arc(0, -32, 63, 0, 2 * Math.PI);
+    ctx.fill();
+    ctx.fillStyle = thread;
+    ctx.fill(new Path2D("M0 -60 Q4 -22 28 -20 Q4 -18 0 12 Q-4 -18 -28 -20 Q-4 -22 0 -60"));
+  }
   ctx.restore();
   ctx.globalCompositeOperation = "destination-out";
   ctx.fill(new Path2D("M0 2 L90 125 L0 254Z"));
@@ -86,6 +105,10 @@ export function addStandards(scene: THREE.Scene, battle: Battle) {
     return group;
   });
   return {
+    // Keyboard focus follows the cloth itself without drawing any UI over the scene.
+    focus(index: number | null) {
+      groups.forEach((group, i) => group.scale.setScalar(i === index ? 1.15 : 1));
+    },
     update(time: number, camera: THREE.Camera) {
       clock.value = time;
       battle.companies.forEach((company, i) => {

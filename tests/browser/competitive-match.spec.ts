@@ -1,50 +1,58 @@
-import { expect, test } from "@playwright/test";
+import { expect, test, type Page } from "@playwright/test";
 
-test("A drawn plan moves Atlas and Vega answers on the field", async ({ page }) => {
+async function openValley(page: Page) {
   await page.goto("/realms?entry=competitive");
-  const match = page.getByRole("group", { name: "Atlas and Vega banner field" });
-  const canvas = match.locator("canvas");
+  const canvas = page.locator(".competitive-match-board canvas");
   await canvas.scrollIntoViewIfNeeded();
-  await expect(canvas).toBeVisible();
-  await page.waitForTimeout(700);
-  await expect(match).toHaveAttribute("data-atlas", "90");
-  await expect(match).toHaveAttribute("data-vega", "90");
-  await expect(match.getByText("Draw a line from an Atlas company.")).toBeVisible();
+  await expect(canvas).toHaveAttribute("data-orders", /\d+/);
+  return canvas;
+}
 
-  const box = await canvas.boundingBox();
-  expect(box).toBeTruthy();
-  await page.mouse.move(box!.x + box!.width * 0.3, box!.y + box!.height * 0.58);
-  await page.mouse.down();
-  await page.mouse.move(box!.x + box!.width * 0.42, box!.y + box!.height * 0.4, { steps: 8 });
-  await page.mouse.move(box!.x + box!.width * 0.58, box!.y + box!.height * 0.42, { steps: 8 });
-  await page.mouse.up();
-
-  await expect(match).not.toHaveAttribute("data-orders", "0");
-  await expect(match.getByText("Atlas is moving. Vega is reading the line.")).toBeVisible();
+test("The formations advance without captions, scores or dividers", async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: "no-preference" });
+  const canvas = await openValley(page);
+  await expect
+    .poll(async () => Number(await canvas.getAttribute("data-orders")), { timeout: 15000 })
+    .toBeGreaterThan(0);
+  await expect(page.locator(".competitive-match-board")).toHaveText("");
+  await expect(page.locator(".competitive-legends")).toHaveCSS("border-top-width", "0px");
+  await expect(page.locator(".competitive-legends-heading")).toHaveCSS("border-bottom-width", "0px");
 });
 
-test("Keyboard can send a company forward", async ({ page }) => {
-  await page.goto("/realms?entry=competitive");
-  const match = page.getByRole("group", { name: "Atlas and Vega banner field" });
-  const canvas = match.locator("canvas");
-  await canvas.scrollIntoViewIfNeeded();
-  await page.waitForTimeout(700);
-  await canvas.focus();
-  await page.keyboard.press("ArrowRight");
-  await page.keyboard.press("d");
-  await page.keyboard.press("d");
-  await page.keyboard.press("Enter");
-  await expect(match).not.toHaveAttribute("data-orders", "0");
-});
-
-test("Reduced motion still lets a plan be drawn", async ({ page }) => {
+test("A drawn path moves a company and prompts a counterattack", async ({ page }) => {
   await page.emulateMedia({ reducedMotion: "reduce" });
-  await page.goto("/realms?entry=competitive");
-  const match = page.getByRole("group", { name: "Atlas and Vega banner field" });
-  const canvas = match.locator("canvas");
-  await canvas.scrollIntoViewIfNeeded();
-  await page.waitForTimeout(700);
-  await canvas.focus();
-  await page.keyboard.press("Enter");
-  await expect(match).not.toHaveAttribute("data-orders", "0");
+  const canvas = await openValley(page);
+  await expect(canvas).toHaveAttribute("data-orders", "0");
+  const box = (await canvas.boundingBox())!;
+  await page.mouse.move(box.x + box.width * 0.3, box.y + box.height * 0.58);
+  await page.mouse.down();
+  await page.mouse.move(box.x + box.width * 0.42, box.y + box.height * 0.4, { steps: 3 });
+  await page.mouse.move(box.x + box.width * 0.58, box.y + box.height * 0.42, { steps: 3 });
+  await page.mouse.up();
+  await expect
+    .poll(async () => Number(await canvas.getAttribute("data-orders")), { timeout: 15000 })
+    .toBeGreaterThan(1);
+  await expect(page.locator(".competitive-match-board")).toHaveText("");
+});
+
+test("Keyboard control remains available with reduced motion", async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: "reduce" });
+  const canvas = await openValley(page);
+  await canvas.press("ArrowRight");
+  await expect(canvas).toHaveAttribute("data-orders", "0");
+  await canvas.press("Enter");
+  await expect(canvas).not.toHaveAttribute("data-orders", "0");
+});
+
+test.describe("Mobile valley", () => {
+  test.use({ hasTouch: true, viewport: { width: 390, height: 844 } });
+
+  test("A tap directs a formation and vertical scrolling stays available", async ({ page }) => {
+    await page.emulateMedia({ reducedMotion: "reduce" });
+    const canvas = await openValley(page);
+    await expect(canvas).toHaveCSS("touch-action", "pan-y");
+    const box = (await canvas.boundingBox())!;
+    await page.touchscreen.tap(box.x + box.width * 0.55, box.y + box.height * 0.53);
+    await expect(canvas).not.toHaveAttribute("data-orders", "0");
+  });
 });

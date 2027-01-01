@@ -118,9 +118,9 @@ The four history illustrations no longer sit together in one block before the in
 
 ## Competitive opening as a banner field (2027-01)
 
-Atlas and Vega each start with three companies of thirty mechanical scarabs. Each company carries a windblown standard with its crest. Amber and coral armour indicate allegiance. The score counts individual units, including any that changed sides under pressure.
+The opening is a moving illustration. Sun and moon standards identify the two sides as the scarabs advance through the valley. The scene fades into the page. Keep the field free of scores, captions, route lines and selection markers. Leave the heading that follows it free of rules.
 
-- Draw a line from a company or its flag with a pointer or touch. The remaining route shortens as the company moves. Vega can intercept the route or attack from the side.
-- Left and right select a company. A, D, up and down aim. Enter sends the order. A new order after victory resets the field.
-- `banner-field/battle.ts` runs the match. `field.ts` projects pointer input and draws the routes. `scarabs.ts` instances a single mesh with a six-legged gait, while `standards.ts` draws the crests and deforms the cloth. Reduced motion keeps orders available and disables ambient motion, leg animation and dust.
-- Run `node scripts/paint-banner-valley.mjs` from the repository root to redraw the wide and square landscapes with Playwright Chromium. Only the backdrop is baked. The companies and their standards render in WebGL.
+- `banner-field/choreography.ts` staggers the centre and flanks while the scene is visible. The opposing formations react through the same simulation in `battle.ts` that handles visitor input. After the encounter the companies regroup and the flanks switch roles.
+- A tap or drag takes over the advance. Left and right select a golden banner, A, D, up and down aim, and Enter or Space sends the formation. Reduced motion keeps the opening still until the visitor acts.
+- `field.ts` projects gestures onto the terrain. `scarabs.ts` instances a single mesh with a six-legged gait. `standards.ts` draws the crests and animates the cloth.
+- Run `node scripts/paint-banner-valley.mjs` to redraw both backgrounds. The landscape remains visible without WebGL.

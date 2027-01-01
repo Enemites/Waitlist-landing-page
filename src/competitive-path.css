@@ -23,7 +23,7 @@
 .competitive-invitation > div > p { font-size: 11px; line-height: 1.8; color: #859b8c; margin-top: 13px; max-width: 280px; }
 
 /* Keep the introductory copy outside the play area. */
-.competitive-opening { padding: clamp(36px, 4vw, 64px) 0 64px; }
+.competitive-opening { padding: clamp(36px, 4vw, 64px) 0 0; }
 .competitive-intro-copy {
   display: flex;
   align-items: end;
@@ -40,79 +40,33 @@
 }
 .competitive-intro-description { max-width: 410px; font-size: 16px; line-height: 1.75; margin: 0 0 .2em; }
 .competitive-world-illustration { margin: 0; }
-/* The opening is a field, not a framed model. Score sits above it; the plan is drawn on the ground. */
+/* The grass and distant hills fall away into the surrounding page. */
 .competitive-match-board {
   position: relative;
-  display: flex;
-  flex-direction: column;
-  gap: 14px;
-  color: var(--entry-ink);
-  --atlas: #efbd70;
-  --vega: #ef7c62;
-}
-.competitive-match-board [data-side="Atlas"] { --team: var(--atlas); }
-.competitive-match-board [data-side="Vega"] { --team: var(--vega); }
-.banner-score {
-  display: grid;
-  grid-template-columns: auto 1fr auto;
-  align-items: center;
-  gap: 18px;
-}
-.banner-team {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  color: var(--team);
-  font-size: 15px;
-  font-weight: 600;
-  letter-spacing: -.02em;
-}
-.banner-team:last-child { flex-direction: row-reverse; }
-.banner-team svg { width: 16px; }
-.banner-team b { font: 600 22px/1 "JetBrains Mono Variable", monospace; }
-.banner-share {
-  display: block;
-  height: 2px;
-  background: var(--vega);
-  overflow: hidden;
-}
-.banner-share i { display: block; height: 100%; background: var(--atlas); }
-.banner-stage {
-  position: relative;
   aspect-ratio: 16 / 8.4;
-  background: #0b0c0e url("/assets/realms/banner-valley-wide.webp") center / cover;
-  overflow: hidden;
+  margin-inline: -4%;
+  background: var(--entry-bg) url("/assets/realms/banner-valley-wide.webp") center / cover;
+  --valley-sky: radial-gradient(ellipse 155% 50% at 62.5% 50%, #000 83%, #000e 90%, #0004 97%, transparent);
+  mask-image:
+    var(--valley-sky),
+    linear-gradient(to bottom, #000 85%, transparent),
+    linear-gradient(to right, transparent, #000 10%, #000 90%, transparent);
+  mask-composite: intersect;
 }
 .banner-canvas {
   display: block;
   width: 100%;
   height: 100%;
-  touch-action: none;
-  cursor: crosshair;
+  touch-action: pan-y;
 }
-.banner-canvas:focus-visible { outline: 2px solid var(--atlas); outline-offset: -2px; }
-.banner-fallback {
-  position: absolute;
-  inset: auto 24px 24px;
-  margin: 0;
-  max-width: 420px;
-  color: var(--entry-ink);
-  font-size: 15px;
-  line-height: 1.55;
-}
-.banner-hint {
-  margin: 0;
-  min-height: 1.5em;
-  color: var(--entry-muted);
-  font-size: 15px;
-  line-height: 1.5;
-}
+.banner-canvas:focus-visible { outline: none; }
 @media (max-width: 700px) {
-  .banner-score { gap: 12px; }
-  .banner-team { gap: 7px; font-size: 14px; }
-  .banner-team b { font-size: 18px; }
-  .banner-stage { background-image: url("/assets/realms/banner-valley-square.webp"); aspect-ratio: 1 / 1; margin-inline: calc((100% - 100vw) / 2); }
-  .banner-hint { font-size: 14px; }
+  .competitive-match-board {
+    background-image: url("/assets/realms/banner-valley-square.webp");
+    aspect-ratio: 1;
+    margin-inline: calc((100% - 100vw) / 2);
+    mask-image: var(--valley-sky), linear-gradient(to bottom, #000 82%, transparent);
+  }
 }
 @media (max-width: 900px) {
   .competitive-intro-copy { display: block; }
