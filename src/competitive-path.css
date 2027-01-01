@@ -40,159 +40,79 @@
 }
 .competitive-intro-description { max-width: 410px; font-size: 16px; line-height: 1.75; margin: 0 0 .2em; }
 .competitive-world-illustration { margin: 0; }
-/* The match board: a contour model standing on the page, with the interface in the empty corners around it.
-   The renders are composited on --entry-bg (see scripts/build-floodgate.sh), so nothing needs a frame. */
+/* The opening is a field, not a framed model. Score sits above it; the plan is drawn on the ground. */
 .competitive-match-board {
   position: relative;
-  container-type: inline-size;
-  isolation: isolate;
   display: flex;
   flex-direction: column;
+  gap: 14px;
   color: var(--entry-ink);
   --atlas: #efbd70;
   --vega: #ef7c62;
 }
 .competitive-match-board [data-side="Atlas"] { --team: var(--atlas); }
 .competitive-match-board [data-side="Vega"] { --team: var(--vega); }
-.floodgate-field { display: flex; justify-content: center; }
-.floodgate-model { position: relative; flex-shrink: 0; width: min(112cqw, 100vw - 16px); aspect-ratio: 2; }
-.floodgate-model > :is(img, video) { position: absolute; inset: 0; display: block; width: 100%; height: 100%; }
-.floodgate-model > video { opacity: 0; pointer-events: none; }
-.floodgate-model > video[data-live="true"] { opacity: 1; }
-
-/* Same score bar as the match screen further down the path. */
-.floodgate-score {
-  position: absolute;
-  z-index: 1;
-  top: 2.2cqw;
-  left: 0;
+.banner-score {
   display: grid;
-  grid-template-columns: 1fr auto 1fr;
-  border: 1px solid var(--entry-line);
-  border-radius: 2px;
-  background: var(--entry-surface);
+  grid-template-columns: auto 1fr auto;
+  align-items: center;
+  gap: 18px;
 }
-.floodgate-team {
+.banner-team {
   display: flex;
   align-items: center;
   gap: 10px;
-  padding: 12px 18px;
   color: var(--team);
   font-size: 15px;
   font-weight: 600;
   letter-spacing: -.02em;
-  box-shadow: inset 0 -2px var(--team);
 }
-.floodgate-team:last-child { flex-direction: row-reverse; }
-.floodgate-team svg { width: 18px; }
-.floodgate-team b { margin-inline: 8px 0; font: 600 22px/1 "JetBrains Mono Variable", monospace; }
-.floodgate-team:last-child b { margin-inline: 0 8px; }
-.floodgate-round {
-  display: grid;
-  align-content: center;
-  gap: 5px;
-  padding: 8px 20px;
-  border-inline: 1px solid var(--entry-line);
-  text-align: center;
-  font-size: 14px;
-  font-weight: 600;
-  line-height: 1;
-  letter-spacing: -.02em;
+.banner-team:last-child { flex-direction: row-reverse; }
+.banner-team svg { width: 16px; }
+.banner-team b { font: 600 22px/1 "JetBrains Mono Variable", monospace; }
+.banner-share {
+  display: block;
+  height: 2px;
+  background: var(--vega);
+  overflow: hidden;
 }
-.floodgate-round small { color: var(--entry-muted); font: 500 11px/1 "JetBrains Mono Variable", monospace; letter-spacing: 0; }
-
-/* Names follow the rendered pieces. Nora reads to the left and Vega to the right, so they never meet on the bridge. */
-.floodgate-unit {
-  position: absolute;
-  padding: 3px 7px;
-  border-radius: 2px;
-  background: #0b0c0ed9;
-  color: var(--team);
-  font-size: clamp(11px, 1.02cqw, 14px);
-  font-weight: 600;
-  line-height: 1.25;
-  letter-spacing: -.01em;
-  white-space: nowrap;
-  transform: translate(-50%, calc(-100% - 5px));
+.banner-share i { display: block; height: 100%; background: var(--atlas); }
+.banner-stage {
+  position: relative;
+  aspect-ratio: 16 / 8.4;
+  background: #0b0c0e;
+  overflow: hidden;
 }
-.floodgate-unit[data-unit="nora"] { transform: translate(calc(-100% - 1.5cqw), 10%); }
-.floodgate-unit[data-unit="vega"] { transform: translate(1.9cqw, 10%); }
-.competitive-match-board:has([data-command="defend"]:not([aria-disabled="true"]):is(:hover, :focus-visible)) [data-unit="emre"],
-.competitive-match-board:has([data-command="repair"]:not([aria-disabled="true"]):is(:hover, :focus-visible)) [data-unit="nora"] {
-  background: var(--team);
-  color: #1b140a;
-}
-
-.floodgate-call {
-  position: absolute;
-  bottom: 0;
+.banner-canvas {
+  display: block;
   width: 100%;
-  display: flex;
-  align-items: end;
-  justify-content: space-between;
-  gap: 24px;
-  pointer-events: none;
+  height: 100%;
+  touch-action: none;
+  cursor: crosshair;
 }
-.floodgate-call > * { pointer-events: auto; }
-.floodgate-message { width: 27cqw; max-width: 340px; }
-.floodgate-message strong {
-  display: flex;
-  align-items: center;
-  gap: 9px;
-  color: var(--team);
-  font-size: 15px;
-  font-weight: 600;
-}
-.floodgate-message svg { width: 15px; }
-.realms-entry-panel[data-entry="competitive"] .floodgate-call .floodgate-message p {
-  min-height: 4.65em;
-  margin: 10px 0 0;
+.banner-canvas:focus-visible { outline: 2px solid var(--atlas); outline-offset: -2px; }
+.banner-fallback {
+  position: absolute;
+  inset: auto 24px 24px;
+  margin: 0;
+  max-width: 420px;
   color: var(--entry-ink);
-  font-size: 16px;
+  font-size: 15px;
   line-height: 1.55;
 }
-.floodgate-actions { display: flex; gap: 10px; flex-shrink: 0; }
-.product-site .floodgate-actions button {
-  min-height: 50px;
-  padding-inline: 22px;
-  border: 1px solid #6a5030;
-  border-radius: 2px;
-  background: var(--entry-surface);
-  color: var(--entry-ink);
+.banner-hint {
+  margin: 0;
+  min-height: 1.5em;
+  color: var(--entry-muted);
   font-size: 15px;
-  font-weight: 600;
-  cursor: pointer;
-  transition: background-color .15s ease, border-color .15s ease, color .15s ease, opacity .15s ease;
+  line-height: 1.5;
 }
-.product-site .floodgate-actions button:not([aria-disabled="true"]):hover,
-.product-site .floodgate-actions button[data-chosen="true"] { background: var(--atlas); border-color: var(--atlas); color: #251c10; }
-.product-site .floodgate-actions button[aria-disabled="true"] { cursor: default; }
-.product-site .floodgate-actions button[aria-disabled="true"]:not([data-chosen="true"]) { opacity: .4; }
-.product-site .floodgate-actions button:focus-visible { outline: 2px solid var(--atlas); outline-offset: 4px; }
-
-/* Below this width the corners are too small for the interface, so it stacks around the model. */
-@container (max-width: 1040px) {
-  .floodgate-model { width: 100%; }
-  .floodgate-score { position: static; align-self: center; margin-bottom: 20px; }
-  .floodgate-call { position: static; align-items: start; margin-top: 24px; padding-top: 20px; border-top: 1px solid var(--entry-line); }
-  .floodgate-message { width: auto; max-width: 440px; }
-  .realms-entry-panel[data-entry="competitive"] .floodgate-call .floodgate-message p { min-height: 3.1em; }
-}
-@container (max-width: 700px) {
-  .floodgate-call { flex-direction: column; align-items: stretch; gap: 18px; }
-  .floodgate-message { max-width: none; }
-  .product-site .floodgate-actions button { flex: 1; padding-inline: 10px; }
-}
-@container (max-width: 600px) {
-  .floodgate-score { align-self: stretch; margin-bottom: 14px; }
-  .floodgate-team { gap: 8px; padding: 11px 12px; font-size: 14px; }
-  .floodgate-team b { margin-inline: auto 0; font-size: 20px; }
-  .floodgate-team:last-child b { margin-inline: 0 auto; }
-  .floodgate-round { padding-inline: 12px; font-size: 13px; }
-  /* Full bleed: the far corners of the slab run off the screen so the gate and the pieces stay readable. */
-  .floodgate-field { overflow: hidden; margin-inline: calc((100% - 100vw) / 2); }
-  .floodgate-model { width: 142%; }
-  .floodgate-call { margin-top: 18px; padding-top: 18px; }
+@media (max-width: 700px) {
+  .banner-score { gap: 12px; }
+  .banner-team { gap: 7px; font-size: 14px; }
+  .banner-team b { font-size: 18px; }
+  .banner-stage { aspect-ratio: 1 / 1; margin-inline: calc((100% - 100vw) / 2); }
+  .banner-hint { font-size: 14px; }
 }
 @media (max-width: 900px) {
   .competitive-intro-copy { display: block; }
