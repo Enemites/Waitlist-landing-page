@@ -80,7 +80,7 @@
 .banner-stage {
   position: relative;
   aspect-ratio: 16 / 8.4;
-  background: #0b0c0e;
+  background: #0b0c0e url("/assets/realms/banner-valley-wide.webp") center / cover;
   overflow: hidden;
 }
 .banner-canvas {
@@ -111,7 +111,7 @@
   .banner-score { gap: 12px; }
   .banner-team { gap: 7px; font-size: 14px; }
   .banner-team b { font-size: 18px; }
-  .banner-stage { aspect-ratio: 1 / 1; margin-inline: calc((100% - 100vw) / 2); }
+  .banner-stage { background-image: url("/assets/realms/banner-valley-square.webp"); aspect-ratio: 1 / 1; margin-inline: calc((100% - 100vw) / 2); }
   .banner-hint { font-size: 14px; }
 }
 @media (max-width: 900px) {

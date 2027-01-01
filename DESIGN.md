@@ -118,11 +118,9 @@ The four history illustrations no longer sit together in one block before the in
 
 ## Competitive opening as a banner field (2027-01)
 
-The opening match board (`CompetitiveMatchBoard`) is a dusk field, not a map model. Atlas stands in amber, Vega in coral, three companies each. The visitor draws a line on the ground from an Atlas company; that company follows the line, and Vega answers on the same ground. A banner changes sides when it is outnumbered where it stands, and a hit from the side or behind counts for more.
+Atlas and Vega each start with three companies of thirty mechanical scarabs. Each company carries a windblown standard with its crest. Amber and coral armour indicate allegiance. The score counts individual units, including any that changed sides under pressure.
 
-The picture is taken from games that already solve this read: Ghost of Tsushima for dusk, wind and vertical banners; Total War: Three Kingdoms and Manor Lords for a company read as a block of banners; Ultimate General: Gettysburg for a plan drawn as a line on the field. Colour stays on the teams. The ground is dark grass. There are no command buttons.
-
-- Score is the count of banners still standing with each side.
-- Pointer and touch draw the line. Arrow keys choose a company, A and D aim, Enter sends it. After a side holds the field, drawing again stands the companies back up.
-- The renderer loads with the board. Reduced motion keeps the field still and still accepts a plan. Without WebGL the score and a short note remain.
-- Files: `src/components/product/banner-field/battle.ts` is the match, `field.ts` draws it.
+- Draw a line from a company or its flag with a pointer or touch. The remaining route shortens as the company moves. Vega can intercept the route or attack from the side.
+- Left and right select a company. A, D, up and down aim. Enter sends the order. A new order after victory resets the field.
+- `banner-field/battle.ts` runs the match. `field.ts` projects pointer input and draws the routes. `scarabs.ts` instances a single mesh with a six-legged gait, while `standards.ts` draws the crests and deforms the cloth. Reduced motion keeps orders available and disables ambient motion, leg animation and dust.
+- Run `node scripts/paint-banner-valley.mjs` from the repository root to redraw the wide and square landscapes with Playwright Chromium. Only the backdrop is baked. The companies and their standards render in WebGL.
