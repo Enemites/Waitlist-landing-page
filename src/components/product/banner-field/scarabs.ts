@@ -138,6 +138,48 @@ export function addScarabs(scene: THREE.Scene, battle: Battle) {
   beetles.frustumCulled = false;
   scene.add(beetles);
 
+  // Satin bronze picks up a diffuse reflection of each enamel shell.
+  // Share the transform and colour buffers with the bodies, including during
+  // a change of allegiance. The reflection falls behind the contact shadow.
+  const ground = new THREE.PlaneGeometry(3.6, 4.5);
+  ground.setAttribute("motion", motion);
+  const reflections = new THREE.InstancedMesh(
+    ground,
+    new THREE.ShaderMaterial({
+      transparent: true,
+      depthWrite: false,
+      vertexShader: `
+        attribute vec4 motion;
+        varying vec2 vUv;
+        varying float tint;
+        void main(){
+          vUv=uv;
+          tint=motion.x;
+          vec3 p=instanceMatrix[3].xyz;
+          vec3 towardEye=normalize(vec3(cameraPosition.x,0.,cameraPosition.z));
+          p+=towardEye*(.84-position.y)+vec3(towardEye.z,0.,-towardEye.x)*position.x;
+          gl_Position=projectionMatrix*viewMatrix*vec4(p,1.);
+        }
+      `,
+      fragmentShader: `
+        varying vec2 vUv;
+        varying float tint;
+        void main(){
+          vec2 d=(vUv-.5)*2.;
+          float a=dot(d,d);
+          float reflection=.108*exp(-a*9.)+.029*(1.-smoothstep(.0,1.,a));
+          vec3 shell=mix(vec3(1.,.61,.15),vec3(.98,.22,.12),tint);
+          gl_FragColor=vec4(shell,reflection);
+        }
+      `,
+    }),
+    count,
+  );
+  reflections.instanceMatrix = beetles.instanceMatrix;
+  reflections.frustumCulled = false;
+  reflections.renderOrder = -3;
+  scene.add(reflections);
+
   const shadows = new THREE.InstancedMesh(
     new THREE.PlaneGeometry(2.5, 1.48),
     new THREE.ShaderMaterial({
@@ -156,7 +198,7 @@ export function addScarabs(scene: THREE.Scene, battle: Battle) {
         float foot = length((vUv-vec2(.72,.5))*vec2(3.4,1.6));
         float shadow = length((vUv-.5)*2.);
         float opacity = .60*(1.-smoothstep(.22,1.,foot))+.38*(1.-smoothstep(.22,1.,shadow));
-        gl_FragColor = vec4(.047,.028,.03,min(.92,opacity));
+        gl_FragColor = vec4(.077,.043,.028,min(.95,opacity));
       }
     `,
     }),
@@ -192,7 +234,7 @@ export function addScarabs(scene: THREE.Scene, battle: Battle) {
       varying float density;
       void main(){
         float falloff = 1.-smoothstep(.0,.5,length(gl_PointCoord-.5));
-        gl_FragColor=vec4(.91,.68,.39,density*falloff);
+        gl_FragColor=vec4(.73,.67,.61,density*falloff);
       }
     `,
     }),
@@ -226,7 +268,7 @@ export function addScarabs(scene: THREE.Scene, battle: Battle) {
       );
       const drift = (phase[i] * 0.036) % 1;
       positions.setXYZ(i, unit.x - unit.vx * drift * 0.4, 0.16 + drift * 0.58, unit.y - unit.vy * drift * 0.4);
-      intensity.setX(i, stride * 0.19 * Math.sin(drift * Math.PI));
+      intensity.setX(i, stride * 0.095 * Math.sin(drift * Math.PI));
       body.position.set(unit.x, 0, unit.y);
       body.rotation.set(0, -facing[i], 0, "YXZ");
       body.scale.setScalar(0.96 + 0.06 * Math.sin(i * 81));

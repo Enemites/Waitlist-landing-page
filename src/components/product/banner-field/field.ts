@@ -46,7 +46,7 @@ export function mountField(canvas: HTMLCanvasElement, { reduced }: { reduced: bo
     const narrow = camera.aspect < 1.4;
     camera.fov = narrow ? 37 : 26;
     camera.position.set(narrow ? -12 : -25, narrow ? 43 : 30, narrow ? 54 : 53);
-    camera.lookAt(0, 1.9, 0);
+    camera.lookAt(0, 0.6, 0);
     camera.updateProjectionMatrix();
     camera.updateMatrixWorld();
   };

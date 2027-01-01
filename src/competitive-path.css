@@ -40,16 +40,14 @@
 }
 .competitive-intro-description { max-width: 410px; font-size: 16px; line-height: 1.75; margin: 0 0 .2em; }
 .competitive-world-illustration { margin: 0; }
-/* The grass and distant hills fall away into the surrounding page. */
+/* The sculpted edges fall away into the surrounding page. */
 .competitive-match-board {
   position: relative;
   aspect-ratio: 16 / 8.4;
   margin-inline: -4%;
-  background: var(--entry-bg) url("/assets/realms/banner-valley-wide.webp") center / cover;
-  --valley-sky: radial-gradient(ellipse 155% 50% at 62.5% 50%, #000 83%, #000e 90%, #0004 97%, transparent);
+  background: var(--entry-bg) url("/assets/realms/banner-relief-wide.webp") center / cover;
   mask-image:
-    var(--valley-sky),
-    linear-gradient(to bottom, #000 85%, transparent),
+    linear-gradient(to bottom, transparent, #000 15%, #000 85%, transparent),
     linear-gradient(to right, transparent, #000 10%, #000 90%, transparent);
   mask-composite: intersect;
 }
@@ -62,10 +60,10 @@
 .banner-canvas:focus-visible { outline: none; }
 @media (max-width: 700px) {
   .competitive-match-board {
-    background-image: url("/assets/realms/banner-valley-square.webp");
+    background-image: url("/assets/realms/banner-relief-square.webp");
     aspect-ratio: 1;
     margin-inline: calc((100% - 100vw) / 2);
-    mask-image: var(--valley-sky), linear-gradient(to bottom, #000 82%, transparent);
+    mask-image: linear-gradient(to bottom, transparent, #000 15%, #000 82%, transparent);
   }
 }
 @media (max-width: 900px) {

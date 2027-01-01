@@ -118,9 +118,9 @@ The four history illustrations no longer sit together in one block before the in
 
 ## Competitive opening as a banner field (2027-01)
 
-The opening is a moving illustration. Sun and moon standards identify the two sides as the scarabs advance through the valley. The scene fades into the page. Keep the field free of scores, captions, route lines and selection markers. Leave the heading that follows it free of rules.
+The opening is a moving illustration. Sun and moon standards identify the two sides as the scarabs advance across a bronze relief. The surface borrows the amber, warm white and bronze from the Competitive panel. Each shell casts a soft reflection on the field. The scene fades into the page. Keep the field free of scores, captions, route lines and selection markers. Leave the heading that follows it free of rules.
 
 - `banner-field/choreography.ts` staggers the centre and flanks while the scene is visible. The opposing formations react through the same simulation in `battle.ts` that handles visitor input. After the encounter the companies regroup and the flanks switch roles.
 - A tap or drag takes over the advance. Left and right select a golden banner, A, D, up and down aim, and Enter or Space sends the formation. Reduced motion keeps the opening still until the visitor acts.
 - `field.ts` projects gestures onto the terrain. `scarabs.ts` instances a single mesh with a six-legged gait. `standards.ts` draws the crests and animates the cloth.
-- Run `node scripts/paint-banner-valley.mjs` to redraw both backgrounds. The landscape remains visible without WebGL.
+- Run `node scripts/render-banner-relief.mjs` to redraw both backgrounds. The relief remains visible without WebGL.

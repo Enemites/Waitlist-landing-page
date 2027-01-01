@@ -1,6 +1,6 @@
 import { expect, test, type Page } from "@playwright/test";
 
-async function openValley(page: Page) {
+async function openField(page: Page) {
   await page.goto("/realms?entry=competitive");
   const canvas = page.locator(".competitive-match-board canvas");
   await canvas.scrollIntoViewIfNeeded();
@@ -10,7 +10,7 @@ async function openValley(page: Page) {
 
 test("The formations advance without captions, scores or dividers", async ({ page }) => {
   await page.emulateMedia({ reducedMotion: "no-preference" });
-  const canvas = await openValley(page);
+  const canvas = await openField(page);
   await expect
     .poll(async () => Number(await canvas.getAttribute("data-orders")), { timeout: 15000 })
     .toBeGreaterThan(0);
@@ -21,7 +21,7 @@ test("The formations advance without captions, scores or dividers", async ({ pag
 
 test("A drawn path moves a company and prompts a counterattack", async ({ page }) => {
   await page.emulateMedia({ reducedMotion: "reduce" });
-  const canvas = await openValley(page);
+  const canvas = await openField(page);
   await expect(canvas).toHaveAttribute("data-orders", "0");
   const box = (await canvas.boundingBox())!;
   await page.mouse.move(box.x + box.width * 0.3, box.y + box.height * 0.58);
@@ -37,19 +37,19 @@ test("A drawn path moves a company and prompts a counterattack", async ({ page }
 
 test("Keyboard control remains available with reduced motion", async ({ page }) => {
   await page.emulateMedia({ reducedMotion: "reduce" });
-  const canvas = await openValley(page);
+  const canvas = await openField(page);
   await canvas.press("ArrowRight");
   await expect(canvas).toHaveAttribute("data-orders", "0");
   await canvas.press("Enter");
   await expect(canvas).not.toHaveAttribute("data-orders", "0");
 });
 
-test.describe("Mobile valley", () => {
+test.describe("Mobile field", () => {
   test.use({ hasTouch: true, viewport: { width: 390, height: 844 } });
 
   test("A tap directs a formation and vertical scrolling stays available", async ({ page }) => {
     await page.emulateMedia({ reducedMotion: "reduce" });
-    const canvas = await openValley(page);
+    const canvas = await openField(page);
     await expect(canvas).toHaveCSS("touch-action", "pan-y");
     const box = (await canvas.boundingBox())!;
     await page.touchscreen.tap(box.x + box.width * 0.55, box.y + box.height * 0.53);

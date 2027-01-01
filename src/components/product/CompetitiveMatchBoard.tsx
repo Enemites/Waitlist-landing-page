@@ -32,7 +32,7 @@ export default function CompetitiveMatchBoard() {
         ref={canvas}
         className="banner-canvas"
         tabIndex={failed ? undefined : 0}
-        aria-label="Two armies meet in a valley at sunset"
+        aria-label="Two armies meet on a sculpted bronze field"
         aria-description={
           failed
             ? undefined
