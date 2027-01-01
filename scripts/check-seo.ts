@@ -23,6 +23,12 @@ for (const page of PUBLIC_PAGES) {
   assert.equal((html.match(/<h1[\s>]/g) || []).length, 1, `Expected one H1: ${page.path}`);
   assert.match(html, /<main[\s>]/, `Content absent without JavaScript: ${page.path}`);
   const schema = JSON.parse(html.match(/<script id="site-structured-data" type="application\/ld\+json">(.*?)<\/script>/s)![1]);
+  if (page.path === "/profile" || page.path === "/realms") {
+    const contact = page.path === "/profile" ? "team@enemites.com" : "support@enemites.com";
+    assert.equal(schema["@graph"][0].email, contact);
+    const links = [...html.matchAll(/href="mailto:([^"]+)"/g)].map(match => match[1]);
+    assert.deepEqual(links, page.path === "/profile" ? [contact, contact] : [contact]);
+  }
   assert.equal(schema["@graph"][2].url, `${SITE_ORIGIN}${page.path}`);
   assert(!html.includes("hreflang="), `Unexpected translated alternate: ${page.path}`);
   assert(html.includes('property="og:locale" content="en_US"'), `English locale missing: ${page.path}`);

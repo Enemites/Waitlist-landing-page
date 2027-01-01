@@ -2,6 +2,7 @@ import { Link } from "react-router-dom";
 import { motion } from "motion/react";
 import { useReducedMotion } from "@/hooks/useReducedMotion";
 import { useState, useEffect } from "react";
+import { PROFILE_CONTACT_EMAIL } from "../../shared/seo";
 import BrandVisual from "@/components/BrandVisual";
 
 // --- CUSTOM LAB HEADER ---
@@ -25,7 +26,7 @@ const LabHeader = () => {
         <nav className="lab-nav flex items-center gap-8 text-[13px] font-medium tracking-wide text-[#62675E]">
           <a href="https://research.enemites.com" className="hover:text-[#272C27] transition-colors">Research</a>
           <a href="https://news.enemites.com" className="hover:text-[#272C27] transition-colors">News</a>
-          <a href="mailto:support@enemites.com" className="hover:text-[#272C27] transition-colors">Contact</a>
+          <a href={`mailto:${PROFILE_CONTACT_EMAIL}`} className="hover:text-[#272C27] transition-colors">Contact</a>
           <Link 
             to="/realms"
             className="bg-[#272C27] text-white px-5 py-2 rounded-lg hover:bg-[#2A2E3D] hover:-translate-y-[1px] transition-transform active:scale-[0.98]"
@@ -205,7 +206,7 @@ const HomePage = () => {
             <a href="https://news.enemites.com" className="hover:text-[#272C27] transition-colors">
               News
             </a>
-            <a href="mailto:support@enemites.com" className="hover:text-[#272C27] transition-colors">
+            <a href={`mailto:${PROFILE_CONTACT_EMAIL}`} className="hover:text-[#272C27] transition-colors">
               Contact
             </a>
           </div>
