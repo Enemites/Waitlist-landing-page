@@ -79,7 +79,7 @@ Method: flat fills + ink lines, like a printed graphic-novel panel. L0 gradient 
 
 The pale green isometric dioramas at the top of the Casual and Competitive paths clashed with their panel themes. Both are replaced by inline SVG scenes drawn in each path's own palette. Copy, links and layout are unchanged.
 
-- Competitive (`CompetitiveMatchBoard`): a match briefing drawn as a playbook on one topographic map. A river crosses the board with a single contested crossing at its center (split amber/grey ring). Your team (amber, numbered) plans a route to the crossing and one to the pump gate; the opposition (grey crosses) comes from the far bank and flanks to the ford. Routes draw in on entry, runners travel along them, the river flows and a faint sweep crosses the board. The legend marks match the board (dot, dashed ring, cross).
+- Competitive (`CompetitiveMatchBoard`, since replaced; see "Competitive match board as a contour model"): a match briefing drawn as a playbook on one topographic map. A river crosses the board with a single contested crossing at its center (split amber/grey ring). Your team (amber, numbered) plans a route to the crossing and one to the pump gate; the opposition (grey crosses) comes from the far bank and flanks to the ford. Routes draw in on entry, runners travel along them, the river flows and a faint sweep crosses the board. The legend marks match the board (dot, dashed ring, cross).
 - Casual (`CasualSignalScene`, since replaced; see below): a nocturne. The archive stands in silhouette against a low lavender moon; its relay sends rings over the water, a moon path shimmers on the sea and the tide laps at the base. Three markers, the relay, the crossing and the lower channel, light up in turn as the first moves the story below explores. The tide overlay that sat behind the old drawing is removed because the scene now draws its own sea.
 
 Both are deterministic (seeded geometry) so prerender and hydration match. All motion is CSS and only runs under `prefers-reduced-motion: no-preference`; otherwise the finished drawing is shown. On phones the board coordinates are hidden and labels are enlarged.
@@ -115,3 +115,13 @@ The four history illustrations no longer sit together in one block before the in
 - Accountability ("Every move, on the record."), after the match screens and just before the invitation. Figure left.
 
 `CompetitiveLegends.tsx` now exports `CompetitiveLegendsIntro`, `CompetitiveLegendInterlude` and `CompetitiveSymbolInterlude`; `CompetitivePath` places them. Interludes have no border or band of their own, so they sit on the panel background between sections. Copy, artwork and alt text are unchanged.
+
+## Competitive match board as a contour model (2027-01)
+
+The opening match board (`CompetitiveMatchBoard`) no longer shows a night skyline behind overlaid controls. It is the Floodgate map from the match screen (`design/screen-compositions/competitive.html`) built as a physical contour model: laminated board, a poured river, plaster gate, bridge and pump stations. One object, readable at a glance, on the page's own ground.
+
+- Colour belongs to the teams. The valley is board, plaster and dark water; amber and coral appear only on pieces, names, scores, and the station and gate of the side that wins.
+- The result happens in the world. "Fix the pumps": Vega pushes Emre back, Atlas's station lights, the gate lifts and the dry channel fills. "Back up Emre": Nora walks to the bridge, Vega is pushed back, but Vega's station lights and opens the gate. Score and message change when the clip ends; a choice cannot be changed while it plays.
+- Interface: the score bar repeats the one in the match screen. Score, message and choices sit in the empty corners around the model, so nothing needs a gradient or a shadow to stay legible. Below 1040px of board width they stack around it; on phones the model bleeds off both edges.
+- Files: `scripts/render-floodgate.py` builds and renders the scene (Blender 5, Cycles), `scripts/build-floodgate.sh` renders everything and encodes `public/assets/realms/floodgate/` plus `floodgate-anchors.json`, the per-frame positions the names follow. Renders are composited on `--entry-bg` (#0b0c0e); if that colour changes, run the script again.
+- Clips load only when the board is near the viewport. Reduced motion never loads them and shows the finished still, which is also the fallback when a clip cannot start within 1.5 seconds.

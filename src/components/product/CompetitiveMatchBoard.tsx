@@ -1,16 +1,15 @@
-import { useRef, useState } from "react";
-import { AudioLines, RotateCcw, Shield, Wrench } from "lucide-react";
+import { useCallback, useEffect, useRef, useState } from "react";
+import track from "./floodgate-anchors.json";
 
+const ASSETS = "/assets/realms/floodgate";
 const plays = {
   repair: {
     label: "Fix the pumps",
-    icon: Wrench,
     message: "Emre bought us just enough time. We opened the gate first.",
     winner: "Atlas",
   },
   defend: {
     label: "Back up Emre",
-    icon: Shield,
     message: "We held the bridge, but Vega opened the gate while our pumps were down.",
     winner: "Vega",
   },
@@ -18,6 +17,25 @@ const plays = {
 
 type Move = keyof typeof plays;
 type Side = (typeof plays)[Move]["winner"];
+type Unit = "nora" | "emre" | "vega";
+type Anchors = Record<string, number[]>;
+
+const moves = ["repair", "defend"] as const;
+const units: { id: Unit; side: Side; name: string }[] = [
+  { id: "nora", side: "Atlas", name: "Nora" },
+  { id: "emre", side: "Atlas", name: "Emre" },
+  { id: "vega", side: "Vega", name: "Vega" },
+];
+// How long a clip may take to start before the finished position is shown instead.
+const START_TIMEOUT = 1500;
+
+function still(name: string) {
+  return {
+    src: `${ASSETS}/${name}-1920.webp`,
+    srcSet: `${ASSETS}/${name}-960.webp 960w, ${ASSETS}/${name}-1920.webp 1920w`,
+    sizes: "(max-width: 600px) 150vw, (max-width: 1440px) 94vw, 1328px",
+  };
+}
 
 function Crest({ team }: { team: Side }) {
   return (
@@ -40,67 +58,166 @@ function Team({ name, score }: { name: Side; score: number }) {
   );
 }
 
-// Coordinates on the 1000 × 500 camera plane, from the Atlas bank to Vega.
-const beacons = [[152,338], [218,342], [285,346], [353,351], [424,355], [496,360], [571,365], [647,370], [725,375]];
-
-function Field({ move }: { move: Move | null }) {
-  const winner = move && plays[move].winner;
-  return (
-    <div className="floodgate-field" data-move={move}>
-      <div className="floodgate-panorama">
-        <img
-          src="/assets/realms/floodgate.webp"
-          alt="A suspension bridge connects two city districts at dusk. The two pumping stations face each other across the floodgate."
-          width="1920"
-          height="960"
-          decoding="async"
-          draggable={false}
-        />
-        <div className="floodgate-position" data-side="Atlas" data-unit="nora">
-          <span><Crest team="Atlas" />Nora</span>
-        </div>
-        <div className="floodgate-position" data-side="Atlas" data-unit="emre">
-          <span><Crest team="Atlas" />Emre</span>
-        </div>
-        <div className="floodgate-position" data-side="Vega" data-unit="vega">
-          <span><Crest team="Vega" />Vega</span>
-        </div>
-        {winner && (
-          <svg className="floodgate-power" data-side={winner} viewBox="0 0 1000 500" aria-hidden="true">
-            {beacons.map(([x, y], index) => (
-              <g
-                key={x}
-                transform={`translate(${x} ${y})`}
-                style={{ animationDelay: `${(winner === "Atlas" ? index : beacons.length - 1 - index) * 90}ms` }}
-              >
-                <circle r="5" fill="currentColor" />
-                <circle r="2" fill="white" />
-                <path d="M-6 8H6L13 48H-14Z" fill="currentColor" opacity=".43" />
-              </g>
-            ))}
-          </svg>
-        )}
-      </div>
-    </div>
-  );
-}
-
 export default function CompetitiveMatchBoard() {
   const [move, setMove] = useState<Move | null>(null);
-  const result = move && plays[move];
+  const [settled, setSettled] = useState(false);
+  // The clip on screen; null shows a still.
+  const [live, setLive] = useState<Move | null>(null);
+  const [near, setNear] = useState(false);
+  const field = useRef<HTMLDivElement>(null);
   const actions = useRef<HTMLDivElement>(null);
-  function choose(next: Move | null) {
+  const labels = useRef<Partial<Record<Unit, HTMLSpanElement | null>>>({});
+  const videos = useRef<Partial<Record<Move, HTMLVideoElement | null>>>({});
+  const result = move && settled ? plays[move] : null;
+
+  const place = useCallback((anchors: Anchors) => {
+    for (const { id } of units) {
+      const label = labels.current[id];
+      if (!label) continue;
+      label.style.left = `${anchors[id][0]}%`;
+      label.style.top = `${anchors[id][1]}%`;
+    }
+  }, []);
+
+  useEffect(() => {
+    const el = field.current;
+    if (!el || matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    const observer = new IntersectionObserver(([entry]) => {
+      if (!entry.isIntersecting) return;
+      setNear(true);
+      observer.disconnect();
+    }, { rootMargin: "400px" });
+    observer.observe(el);
+    return () => observer.disconnect();
+  }, []);
+
+  useEffect(() => {
+    if (!move) return;
+    const video = videos.current[move];
+    const last = track[move][track[move].length - 1];
+    let frame = 0;
+    let timer = 0;
+    let done = false;
+    const settle = () => {
+      if (done) return;
+      done = true;
+      cancelAnimationFrame(frame);
+      clearTimeout(timer);
+      place(last);
+      setSettled(true);
+    };
+    const giveUp = () => {
+      if (done) return;
+      video?.pause();
+      setLive(null);
+      settle();
+    };
+    if (!video || matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      settle();
+      return;
+    }
+    // Names ride on their pieces: the render exports where each one is on every frame.
+    const follow = () => {
+      const index = Math.min(Math.floor(video.currentTime * track.fps), track[move].length - 1);
+      place(track[move][index]);
+      frame = requestAnimationFrame(follow);
+    };
+    const begin = () => {
+      clearTimeout(timer);
+      setLive(move);
+      follow();
+    };
+    video.addEventListener("playing", begin, { once: true });
+    video.addEventListener("ended", settle);
+    video.currentTime = 0;
+    timer = window.setTimeout(giveUp, START_TIMEOUT);
+    video.play().catch(giveUp);
+    return () => {
+      done = true;
+      cancelAnimationFrame(frame);
+      clearTimeout(timer);
+      video.pause();
+      video.removeEventListener("playing", begin);
+      video.removeEventListener("ended", settle);
+    };
+  }, [move, place]);
+
+  // The buttons are replaced when a round ends or restarts; keep keyboard focus on the new ones.
+  const focusActions = useRef(false);
+  useEffect(() => {
+    if (!focusActions.current || (move && !settled)) return;
+    const active = document.activeElement;
+    if (active && active !== document.body && !actions.current?.contains(active)) return;
+    actions.current?.querySelector("button")?.focus({ preventScroll: true });
+  }, [move, settled]);
+
+  function choose(next: Move) {
+    if (move) return;
+    focusActions.current = true;
     setMove(next);
-    requestAnimationFrame(() => actions.current?.querySelector("button")?.focus({ preventScroll: true }));
+  }
+
+  function replay() {
+    setMove(null);
+    setSettled(false);
+    setLive(null);
+    place(track.start);
   }
 
   return (
-    <div className="competitive-match-board" role="group" aria-label="Floodgate match preview">
-      <Field move={move} />
+    <div
+      className="competitive-match-board"
+      role="group"
+      aria-label="Floodgate match preview"
+      data-phase={!move ? "ready" : settled ? "settled" : "playing"}
+    >
       <div className="floodgate-score">
         <Team name="Atlas" score={result?.winner === "Atlas" ? 2 : 1} />
         <span className="floodgate-round">Floodgate <small>Round 3</small></span>
         <Team name="Vega" score={result?.winner === "Vega" ? 2 : 1} />
+      </div>
+      <div className="floodgate-field" ref={field}>
+        <div className="floodgate-model">
+          <img
+            {...still("start")}
+            alt="A contour model of a river valley. A closed floodgate holds back the river between two pump stations, with a bridge upstream. Atlas has one piece by its pumps and one on the bridge, facing Vega."
+            width="1920"
+            height="960"
+            decoding="async"
+            draggable={false}
+          />
+          {move && settled && !live && (
+            <img className="floodgate-outcome" {...still(move)} alt="" width="1920" height="960" draggable={false} />
+          )}
+          {moves.map((key) => (
+            <video
+              key={`${key}-${near}`}
+              ref={(el) => { videos.current[key] = el; }}
+              src={`${ASSETS}/${key}.mp4`}
+              data-live={live === key}
+              preload={near ? "auto" : "none"}
+              width="1600"
+              height="800"
+              muted
+              playsInline
+              disablePictureInPicture
+              tabIndex={-1}
+              aria-hidden="true"
+            />
+          ))}
+          {units.map(({ id, side, name }) => (
+            <span
+              key={id}
+              ref={(el) => { labels.current[id] = el; }}
+              className="floodgate-unit"
+              data-unit={id}
+              data-side={side}
+              style={{ left: `${track.start[id][0]}%`, top: `${track.start[id][1]}%` }}
+            >
+              {name}
+            </span>
+          ))}
+        </div>
       </div>
       <div className="floodgate-call">
         <div className="floodgate-message" aria-live="polite" aria-atomic="true">
@@ -111,25 +228,27 @@ export default function CompetitiveMatchBoard() {
             </>
           ) : (
             <>
-              <strong data-side="Atlas"><AudioLines aria-hidden="true" />Nora</strong>
+              <strong data-side="Atlas"><Crest team="Atlas" />Nora</strong>
               <p>Vega’s pushing across the bridge. Can Emre hold them off while I fix the pumps?</p>
             </>
           )}
         </div>
         <div ref={actions} className="floodgate-actions">
           {result ? (
-            <button type="button" onClick={() => choose(null)}>
-              <RotateCcw aria-hidden="true" />Replay round
-            </button>
+            <button type="button" onClick={replay}>Replay round</button>
           ) : (
-            (["repair", "defend"] as const).map((key) => {
-              const Icon = plays[key].icon;
-              return (
-                <button key={key} data-command={key} type="button" onClick={() => choose(key)}>
-                  <Icon aria-hidden="true" />{plays[key].label}
-                </button>
-              );
-            })
+            moves.map((key) => (
+              <button
+                key={key}
+                data-command={key}
+                data-chosen={move === key}
+                aria-disabled={move !== null}
+                type="button"
+                onClick={() => choose(key)}
+              >
+                {plays[key].label}
+              </button>
+            ))
           )}
         </div>
       </div>
