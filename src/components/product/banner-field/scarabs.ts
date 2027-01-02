@@ -246,7 +246,7 @@ export function addScarabs(scene: THREE.Scene, battle: Battle) {
   const facing = battle.units.map((u) => battle.companies[u.company].heading);
   const phase = battle.units.map((_, i) => i * 2.4);
   const body = new THREE.Object3D();
-  return (dt: number, pixels: number, reduced: boolean) => {
+  return (dt: number, pixels: number, reduced: boolean, remaining: number) => {
     clouds.material.uniforms.pixels.value = pixels * 6;
     clouds.visible = !reduced;
     const turn = 1 - Math.exp(-dt * 9);
@@ -254,7 +254,11 @@ export function addScarabs(scene: THREE.Scene, battle: Battle) {
       const heading = battle.companies[unit.company].heading;
       const speed = Math.hypot(unit.vx, unit.vy);
       // Face the path while travelling, then settle into the company's heading.
-      const target = speed > 0.8 && !unit.engaged ? Math.atan2(unit.vy, unit.vx) : heading;
+      // Blend steering into the march rather than snapping between headings
+      // whenever a unit slows or makes contact.
+      const steer = THREE.MathUtils.smoothstep(speed, 0.35, 1.8) * (unit.engaged ? 0.2 : 1);
+      const turnTo = Math.atan2(unit.vy, unit.vx) - heading;
+      const target = heading + steer * Math.atan2(Math.sin(turnTo), Math.cos(turnTo));
       const diff = target - facing[i];
       facing[i] += turn * Math.atan2(Math.sin(diff), Math.cos(diff));
       const stride = Math.min(1, speed * 0.62 + (unit.engaged ? 0.45 : 0));
@@ -266,15 +270,18 @@ export function addScarabs(scene: THREE.Scene, battle: Battle) {
         reduced ? 0 : stride,
         reduced ? 0 : Math.max(0, 1 - unit.turned * 2.4),
       );
+      // Project only the unconsumed fraction of the fixed simulation tick.
+      const x = unit.x + remaining * unit.vx;
+      const z = unit.y + remaining * unit.vy;
       const drift = (phase[i] * 0.036) % 1;
-      positions.setXYZ(i, unit.x - unit.vx * drift * 0.4, 0.16 + drift * 0.58, unit.y - unit.vy * drift * 0.4);
+      positions.setXYZ(i, x - unit.vx * drift * 0.4, 0.16 + drift * 0.58, z - unit.vy * drift * 0.4);
       intensity.setX(i, stride * 0.095 * Math.sin(drift * Math.PI));
-      body.position.set(unit.x, 0, unit.y);
+      body.position.set(x, 0, z);
       body.rotation.set(0, -facing[i], 0, "YXZ");
       body.scale.setScalar(0.96 + 0.06 * Math.sin(i * 81));
       body.updateMatrix();
       beetles.setMatrixAt(i, body.matrix);
-      body.position.set(unit.x - 0.3, 0.009, unit.y + 0.46);
+      body.position.set(x - 0.3, 0.009, z + 0.46);
       body.rotation.set(-Math.PI / 2, 1.01, 0, "YXZ");
       body.scale.setScalar(1);
       body.updateMatrix();

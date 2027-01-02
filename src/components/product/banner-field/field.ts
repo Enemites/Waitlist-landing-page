@@ -1,4 +1,5 @@
 import * as THREE from "three";
+import { addImpacts } from "./impacts";
 import { addScarabs } from "./scarabs";
 import { addStandards } from "./standards";
 import { ATLAS, Battle, COMPANIES, FIELD, type Company, type Point } from "./battle";
@@ -24,6 +25,7 @@ export function mountField(canvas: HTMLCanvasElement, { reduced }: { reduced: bo
 
   const battle = new Battle();
   const moveScarabs = addScarabs(scene, battle);
+  const impacts = reduced ? null : addImpacts(scene, battle);
   const standards = addStandards(scene, battle);
   const choreography = new Choreography(battle);
   const raycaster = new THREE.Raycaster();
@@ -33,7 +35,6 @@ export function mountField(canvas: HTMLCanvasElement, { reduced }: { reduced: bo
 
   let frame = 0,
     last = 0,
-    elapsed = 0,
     pending = 0;
   let visible = false,
     dirty = true;
@@ -163,21 +164,21 @@ export function mountField(canvas: HTMLCanvasElement, { reduced }: { reduced: bo
       last = now;
       return;
     }
-    if (!dirty && now - last < 1000 / 30 - 1) return;
+    if (!dirty && now - last < 1000 / 60 - 1) return;
     dirty = false;
     const dt = Math.min(0.15, last ? (now - last) / 1000 : 0.016);
     last = now;
-    elapsed += dt;
     if (!still) {
       if (!reduced) choreography.step(dt, Boolean(drag));
-      pending += dt * (reduced ? 2.4 : 0.83);
+      pending += dt * (reduced ? 2.4 : 1);
       while (pending >= 1 / 30) {
         battle.step(1 / 30);
         pending -= 1 / 30;
       }
     }
-    moveScarabs(dt, canvas.height, reduced);
-    standards.update(reduced ? 0 : elapsed, camera);
+    moveScarabs(dt, canvas.height, reduced, pending);
+    impacts?.(dt);
+    standards.update(dt, reduced);
     renderer.render(scene, camera);
     if (canvas.dataset.orders !== String(battle.orders)) canvas.dataset.orders = String(battle.orders);
   };
@@ -209,7 +210,7 @@ export function mountField(canvas: HTMLCanvasElement, { reduced }: { reduced: bo
     controller.abort();
     standards.dispose();
     scene.traverse((object) => {
-      if (object instanceof THREE.Mesh || object instanceof THREE.Points) {
+      if (object instanceof THREE.Mesh || object instanceof THREE.Points || object instanceof THREE.Line) {
         if (object instanceof THREE.InstancedMesh) object.dispose();
         object.geometry.dispose();
         const material = object.material;

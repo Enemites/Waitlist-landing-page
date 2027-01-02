@@ -124,7 +124,9 @@ export class Battle {
     const c = this.companies[u.company];
     const file = (u.slot % FILES) - (FILES - 1) / 2;
     const rank = Math.floor(u.slot / FILES) - (RANKS - 1) / 2;
-    const fx = -rank * SPACING * 1.08, fy = file * SPACING;
+    // A shallow spearhead keeps the vanguard legible during a charge.
+    const fx = -rank * SPACING * 1.08 + (1.2 - Math.abs(file)) * .72;
+    const fy = file * SPACING;
     const cos = Math.cos(c.heading), sin = Math.sin(c.heading);
     return { x: c.x + fx * cos - fy * sin, y: c.y + fx * sin + fy * cos };
   }
@@ -141,14 +143,18 @@ export class Battle {
   }
 
   order(company: Company, points: Point[]) {
-    if (this.phase !== "field") return;
+    if (this.marchTo(company, points) && company.side === ATLAS) this.answer(company);
+  }
+
+  marchTo(company: Company, points: Point[]) {
+    if (this.phase !== "field") return false;
     const path = [{ x: company.cx, y: company.cy }];
     for (const p of points) {
       const q = { x: clamp(p.x, -FIELD.x, FIELD.x), y: clamp(p.y, -FIELD.y, FIELD.y) };
       const last = path[path.length - 1];
       if (Math.hypot(q.x - last.x, q.y - last.y) > 0.5) path.push(q);
     }
-    if (path.length < 2) return;
+    if (path.length < 2) return false;
     company.path = soften(path);
     company.length = measure(company.path);
     company.travelled = 0;
@@ -156,7 +162,7 @@ export class Battle {
     company.y = company.cy;
     this.quiet = 0;
     this.orders++;
-    if (company.side === ATLAS) this.answer(company);
+    return true;
   }
 
   /** Vega reads the line and answers it: one company meets the plan, another looks for an opening. */
@@ -166,7 +172,7 @@ export class Battle {
     this.replies.push({
       at: this.clock + 0.9 + this.random() * 0.5,
       run: () => {
-        const guard = this.nearest(VEGA, end, true);
+        const guard = this.nearest(VEGA, end, true) ?? this.nearest(VEGA, end);
         if (!guard) return;
         const meet = along(path, measure(path) * 0.8);
         const reach = Math.hypot(meet.x - guard.cx, meet.y - guard.cy);
@@ -272,7 +278,6 @@ export class Battle {
         }
       }
     }
-    for (const c of this.companies) { c.engaged = 0; c.size = 0; c.cx = 0; c.cy = 0; }
     units.forEach((u, i) => {
       u.vx += px[i]; u.vy += py[i];
       u.turned += dt;
@@ -288,6 +293,9 @@ export class Battle {
         u.hold = Math.min(1, u.hold + dt * 0.18);
       }
     });
+    // Keep the previous centres alive until every captured unit has picked
+    // its nearest company. Clearing them earlier sent everyone to one wing.
+    for (const c of this.companies) { c.engaged = 0; c.size = 0; c.cx = 0; c.cy = 0; }
     for (const u of units) {
       const c = this.companies[u.company];
       c.size++; c.cx += u.x; c.cy += u.y;
@@ -321,11 +329,17 @@ export class Battle {
       if (c.path) {
         // The line sets the pace, but it never leaves its banners behind.
         const lag = Math.hypot(c.x - c.cx, c.y - c.cy);
-        const pace = MARCH * clamp(1.15 - c.engaged * 2.2, 0.07, 1) * clamp(1.9 - lag / 2.4, 0.1, 1);
+        const ramp = Math.min(1, .52 + c.travelled / 3, .3 + (c.length - c.travelled) / 3);
+        const pace = MARCH * ramp * clamp(1.15 - c.engaged * 2.2, 0.07, 1) * clamp(1.9 - lag / 2.4, 0.1, 1);
         c.travelled = Math.min(c.length, c.travelled + pace * dt);
         const at = along(c.path, c.travelled);
         c.x = at.x; c.y = at.y;
-        c.heading += clamp(wrap(at.heading - c.heading), -2.4 * dt, 2.4 * dt);
+        // Lead a bend before the centre reaches it. Limit the angular speed
+        // so the outside files have time to follow.
+        const ahead = along(c.path, c.travelled + 1.6);
+        const bearing = Math.atan2(ahead.y - at.y, ahead.x - at.x);
+        const error = wrap((c.travelled < c.length ? bearing : at.heading) - c.heading);
+        c.heading += clamp(error * (1 - Math.exp(-dt * 5)), -1.55 * dt, 1.55 * dt);
         if (c.travelled >= c.length) c.path = null;
       } else if (this.phase === "field") {
         const foe = this.nearest(c.side === ATLAS ? VEGA : ATLAS, { x: c.cx, y: c.cy });
@@ -342,7 +356,7 @@ export class Battle {
       const post = this.post(u);
       const ex = post.x - u.x, ey = post.y - u.y;
       const d = Math.hypot(ex, ey) || 0.001;
-      const top = this.phase === "reform" ? 9 : MARCH * 1.35;
+      const top = this.phase === "reform" ? 6.8 : MARCH * 1.35;
       const speed = Math.min(top, d * 1.9) * (u.engaged ? 0.3 : 1);
       const k = 1 - Math.exp(-dt * 5);
       u.vx += ((ex / d) * speed - u.vx) * k;

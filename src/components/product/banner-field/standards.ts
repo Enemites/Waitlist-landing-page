@@ -1,4 +1,5 @@
 import * as THREE from "three";
+import { COLUMNS, ROWS, standardPose, follow, drape } from "./cloth";
 import { ATLAS, VEGA, type Battle, type Side } from "./battle";
 
 function weave(side: Side) {
@@ -51,9 +52,15 @@ function weave(side: Side) {
 // the forked free edge. Shade the ridges using the deformed fabric normal.
 export function addStandards(scene: THREE.Scene, battle: Battle) {
   const cloths = [weave(ATLAS), weave(VEGA)];
-  const clock = { value: 0 };
-  const flagGeo = new THREE.PlaneGeometry(3.55, 2.36, 24, 10);
-  flagGeo.translate(-1.775, 3.14, 0);
+  const poses = battle.companies.map(standardPose);
+  const velocity = battle.companies.map(() => new THREE.Vector2());
+  const panels = battle.companies.map(() => {
+    const panel = new THREE.PlaneGeometry(1, 1, COLUMNS, ROWS);
+    const positions = panel.attributes.position;
+    if (positions instanceof THREE.BufferAttribute) positions.setUsage(THREE.DynamicDrawUsage);
+    panel.boundingSphere = new THREE.Sphere(new THREE.Vector3(-1.9, 3, 0), 3);
+    return panel;
+  });
   const staff = new THREE.CylinderGeometry(0.047, 0.067, 4.5, 7);
   const spike = new THREE.OctahedronGeometry(0.17);
   const wood = new THREE.MeshStandardMaterial({ color: 0x4a2916, metalness: 0.23 });
@@ -67,23 +74,14 @@ export function addStandards(scene: THREE.Scene, battle: Battle) {
     tip.scale.y = 2.3;
     const material = new THREE.ShaderMaterial({
       side: THREE.DoubleSide,
-      uniforms: { pattern: { value: cloths[company.side] }, clock, offset: { value: i * 2.4 } },
+      uniforms: { pattern: { value: cloths[company.side] } },
       vertexShader: `
-        uniform float clock;
-        uniform float offset;
         varying vec2 vUv;
         varying vec3 vLocal;
         void main(){
           vUv=uv;
-          float t = clock*3.6 + offset;
-          float freeEdge = 1.-uv.x;
-          float wave = freeEdge*9.-t+uv.y*1.25;
-          vec3 p=position;
-          p.z += (.36*sin(wave)+.13*sin(wave*2.25+t*.27))*freeEdge;
-          p.y += freeEdge*(.21*sin(wave*.78)-.24+.09*sin(t*1.7+uv.y));
-          p.x += freeEdge*(.19+.13*sin(wave));
-          vLocal=p;
-          gl_Position=projectionMatrix*modelViewMatrix*vec4(p,1.);
+          vLocal=position;
+          gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);
         }
       `,
       fragmentShader: `
@@ -94,12 +92,12 @@ export function addStandards(scene: THREE.Scene, battle: Battle) {
           vec4 c=texture2D(pattern,vUv);
           if(c.a<.55) discard;
           vec3 n=normalize(cross(dFdx(vLocal),dFdy(vLocal)));
-          float light=.84+.31*n.x+.12*n.y+.12*vUv.y;
+          float light=.82+.33*n.x+.12*n.y+.15*vUv.y;
           gl_FragColor=vec4(c.rgb*light+vec3(.12,.07,.03)*abs(n.x),1.);
         }
       `,
     });
-    const flag = new THREE.Mesh(flagGeo, material);
+    const flag = new THREE.Mesh(panels[i], material);
     group.add(pole, tip, flag);
     scene.add(group);
     return group;
@@ -109,15 +107,28 @@ export function addStandards(scene: THREE.Scene, battle: Battle) {
     focus(index: number | null) {
       groups.forEach((group, i) => group.scale.setScalar(i === index ? 1.15 : 1));
     },
-    update(time: number, camera: THREE.Camera) {
-      clock.value = time;
+    update(dt: number, reduced: boolean) {
+      for (const v of velocity) v.set(0, 0);
+      for (const unit of battle.units) {
+        velocity[unit.company].x += unit.vx;
+        velocity[unit.company].y += unit.vy;
+      }
       battle.companies.forEach((company, i) => {
         const group = groups[i];
+        const pose = poses[i];
+        const v = velocity[i].divideScalar(Math.max(1, company.size));
+        follow(pose, company, v.x, v.y, dt);
+        if (reduced) {
+          pose.phase = 0;
+          pose.tension = 0;
+          pose.lean = 0;
+        }
         group.visible = company.size >= 6;
-        const x = company.cx - 1.3 * Math.cos(company.heading);
-        const z = company.cy - 1.3 * Math.sin(company.heading);
-        group.position.set(x, 0, z);
-        group.rotation.y = Math.atan2(camera.position.x - x, camera.position.z - z) + 0.18;
+        group.position.set(pose.x, 0, pose.z);
+        group.rotation.set(0, -pose.heading, pose.lean, "YXZ");
+        const pos = panels[i].attributes.position;
+        drape(pos.array as Float32Array, pose);
+        pos.needsUpdate = true;
       });
     },
     pick(raycaster: THREE.Raycaster) {
